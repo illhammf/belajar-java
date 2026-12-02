@@ -13,3 +13,11 @@ public class PembayaranTunai extends Pembayaran {
         System.out.println("Pembayaran dilakukan secara tunai.");
     }
 }
+
+/*
+Penjelasan:
+- extends Pembayaran: mewarisi class Pembayaran.
+- super(jumlah)     : meneruskan nilai jumlah pembayaran ke constructor superclass.
+- @Override         : menandai bahwa method prosesPembayaran() merupakan implementasi ulang dari superclass.
+- Isi method diubah sesuai kebutuhan pembayaran tunai.
+*/
