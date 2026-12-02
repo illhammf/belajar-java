@@ -17,3 +17,11 @@ public class PembayaranTransfer extends Pembayaran {
         System.out.println("Pembayaran dilakukan melalui transfer.");
     }
 }
+
+/*
+Penjelasan:
+- namaBank      : atribut tambahan khusus pembayaran transfer.
+- super(jumlah) : memanggil constructor superclass.
+- @Override     : mendefinisikan ulang method prosesPembayaran().
+- Implementasinya menampilkan informasi bank yang digunakan.
+*/
