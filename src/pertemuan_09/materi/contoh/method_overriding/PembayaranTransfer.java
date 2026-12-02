@@ -9,6 +9,10 @@ public class PembayaranTransfer extends Pembayaran {
         this.namaBank = namaBank;
     }
 
+    /*
+    @Override merupakan annotation yang memberi tahu compiler bahwa method tersebut dimaksudkan 
+    untuk meng-override method dari superclass atau mengimplementasikan method dari interface.
+    */
     @Override
     public void prosesPembayaran() {
         System.out.println("=== PEMBAYARAN TRANSFER ===");
