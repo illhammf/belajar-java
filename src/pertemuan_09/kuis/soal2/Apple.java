@@ -19,3 +19,12 @@ public class Apple extends Fruits {
         System.out.println("Pohon apel menghasilkan buah apel.");
     }
 }
+
+/*
+Penjelasan:
+- extends Fruits: menjadikan Apple sebagai subclass dari Fruits.
+- super(name, color): memanggil constructor superclass.
+- taste: atribut khusus untuk menyimpan rasa apel.
+- tampilkanDetail(): menampilkan informasi umum sekaligus informasi khusus apel.
+- berbuah(): method tambahan khusus class Apple.
+*/
