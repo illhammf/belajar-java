@@ -53,7 +53,7 @@ Pertemuan 06  ████████████████████ 100%
 Pertemuan 07  ████████████████████ 100%
 Pertemuan 08  ████████████████████ 100%
 Pertemuan 09  ████████████████████ 100%
-Pertemuan 10  █░░░░░░░░░░░░░░░░░░░   5%
+Pertemuan 10  ███████░░░░░░░░░░░░░   35%
 Pertemuan 11  ░░░░░░░░░░░░░░░░░░░░   0%
 Pertemuan 12  ░░░░░░░░░░░░░░░░░░░░   0%
 Pertemuan 13  ░░░░░░░░░░░░░░░░░░░░   0%
@@ -99,7 +99,7 @@ Berikut merupakan tahapan pengembangan EcoCycle berdasarkan materi perkuliahan y
 | [06](src/project_ecocycle/pertemuan_06/) | Pengembangan Sistem Setoran | Seluruh materi sebelumnya + Implementation Encapsulations in Case Study | ✅ |
 | [07](src/project_ecocycle/pertemuan_07/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Memory Management | ✅ |
 | [08](src/project_ecocycle/pertemuan_08/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Inheritance (Basic & Case Study) | ✅ |
-| 09 | - | Materi Pertemuan 01–09 | ⏳ |
+| [09](src/project_ecocycle/pertemuan_09/) | Pengembangan Sistem EcoCycle | Copy materi Inheritance pert8 (Basic & Case Study) | ✅ |
 | 10 | - | Materi Pertemuan 01–10 | ⏳ |
 | 11 | - | Materi Pertemuan 01–11 | ⏳ |
 | 12 | - | Materi Pertemuan 01–12 | ⏳ |
