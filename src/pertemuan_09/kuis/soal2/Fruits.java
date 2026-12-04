@@ -19,3 +19,12 @@ public class Fruits {
         System.out.println(name + " sedang tumbuh.");
     }
 }
+
+/*
+Penjelasan:
+- name: menyimpan nama buah.
+- color: menyimpan warna buah.
+- Fruits(): constructor untuk menginisialisasi nama dan warna.
+- tampilkanInformasi(): menampilkan informasi umum buah.
+- tumbuh(): method yang menggambarkan proses pertumbuhan buah.
+ */
