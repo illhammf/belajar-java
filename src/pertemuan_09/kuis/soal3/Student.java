@@ -24,3 +24,13 @@ public class Student extends Person {
         System.out.println(name + " sedang belajar.");
     }
 }
+
+/*
+Penjelasan:
+- extends Person: menjadikan Student sebagai subclass dari Person.
+- super(name, age): memanggil constructor superclass.
+- studentId: menyimpan nomor induk mahasiswa.
+- major: menyimpan program studi.
+- tampilkanDetail(): menampilkan informasi umum dan informasi khusus mahasiswa.
+- belajar(): method tambahan khusus mahasiswa.
+*/
