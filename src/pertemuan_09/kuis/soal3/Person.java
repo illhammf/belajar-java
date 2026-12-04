@@ -19,3 +19,12 @@ public class Person {
         System.out.println("Halo, nama saya " + name + ".");
     }
 }
+
+/*
+Penjelasan:
+- name: menyimpan nama seseorang.
+- age: menyimpan usia seseorang.
+- Person(): constructor untuk menginisialisasi nama dan usia.
+- tampilkanInformasi(): menampilkan informasi umum.
+- perkenalan(): menampilkan kalimat perkenalan.
+*/
