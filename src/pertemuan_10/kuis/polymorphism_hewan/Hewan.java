@@ -20,3 +20,11 @@ public abstract class Hewan {
 
     public abstract void bersuara();
 }
+
+/*
+Penjelasan penting:
+- abstract class Hewan: class induk yang tidak dibuat objeknya secara langsung.
+- protected String nama: atribut yang dapat digunakan subclass.
+- abstract void makan(): method abstrak yang harus diimplementasikan subclass.
+- Method abstrak lainnya mewakili perilaku hewan yang berbeda-beda.
+*/
