@@ -16,3 +16,11 @@ public class Hewan {
         System.out.println("Nama hewan: " + nama);
     }
 }
+
+/*
+Penjelasan:
+- Hewan merupakan superclass.
+- nama menyimpan nama hewan.
+- bersuara() merupakan method yang nantinya akan di-override oleh subclass.
+- tampilkanNama() merupakan method umum yang dapat digunakan oleh semua subclass.
+*/
