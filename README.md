@@ -29,7 +29,7 @@ Berikut merupakan daftar materi yang dipelajari berdasarkan urutan pertemuan per
 | [Pertemuan 07](src/pertemuan_07/) | Memory Management | ✅ |
 | [Pertemuan 08](src/pertemuan_08/) | Inheritance (Basic & Case Study) | ✅ |
 | [Pertemuan 09](src/pertemuan_09/) | Inheritance (Detail) | ✅ |
-| [Pertemuan 10](src/pertemuan_10/) | Polymorphism | ⏳ |
+| [Pertemuan 10](src/pertemuan_10/) | Polymorphism | ✅ |
 | Pertemuan 11 | - | ⏳ |
 | Pertemuan 12 | - | ⏳ |
 | Pertemuan 13 | - | ⏳ |
