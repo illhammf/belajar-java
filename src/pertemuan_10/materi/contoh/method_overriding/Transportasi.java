@@ -16,3 +16,11 @@ public class Transportasi {
         System.out.println(nama + " sedang bergerak.");
     }
 }
+
+/*
+Penjelasan:
+- Transportasi merupakan superclass.
+- nama menyimpan nama transportasi.
+- tampilkanNama() merupakan method umum.
+- bergerak() merupakan method yang akan di-override oleh subclass.
+*/
