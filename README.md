@@ -100,7 +100,7 @@ Berikut merupakan tahapan pengembangan EcoCycle berdasarkan materi perkuliahan y
 | [07](src/project_ecocycle/pertemuan_07/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Memory Management | ✅ |
 | [08](src/project_ecocycle/pertemuan_08/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Inheritance (Basic & Case Study) | ✅ |
 | [09](src/project_ecocycle/pertemuan_09/) | Pengembangan Sistem EcoCycle | Copy materi Inheritance pert8 (Basic & Case Study) | ✅ |
-| 10 | - | Materi Pertemuan 01–10 | ⏳ |
+| [10](src/project_ecocycle/pertemuan_10/) | Pengembangan Sistem EcoCycle bagian Main | Implementasi Polymorphism pada EcoCycle | ✅ |
 | 11 | - | Materi Pertemuan 01–11 | ⏳ |
 | 12 | - | Materi Pertemuan 01–12 | ⏳ |
 | 13 | - | Materi Pertemuan 01–13 | ⏳ |
