@@ -30,7 +30,7 @@ Berikut merupakan daftar materi yang dipelajari berdasarkan urutan pertemuan per
 | [Pertemuan 08](src/pertemuan_08/) | Inheritance (Basic & Case Study) | ✅ |
 | [Pertemuan 09](src/pertemuan_09/) | Inheritance (Detail) | ✅ |
 | [Pertemuan 10](src/pertemuan_10/) | Polymorphism | ✅ |
-| Pertemuan 11 | - | ⏳ |
+| [Pertemuan 11](src/pertemuan_11/) | Exception Handling | ⏳ |
 | Pertemuan 12 | - | ⏳ |
 | Pertemuan 13 | - | ⏳ |
 | Pertemuan 14 | - | ⏳ |
@@ -54,7 +54,7 @@ Pertemuan 07  ████████████████████ 100%
 Pertemuan 08  ████████████████████ 100%
 Pertemuan 09  ████████████████████ 100%
 Pertemuan 10  ████████████████████ 100%
-Pertemuan 11  ░░░░░░░░░░░░░░░░░░░░   0%
+Pertemuan 11  ██░░░░░░░░░░░░░░░░░░  15%
 Pertemuan 12  ░░░░░░░░░░░░░░░░░░░░   0%
 Pertemuan 13  ░░░░░░░░░░░░░░░░░░░░   0%
 Pertemuan 14  ░░░░░░░░░░░░░░░░░░░░   0%
