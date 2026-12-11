@@ -1,4 +1,4 @@
-package pertemuan_11.materi.contoh.01_try_catch;
+package pertemuan_11.materi.contoh.contoh_01_try_catch;
 
 import java.util.Scanner;
 
