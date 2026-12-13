@@ -12,7 +12,7 @@ public class DemoTryFinally {
         System.out.println("       DEMO TRY-FINALLY JAVA");
         System.out.println("================================");
 
-        try {
+        try { // Blok try berisi proses input dan operasi pembagian.
 
             System.out.print("Masukkan angka pertama: ");
             int angkaPertama = Integer.parseInt(input.nextLine());
@@ -27,6 +27,7 @@ public class DemoTryFinally {
             System.out.println("Angka kedua   : " + angkaKedua);
             System.out.println("Hasil         : " + hasil);
 
+        // Program menggunakan dua blok catch agar setiap jenis kesalahan mendapatkan pesan yang berbeda.
         } catch (NumberFormatException e) {
 
             System.out.println("\nError: Input harus berupa angka!");
@@ -35,11 +36,11 @@ public class DemoTryFinally {
 
             System.out.println("\nError: Pembagian dengan nol tidak diperbolehkan!");
 
-        } finally {
+        } finally { // Blok finally dijalankan setelah proses try dan catch selesai, baik perhitungan berhasil maupun terjadi Exception yang tertangani.
 
             System.out.println("\n================================");
             System.out.println("Blok finally sedang dijalankan.");
-            input.close();
+            input.close(); // Pada contoh ini, blok finally digunakan untuk menutup Scanner melalui method close() agar tidak terjadi memory leak.
             System.out.println("Scanner berhasil ditutup.");
             System.out.println("Proses akhir program selesai.");
             System.out.println("================================");
