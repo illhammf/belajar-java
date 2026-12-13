@@ -4,12 +4,15 @@ import java.util.Scanner;
 
 public class DemoThrowException {
 
-    static void validasiUmur(int umur) {
+    static void validasiUmur(int umur) { // Method ini bertugas memeriksa apakah umur mahasiswa memenuhi ketentuan pendaftaran.
 
         if (umur <= 0) {
             throw new IllegalArgumentException(
                 "Umur harus lebih dari 0!"
             );
+        // Kondisi tersebut memeriksa apakah umur kurang dari atau sama dengan nol.
+        // Jika kondisi terpenuhi, program menjalankan throw untuk melontarkan Exception.
+
         }
 
         if (umur < 17) {
