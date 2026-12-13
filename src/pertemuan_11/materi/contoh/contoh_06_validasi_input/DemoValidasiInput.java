@@ -4,10 +4,11 @@ import java.util.Scanner;
 
 public class DemoValidasiInput {
 
-    static int bacaBilanganPositif(Scanner input) {
+    static int bacaBilanganPositif(Scanner input) { // Method ini bertugas membaca dan memvalidasi bilangan positif.
 
         while (true) {
-
+            // Perulangan ini memastikan pengguna dapat mencoba kembali ketika input tidak sesuai aturan.
+            //Jika input valid, method mengembalikan nilai melalui return.
             try {
 
                 System.out.print("Masukkan bilangan positif: ");
