@@ -60,7 +60,7 @@ Pertemuan 13  ░░░░░░░░░░░░░░░░░░░░   0%
 Pertemuan 14  ░░░░░░░░░░░░░░░░░░░░   0%
 ```
 
-**Progress pembelajaran: 10 dari 14 pertemuan (71,43%).**
+**Progress pembelajaran: 11 dari 14 pertemuan (78,57%).**
 
 > Progress akan diperbarui seiring bertambahnya materi, contoh program, latihan, dan dokumentasi setiap pertemuan.
 
