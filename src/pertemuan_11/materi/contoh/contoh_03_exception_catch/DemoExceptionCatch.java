@@ -8,7 +8,7 @@ public class DemoExceptionCatch {
 
         Scanner input = new Scanner(System.in);
 
-        String[] mahasiswa = {
+        String[] mahasiswa = { // membuat array mahasiswa
             "Ilham",
             "Adelia",
             "Dafa",
@@ -28,7 +28,7 @@ public class DemoExceptionCatch {
             );
         }
 
-        try {
+        try { // blok try berisi operasi yang berpotensi menimbulkan exception
 
             System.out.print("\nMasukkan indeks mahasiswa: ");
             int index = Integer.parseInt(input.nextLine());
@@ -36,7 +36,7 @@ public class DemoExceptionCatch {
             System.out.println("\n=== DATA MAHASISWA ===");
             System.out.println("Nama: " + mahasiswa[index]);
 
-        } catch (Exception e) {
+        } catch (Exception e) { // blok catch menangkap exception yang terjadi pada blok try
 
             System.out.println("\nTerjadi kesalahan!");
 
