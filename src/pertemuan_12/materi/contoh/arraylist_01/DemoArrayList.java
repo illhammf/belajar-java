@@ -1,5 +1,4 @@
-
-package pertemuan_12.materi.contoh.arraylist;
+package pertemuan_12.materi.contoh.arraylist_01;
 
 import java.util.ArrayList;
 
