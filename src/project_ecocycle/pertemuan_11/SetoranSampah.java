@@ -75,3 +75,10 @@ public class SetoranSampah {
         return String.format("%,.0f", nilai).replace(',', '.');
     }
 }
+
+/*
+- throw new IllegalArgumentException(...) melempar exception ketika nilai tidak sesuai aturan.
+- Double.isFinite() mencegah nilai khusus seperti NaN dan Infinity.
+- trim() menghilangkan spasi di awal dan akhir nama.
+- Constructor tetap menggunakan setter, sehingga validasi otomatis dijalankan saat objek dibuat.
+*/
