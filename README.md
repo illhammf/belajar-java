@@ -4,7 +4,7 @@ Repository ini merupakan dokumentasi pembelajaran **Java Programming** dan **Pem
 
 Repository ini dibuat sebagai media belajar, dokumentasi praktik pemrograman, sekaligus arsip perkembangan kemampuan dalam memahami dan mengimplementasikan bahasa pemrograman Java.
 
-Pembelajaran disusun secara bertahap, dimulai dari pengenalan Object-Oriented Programming, tipe data, variabel, method, expression, control statement, function, dan parameter. Selanjutnya, pembahasan berlanjut pada berbagai konsep OOP seperti encapsulation, memory management, inheritance, dan materi lainnya sesuai dengan kurikulum perkuliahan.
+Pembelajaran disusun secara bertahap, dimulai dari pengenalan Object-Oriented Programming, tipe data, variabel, method, expression, control statement, function, dan parameter. Selanjutnya, pembahasan berlanjut pada berbagai konsep OOP seperti encapsulation, memory management, inheritance, polymorphism, exception handling, dan materi lainnya sesuai dengan kurikulum perkuliahan.
 
 Setiap materi dilengkapi dengan dokumentasi penjelasan, contoh implementasi kode, serta latihan atau kuis apabila tersedia. Dengan demikian, repository ini tidak hanya berfungsi sebagai tempat penyimpanan source code, tetapi juga sebagai referensi untuk memahami konsep pemrograman secara lebih terstruktur.
 
@@ -25,7 +25,7 @@ Berikut merupakan daftar materi yang dipelajari berdasarkan urutan pertemuan per
 | [Pertemuan 03](src/pertemuan_03/) | Control Statement | ✅ |
 | [Pertemuan 04](src/pertemuan_04/) | Function and Parameter | ✅ |
 | [Pertemuan 05](src/pertemuan_05/) | Encapsulation (Concept) | ✅ |
-| [Pertemuan 06](src/pertemuan_06/) | Implementation Encapsulations in Case Study | ✅ |
+| [Pertemuan 06](src/pertemuan_06/) | Implementation Encapsulation in Case Study | ✅ |
 | [Pertemuan 07](src/pertemuan_07/) | Memory Management | ✅ |
 | [Pertemuan 08](src/pertemuan_08/) | Inheritance (Basic & Case Study) | ✅ |
 | [Pertemuan 09](src/pertemuan_09/) | Inheritance (Detail) | ✅ |
@@ -33,7 +33,7 @@ Berikut merupakan daftar materi yang dipelajari berdasarkan urutan pertemuan per
 | [Pertemuan 11](src/pertemuan_11/) | Exception Handling | ✅ |
 | [Pertemuan 12](src/pertemuan_12/) | Standard Template Library | ⏳ |
 | [Pertemuan 13](src/pertemuan_13/) | Java GUI (Graphical User Interface) | ⏳ |
-| [Pertemuan 14](src/pertemuan_14/) | Class Presentation and Cource Review | ⏳ |
+| [Pertemuan 14](src/pertemuan_14/) | Class Presentation and Course Review | ⏳ |
 
 > Materi setiap pertemuan akan diperbarui secara bertahap mengikuti proses pembelajaran dan materi perkuliahan.
 
@@ -72,9 +72,9 @@ Pertemuan 14  ░░░░░░░░░░░░░░░░░░░░   0%
 
 Project ini dibuat sebagai sarana praktik untuk mengimplementasikan materi yang telah dipelajari selama perkuliahan ke dalam sebuah program yang memiliki struktur dan permasalahan yang lebih terarah.
 
-Dalam pengembangannya, EcoCycle menggunakan pendekatan bertahap dan kumulatif. Artinya, setiap versi project tidak hanya menerapkan materi pada pertemuan tersebut, tetapi juga mempertahankan dan mengembangkan seluruh konsep dari pertemuan-pertemuan sebelumnya.
+Dalam pengembangannya, EcoCycle menggunakan pendekatan **bertahap dan kumulatif**. Artinya, setiap versi project tidak hanya menerapkan materi pada pertemuan tersebut, tetapi juga mempertahankan dan mengembangkan seluruh konsep dari pertemuan-pertemuan sebelumnya.
 
-Sebagai contoh, ketika project memasuki Pertemuan 05, implementasinya sudah mencakup materi Pertemuan 01 hingga Pertemuan 05. Begitu juga pada Pertemuan 08, project sudah mengintegrasikan materi dari Pertemuan 01 hingga Pertemuan 08.
+Sebagai contoh, ketika project memasuki Pertemuan 05, implementasinya sudah mencakup materi Pertemuan 01 hingga Pertemuan 05. Begitu juga pada Pertemuan 11, project sudah mengintegrasikan berbagai konsep yang telah dipelajari dari Pertemuan 01 hingga Pertemuan 11.
 
 Dengan pendekatan ini, setiap folder pertemuan merepresentasikan perkembangan project dari waktu ke waktu.
 
@@ -82,7 +82,7 @@ Dengan pendekatan ini, setiap folder pertemuan merepresentasikan perkembangan pr
 
 - Menerapkan konsep Java dan OOP ke dalam sebuah project praktik.
 - Memahami hubungan antara class, object, attribute, constructor, dan method.
-- Mengimplementasikan konsep encapsulation, inheritance, dan konsep OOP lainnya.
+- Mengimplementasikan konsep encapsulation, inheritance, polymorphism, exception handling, dan konsep OOP lainnya.
 - Mengembangkan struktur program secara bertahap berdasarkan materi perkuliahan.
 - Memahami bagaimana suatu konsep pemrograman dapat digunakan untuk menyelesaikan permasalahan dalam sebuah aplikasi.
 - Membiasakan penulisan kode yang terstruktur, terorganisasi, dan mudah dikembangkan.
@@ -96,12 +96,12 @@ Berikut merupakan tahapan pengembangan EcoCycle berdasarkan materi perkuliahan y
 | [03](src/project_ecocycle/pertemuan_03/) | Implementasi Awal EcoCycle | Materi Pertemuan 01–03: Introduction to OOP, Data Type, Variable, Method, Expression, dan Control Statement | ✅ |
 | [04](src/project_ecocycle/pertemuan_04/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Function and Parameter | ✅ |
 | [05](src/project_ecocycle/pertemuan_05/) | Sistem Setoran Sampah | Seluruh materi sebelumnya + Encapsulation (Concept) | ✅ |
-| [06](src/project_ecocycle/pertemuan_06/) | Pengembangan Sistem Setoran | Seluruh materi sebelumnya + Implementation Encapsulations in Case Study | ✅ |
+| [06](src/project_ecocycle/pertemuan_06/) | Pengembangan Sistem Setoran | Seluruh materi sebelumnya + Implementation Encapsulation in Case Study | ✅ |
 | [07](src/project_ecocycle/pertemuan_07/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Memory Management | ✅ |
 | [08](src/project_ecocycle/pertemuan_08/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Inheritance (Basic & Case Study) | ✅ |
-| [09](src/project_ecocycle/pertemuan_09/) | Pengembangan Sistem EcoCycle | Copy materi Inheritance pert8 (Basic & Case Study) | ✅ |
-| [10](src/project_ecocycle/pertemuan_10/) | Pengembangan Sistem EcoCycle bagian Main | Implementasi Polymorphism pada EcoCycle | ✅ |
-| 11 | - | Materi Pertemuan 01–11 | ⏳ |
+| [09](src/project_ecocycle/pertemuan_09/) | Pengembangan Struktur Inheritance | Penguatan dan pengembangan konsep Inheritance, termasuk Multilevel Inheritance dan Interface | ✅ |
+| [10](src/project_ecocycle/pertemuan_10/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Polymorphism | ✅ |
+| [11](src/project_ecocycle/pertemuan_11/) | Pengembangan Validasi dan Penanganan Kesalahan | Seluruh materi sebelumnya + Exception Handling | ✅ |
 | 12 | - | Materi Pertemuan 01–12 | ⏳ |
 | 13 | - | Materi Pertemuan 01–13 | ⏳ |
 | 14 | - | Materi Pertemuan 01–14 | ⏳ |
@@ -168,16 +168,39 @@ Belajar Java/
 │   ├── pertemuan_07/
 │   ├── pertemuan_08/
 │   │
+│   ├── pertemuan_09/
+│   │   ├── materi/
+│   │   ├── kuis/
+│   │   └── README.md
+│   │
+│   ├── pertemuan_10/
+│   │   ├── materi/
+│   │   ├── kuis/
+│   │   └── README.md
+│   │
+│   ├── pertemuan_11/
+│   │   ├── materi/
+│   │   │   └── contoh/
+│   │   ├── kuis/
+│   │   └── README.md
+│   │
 │   └── project_ecocycle/
 │       ├── pertemuan_03/
 │       ├── pertemuan_04/
 │       ├── pertemuan_05/
 │       ├── pertemuan_06/
 │       ├── pertemuan_07/
-│       └── pertemuan_08/
+│       ├── pertemuan_08/
+│       ├── pertemuan_09/
+│       ├── pertemuan_10/
+│       └── pertemuan_11/
 │
+├── .gitignore
+├── .classpath
 └── README.md
 ```
+
+*Catatan: Struktur di atas merupakan gambaran direktori utama. Isi setiap folder dapat berkembang mengikuti kebutuhan materi dan praktik perkuliahan.*
 
 ### Penjelasan Direktori
 
@@ -188,9 +211,12 @@ Direktori ini digunakan untuk menyimpan seluruh materi pembelajaran berdasarkan 
 Setiap folder pertemuan dapat memiliki beberapa direktori dan file pendukung:
 
 - `README.md` — Dokumentasi penjelasan materi yang dipelajari.
+- `materi/` — Pengelompokan materi pembelajaran.
 - `contoh/` — Kumpulan implementasi kode berdasarkan contoh yang terdapat dalam slide materi perkuliahan.
 - `kuis/` — Kumpulan latihan, soal, dan tugas pemrograman apabila tersedia.
 - File lainnya — Source code atau dokumen pendukung sesuai kebutuhan materi.
+
+Tidak semua pertemuan harus memiliki struktur folder yang sama. Susunan direktori disesuaikan dengan karakteristik materi dan instruksi perkuliahan.
 
 **2. `src/project_ecocycle/`**
 
@@ -231,4 +257,4 @@ GitHub: [@illhammf](https://github.com/illhammf)
 
 *Learning Java, Understanding OOP, and Building Something Useful.*
 
-> Mempelajari Java, Memahami OOP, dan Membangun Sesuatu yang Bermanfaat
+> Mempelajari Java, Memahami OOP, dan Membangun Sesuatu yang Bermanfaat.
