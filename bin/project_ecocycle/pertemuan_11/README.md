@@ -1,28 +1,28 @@
-# EcoCycle — Pertemuan 10 (Polymorphism)
+# EcoCycle — Pertemuan 11 (Exception Handling)
 
-EcoCycle merupakan project simulasi sistem bank sampah yang dikembangkan menggunakan bahasa pemrograman Java dengan pendekatan **Object-Oriented Programming (OOP)**.
+EcoCycle merupakan project simulasi sistem bank sampah yang dikembangkan menggunakan bahasa pemrograman Java dengan pendekatan Object-Oriented Programming (OOP).
 
-Pada Pertemuan 10, project ini dikembangkan dengan menerapkan konsep **Polymorphism (Polimorfisme)**. Pengembangan dilakukan dengan mempertahankan struktur Inheritance, Encapsulation, dan Interface dari pertemuan sebelumnya, kemudian memperluas penggunaan referensi superclass untuk mengelola berbagai objek setoran.
+Pada pertemuan sebelumnya, project EcoCycle telah dikembangkan dengan menerapkan konsep **Inheritance, Interface, dan Polymorphism**. Struktur superclass dan subclass memungkinkan setiap jenis sampah memiliki karakteristik serta perilaku yang berbeda.
 
-Jika pada Pertemuan 09 objek setoran dibuat secara langsung di dalam program, pada Pertemuan 10 pengguna dapat menambahkan transaksi melalui input menggunakan `Scanner`. Setiap objek setoran kemudian disimpan dalam sebuah `ArrayList` bertipe `SetoranSampah`.
+Pada Pertemuan 11, project ini dikembangkan lebih lanjut dengan menerapkan konsep **Exception Handling**. Tujuannya adalah agar aplikasi dapat menangani kesalahan ketika pengguna memasukkan data yang tidak sesuai dengan tipe data yang diharapkan.
 
-Melalui implementasi ini, berbagai jenis setoran dapat diproses menggunakan referensi superclass yang sama, tetapi tetap menjalankan perilaku sesuai dengan class objek sebenarnya.
+Implementasi dilakukan pada proses input menu, berat sampah, dan harga per kilogram menggunakan mekanisme `try-catch`, sehingga program dapat meminta pengguna memasukkan kembali data yang benar tanpa harus langsung mengalami penghentian akibat kesalahan input.
 
-Project ini juga mempertahankan penggunaan interface `DapatDidaurUlang` untuk menjalankan proses daur ulang dari masing-masing jenis sampah.
+Selain itu, struktur OOP yang telah dibuat pada pertemuan sebelumnya tetap dipertahankan agar pengembangan project berlangsung secara bertahap.
 
 ## 📚 Daftar Isi
 
 - [Tujuan Pengembangan](#-tujuan-pengembangan)
-- [Perkembangan dari Pertemuan 09](#-perkembangan-dari-pertemuan-09)
 - [Struktur Folder](#-struktur-folder)
 - [Gambaran Arsitektur](#-gambaran-arsitektur)
-- [1. SetoranSampah.java](#1-setoransampahjava)
-- [2. DapatDidaurUlang.java](#2-dapatdidaurulangjava)
+- [1. DapatDidaurUlang.java](#1-dapatdidaurulangjava)
+- [2. SetoranSampah.java](#2-setoransampahjava)
 - [3. SetoranKertas.java](#3-setorankertasjava)
 - [4. SetoranPlastik.java](#4-setoranplastikjava)
 - [5. SetoranBotolPET.java](#5-setoranbotolpetjava)
 - [6. EcoCycle.java](#6-ecocyclejava)
-- [Konsep OOP yang Diterapkan](#-konsep-oop-yang-diterapkan)
+- [Konsep Exception Handling](#-konsep-exception-handling)
+- [Konsep OOP yang Dipertahankan](#-konsep-oop-yang-dipertahankan)
 - [Alur Program](#-alur-program)
 - [Output Program](#-output-program)
 - [Cara Menjalankan Program](#-cara-menjalankan-program)
@@ -30,72 +30,60 @@ Project ini juga mempertahankan penggunaan interface `DapatDidaurUlang` untuk me
 
 ## 🎯 Tujuan Pengembangan
 
-Pengembangan EcoCycle pada Pertemuan 10 bertujuan untuk:
+Pengembangan EcoCycle pada Pertemuan 11 bertujuan untuk:
 
-1. Memahami konsep Polymorphism dalam pemrograman Java.
-2. Memahami hubungan antara Inheritance dan Polymorphism.
-3. Mengimplementasikan Runtime Polymorphism menggunakan referensi superclass.
-4. Memanfaatkan Method Overriding untuk menghasilkan perilaku berbeda pada setiap subclass.
-5. Menggunakan `ArrayList` untuk menyimpan berbagai objek dengan tipe superclass yang sama.
-6. Mengimplementasikan input pengguna menggunakan `Scanner`.
-7. Menggunakan struktur percabangan `switch` untuk menentukan jenis setoran.
-8. Menggunakan perulangan `do-while` untuk menjalankan menu aplikasi secara berulang.
-9. Mengimplementasikan interface `DapatDidaurUlang` untuk menjalankan proses daur ulang.
-10. Menghitung total nilai transaksi secara dinamis berdasarkan seluruh data setoran.
-
-## 🔄 Perkembangan dari Pertemuan 09
-
-Pada Pertemuan 09, EcoCycle telah menerapkan beberapa konsep Inheritance dan Interface.
-
-Class `SetoranSampah` menjadi superclass, sedangkan `SetoranKertas` dan `SetoranPlastik` menjadi subclass. Selanjutnya, `SetoranBotolPET` dikembangkan sebagai subclass dari `SetoranPlastik`.
-
-Project sebelumnya juga telah menerapkan Method Overriding dan Polymorphism melalui parameter bertipe superclass serta interface.
-
-Pada Pertemuan 10, implementasi tersebut dikembangkan lebih lanjut.
-
-| Aspek | Pertemuan 09 | Pertemuan 10 |
-|---|---|---|
-| Pembuatan objek | Objek dibuat langsung dalam source code | Objek dibuat berdasarkan input pengguna |
-| Pengelolaan transaksi | Variabel objek terpisah | `ArrayList<SetoranSampah>` |
-| Polymorphism | Menggunakan parameter superclass | Digunakan untuk mengelola seluruh transaksi |
-| Method Overriding | Sudah diterapkan | Dimanfaatkan dalam pemrosesan objek |
-| Interface | `DapatDidaurUlang` | Tetap digunakan untuk proses daur ulang |
-| Input pengguna | Data transaksi sudah ditentukan | Menggunakan `Scanner` |
-| Perhitungan transaksi | Menjumlahkan tiga nilai setoran | Menjumlahkan seluruh transaksi dalam koleksi |
-
-Dengan pengembangan ini, EcoCycle menjadi lebih dinamis karena pengguna dapat menambahkan berbagai jenis transaksi tanpa harus mengubah data secara langsung di dalam source code.
+1. Memahami konsep Exception Handling pada Java.
+2. Menggunakan blok `try` untuk menjalankan kode yang berpotensi menghasilkan exception.
+3. Menggunakan blok `catch` untuk menangani exception.
+4. Mengenali dan menangani `NumberFormatException`.
+5. Mengimplementasikan perulangan `while` untuk meminta input kembali ketika terjadi kesalahan.
+6. Menerapkan validasi input menggunakan `Integer.parseInt()` dan `Double.parseDouble()`.
+7. Menjaga agar aplikasi tetap berjalan ketika pengguna memasukkan data dengan format yang tidak sesuai.
+8. Mempertahankan konsep Encapsulation, Inheritance, Interface, dan Polymorphism dari pertemuan sebelumnya.
+9. Mengintegrasikan Exception Handling ke dalam aplikasi simulasi bank sampah EcoCycle.
 
 ## 📂 Struktur Folder
 
-Berikut struktur project EcoCycle pada Pertemuan 10:
+Berikut struktur project EcoCycle pada Pertemuan 11:
 
 ```text
-pertemuan_10/
+project_ecocycle/
 │
-├── EcoCycle.java
-├── SetoranSampah.java
-├── SetoranKertas.java
-├── SetoranPlastik.java
-├── SetoranBotolPET.java
-├── DapatDidaurUlang.java
+├── pertemuan_03/
+├── pertemuan_04/
+├── pertemuan_05/
+├── pertemuan_06/
+├── pertemuan_07/
+├── pertemuan_08/
+├── pertemuan_09/
+├── pertemuan_10/
 │
-└── README.md
+└── pertemuan_11/
+    │
+    ├── EcoCycle.java
+    ├── SetoranSampah.java
+    ├── SetoranKertas.java
+    ├── SetoranPlastik.java
+    ├── SetoranBotolPET.java
+    ├── DapatDidaurUlang.java
+    │
+    └── README.md
 ```
 
 ### Keterangan File
 
 | File | Fungsi |
 |---|---|
-| `EcoCycle.java` | Class utama untuk menjalankan aplikasi, menerima input, mengelola transaksi, dan menampilkan ringkasan |
-| `SetoranSampah.java` | Superclass yang menyimpan atribut dan method umum setoran sampah |
-| `SetoranKertas.java` | Subclass untuk merepresentasikan setoran sampah kertas |
-| `SetoranPlastik.java` | Subclass untuk merepresentasikan setoran sampah plastik |
-| `SetoranBotolPET.java` | Subclass dari `SetoranPlastik` untuk merepresentasikan setoran botol PET |
-| `DapatDidaurUlang.java` | Interface yang mendefinisikan perilaku proses daur ulang |
+| `EcoCycle.java` | Class utama untuk menjalankan aplikasi, menampilkan menu, menerima input, dan mengelola transaksi. |
+| `SetoranSampah.java` | Superclass yang menyimpan atribut dan method umum setiap transaksi setoran sampah. |
+| `SetoranKertas.java` | Subclass untuk merepresentasikan setoran sampah kertas. |
+| `SetoranPlastik.java` | Subclass untuk merepresentasikan setoran sampah plastik. |
+| `SetoranBotolPET.java` | Subclass dari `SetoranPlastik` yang merepresentasikan setoran botol PET. |
+| `DapatDidaurUlang.java` | Interface yang mendefinisikan perilaku proses daur ulang. |
 
 ## 🏗️ Gambaran Arsitektur
 
-Project EcoCycle menggunakan struktur Inheritance dan Interface yang telah dikembangkan pada pertemuan sebelumnya, kemudian memanfaatkannya untuk menerapkan Polymorphism secara lebih luas.
+Project EcoCycle tetap menggunakan struktur pewarisan yang telah dikembangkan pada pertemuan sebelumnya.
 
 ### 1. Hierarchical Inheritance
 
@@ -122,19 +110,19 @@ Pada EcoCycle, `SetoranBotolPET` mewarisi `SetoranPlastik`, sedangkan `SetoranPl
 
 ```text
        SetoranSampah
-              |
-              v
+             |
+             v
        SetoranPlastik
-              |
-              v
+             |
+             v
        SetoranBotolPET
 ```
 
-Dengan struktur ini, `SetoranBotolPET` dapat menggunakan fitur yang berasal dari dua tingkat superclass.
+Dengan struktur tersebut, `SetoranBotolPET` dapat menggunakan fitur yang berasal dari dua tingkat superclass.
 
 ### 3. Interface
 
-EcoCycle menggunakan interface `DapatDidaurUlang` untuk mendefinisikan perilaku daur ulang.
+EcoCycle juga menggunakan interface `DapatDidaurUlang` untuk mendefinisikan perilaku daur ulang.
 
 ```text
        DapatDidaurUlang
@@ -142,46 +130,84 @@ EcoCycle menggunakan interface `DapatDidaurUlang` untuk mendefinisikan perilaku 
         +------+------+
         |             |
         v             v
-  SetoranKertas  SetoranPlastik
-                       |
-                       v
+ SetoranKertas  SetoranPlastik
+                      |
+                      v
                 SetoranBotolPET
 ```
 
-`SetoranKertas` dan `SetoranPlastik` mengimplementasikan interface secara langsung.
+Interface tersebut mendefinisikan method `prosesDaurUlang()` yang diimplementasikan oleh class terkait.
 
-Sementara itu, `SetoranBotolPET` memperoleh kemampuan tersebut melalui pewarisan dari `SetoranPlastik`, kemudian melakukan overriding terhadap method `prosesDaurUlang()`.
+### 4. Hubungan Exception Handling dengan Arsitektur
 
-### 4. Polymorphism
+Pada Pertemuan 11, Exception Handling diterapkan terutama pada class `EcoCycle.java`.
 
-Polymorphism merupakan kemampuan suatu referensi untuk digunakan dengan berbagai jenis objek yang memiliki perilaku berbeda.
-
-Pada EcoCycle, penerapannya menggunakan referensi superclass `SetoranSampah`.
+Class tersebut bertanggung jawab menerima input pengguna. Oleh karena itu, bagian pembacaan input menjadi salah satu bagian yang perlu dilindungi dari kesalahan format data.
 
 ```text
-              SetoranSampah
-             (Superclass Reference)
-                     |
-                     v
-          ArrayList<SetoranSampah>
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-     SetoranKertas  SetoranPlastik  SetoranBotolPET
+             EcoCycle
+                 |
+                 v
+           Membaca Input
+                 |
+                 v
+             try-catch
+                 |
+          +------+------+
+          |             |
+          v             v
+       Berhasil       Exception
+          |             |
+          v             v
+     Proses Data    Tampilkan Pesan
+                        |
+                        v
+                   Input Ulang
 ```
 
-Ketiga jenis objek tersebut dapat disimpan dalam satu koleksi bertipe `ArrayList<SetoranSampah>`.
+Dengan pendekatan ini, kesalahan input tidak langsung menghentikan keseluruhan proses aplikasi.
 
-Ketika method `tampilkanInformasi()` dipanggil, Java akan menjalankan implementasi sesuai dengan objek sebenarnya.
+## 1. DapatDidaurUlang.java
 
-Inilah penerapan Runtime Polymorphism dalam project EcoCycle.
+`DapatDidaurUlang` merupakan interface yang digunakan untuk mendefinisikan perilaku daur ulang pada setiap jenis sampah.
 
-## 1. SetoranSampah.java
+### Source Code
+
+```java
+package project_ecocycle.pertemuan_11;
+
+public interface DapatDidaurUlang {
+
+    void prosesDaurUlang();
+}
+```
+
+### Penjelasan
+
+Keyword `interface` digunakan untuk membuat kontrak yang harus dipenuhi oleh class yang mengimplementasikannya.
+
+Method:
+
+```java
+void prosesDaurUlang();
+```
+
+merupakan deklarasi method tanpa implementasi.
+
+Class yang menggunakan interface ini harus menyediakan implementasi method tersebut.
+
+Pada EcoCycle, interface ini digunakan oleh:
+
+- `SetoranKertas`
+- `SetoranPlastik`
+
+Sementara itu, `SetoranBotolPET` mendapatkan perilaku tersebut melalui inheritance dari `SetoranPlastik`.
+
+## 2. SetoranSampah.java
 
 `SetoranSampah` merupakan superclass utama yang menjadi dasar bagi seluruh jenis setoran sampah.
 
-Class ini mempertahankan implementasi Encapsulation dari pertemuan sebelumnya serta menyediakan atribut dan method umum yang dapat digunakan oleh subclass.
+Class ini menyimpan data umum yang dimiliki setiap transaksi setoran.
 
 ### Atribut
 
@@ -197,7 +223,7 @@ Penjelasan:
 - `berat`: Menyimpan berat sampah dalam kilogram.
 - `hargaPerKg`: Menyimpan harga sampah per kilogram.
 
-Seluruh atribut menggunakan access modifier `private` untuk menerapkan Encapsulation.
+Semua atribut menggunakan access modifier `private` untuk menerapkan Encapsulation.
 
 ### Constructor
 
@@ -213,9 +239,9 @@ public SetoranSampah(
 }
 ```
 
-Constructor digunakan untuk menginisialisasi objek setoran ketika dibuat.
+Constructor digunakan untuk menginisialisasi objek ketika dibuat.
 
-Setter dipanggil melalui constructor agar nilai yang diberikan melewati proses validasi.
+Pada implementasi ini, constructor memanggil setter agar nilai yang diberikan melewati proses validasi.
 
 ### Getter dan Setter
 
@@ -256,8 +282,6 @@ Rumus:
 
 **Nilai Setoran = Berat Sampah × Harga per Kg**
 
-Method ini dapat digunakan oleh seluruh subclass karena diwariskan dari superclass.
-
 ### Method tampilkanInformasi()
 
 ```java
@@ -271,8 +295,6 @@ public void tampilkanInformasi() {
 
 Method ini menampilkan informasi umum mengenai transaksi setoran.
 
-Pada subclass, method ini dapat di-override untuk menambahkan informasi khusus sesuai jenis sampah.
-
 ### Method formatRupiah()
 
 ```java
@@ -281,49 +303,13 @@ protected String formatRupiah(double nilai) {
 }
 ```
 
-Method ini digunakan untuk memformat angka menjadi bentuk nilai rupiah agar lebih mudah dibaca.
+Method ini digunakan untuk memformat angka agar lebih mudah dibaca dalam bentuk nilai rupiah.
 
 Access modifier `protected` memungkinkan method digunakan oleh subclass.
 
-## 2. DapatDidaurUlang.java
-
-`DapatDidaurUlang` merupakan interface yang digunakan untuk mendefinisikan perilaku daur ulang pada jenis sampah.
-
-### Source Code
-
-```java
-public interface DapatDidaurUlang {
-
-    void prosesDaurUlang();
-}
-```
-
-### Penjelasan
-
-Keyword `interface` digunakan untuk membuat sebuah kontrak yang harus dipenuhi oleh class yang mengimplementasikannya.
-
-Method:
-
-```java
-void prosesDaurUlang();
-```
-
-merupakan deklarasi method tanpa implementasi.
-
-Class yang mengimplementasikan interface ini wajib menyediakan implementasi method tersebut.
-
-Dalam EcoCycle, kemampuan daur ulang diterapkan pada:
-
-- `SetoranKertas`
-- `SetoranPlastik`
-
-Class `SetoranBotolPET` juga memiliki kemampuan tersebut melalui pewarisan dari `SetoranPlastik`.
-
-Dengan menggunakan interface, perilaku daur ulang dapat dipanggil melalui satu tipe referensi yang sama.
-
 ## 3. SetoranKertas.java
 
-`SetoranKertas` merupakan subclass yang mewarisi `SetoranSampah` dan mengimplementasikan interface `DapatDidaurUlang`.
+`SetoranKertas` merupakan subclass yang mewarisi class `SetoranSampah` sekaligus mengimplementasikan interface `DapatDidaurUlang`.
 
 ### Deklarasi Class
 
@@ -374,7 +360,7 @@ public void tampilkanInformasi() {
 }
 ```
 
-Annotation `@Override` menandakan bahwa subclass memberikan implementasi baru terhadap method yang diwariskan.
+Annotation `@Override` digunakan untuk menandai bahwa subclass menyediakan implementasi baru dari method yang diwariskan.
 
 Pemanggilan:
 
@@ -382,9 +368,7 @@ Pemanggilan:
 super.tampilkanInformasi();
 ```
 
-digunakan untuk menjalankan implementasi method milik superclass.
-
-Setelah informasi umum ditampilkan, subclass menambahkan informasi khusus berupa jenis kertas.
+digunakan untuk menjalankan implementasi method milik superclass sebelum menampilkan informasi khusus jenis kertas.
 
 ### Implementasi Interface
 
@@ -399,11 +383,9 @@ public void prosesDaurUlang() {
 
 Method ini merupakan implementasi dari interface `DapatDidaurUlang`.
 
-Fungsinya adalah menampilkan proses daur ulang sampah kertas.
-
 ## 4. SetoranPlastik.java
 
-`SetoranPlastik` merupakan subclass dari `SetoranSampah` yang mengimplementasikan interface `DapatDidaurUlang`.
+`SetoranPlastik` merupakan subclass dari `SetoranSampah` yang juga mengimplementasikan interface `DapatDidaurUlang`.
 
 ### Deklarasi Class
 
@@ -440,8 +422,6 @@ public SetoranPlastik(
 
 Constructor menggunakan `super()` untuk memanggil constructor superclass dan menginisialisasi data umum setoran.
 
-Sementara itu, `setJenisPlastik()` digunakan untuk mengisi atribut khusus milik subclass.
-
 ### Method Overriding
 
 ```java
@@ -454,8 +434,6 @@ public void tampilkanInformasi() {
 ```
 
 Method ini menggantikan implementasi `tampilkanInformasi()` dari superclass.
-
-Informasi umum setoran tetap ditampilkan, kemudian ditambahkan jenis plastik.
 
 ### Implementasi Interface
 
@@ -474,7 +452,7 @@ Method ini merupakan implementasi perilaku daur ulang khusus untuk sampah plasti
 
 `SetoranBotolPET` merupakan subclass dari `SetoranPlastik`.
 
-Class ini mempertahankan konsep Multilevel Inheritance yang telah dikembangkan pada Pertemuan 09.
+Class ini menerapkan konsep Multilevel Inheritance.
 
 ### Deklarasi Class
 
@@ -494,7 +472,7 @@ private String kodeResin;
 
 Atribut ini digunakan untuk menyimpan kode resin plastik.
 
-Pada contoh program, botol PET menggunakan kode resin `PET-1`.
+Pada contoh program, botol PET menggunakan kode resin seperti `PET-1`.
 
 ### Constructor dan super()
 
@@ -512,7 +490,7 @@ public SetoranBotolPET(
 
 Pemanggilan `super()` mengarah ke constructor `SetoranPlastik`.
 
-Constructor tersebut kemudian memanggil constructor `SetoranSampah`.
+Karena `SetoranPlastik` merupakan subclass dari `SetoranSampah`, constructor tersebut juga memanggil constructor superclass berikutnya.
 
 Dengan demikian, proses inisialisasi berlangsung secara bertingkat.
 
@@ -527,9 +505,7 @@ public void tampilkanInformasi() {
 }
 ```
 
-Method ini memberikan implementasi khusus untuk menampilkan informasi botol PET.
-
-Pemanggilan `super.tampilkanInformasi()` menjalankan implementasi milik `SetoranPlastik`, yang selanjutnya memanggil implementasi `SetoranSampah`.
+Method ini menggantikan implementasi `tampilkanInformasi()` yang diwariskan dari `SetoranPlastik`.
 
 ### Method prosesDaurUlang()
 
@@ -542,48 +518,56 @@ public void prosesDaurUlang() {
 }
 ```
 
-Meskipun `SetoranBotolPET` tidak mengimplementasikan interface secara langsung, class ini mewarisi kemampuan `DapatDidaurUlang` melalui `SetoranPlastik`.
+Meskipun `SetoranBotolPET` tidak mengimplementasikan interface secara langsung, class ini mewarisi interface `DapatDidaurUlang` melalui `SetoranPlastik`.
 
-Method tersebut di-override untuk memberikan perilaku daur ulang yang lebih spesifik.
+Method tersebut kemudian di-override untuk memberikan perilaku daur ulang yang lebih spesifik.
 
 ## 6. EcoCycle.java
 
 `EcoCycle` merupakan class utama yang bertanggung jawab menjalankan aplikasi.
 
-Pada Pertemuan 10, class ini mengalami pengembangan utama dengan menambahkan input pengguna, pengelolaan transaksi menggunakan `ArrayList`, serta pemrosesan objek melalui referensi superclass.
+Pada Pertemuan 11, class ini menjadi bagian utama penerapan Exception Handling.
 
-### Import Library
+Beberapa pengembangan yang dilakukan meliputi:
+
+- Penggunaan `Scanner` untuk menerima input pengguna.
+- Penggunaan `ArrayList` untuk menyimpan transaksi.
+- Penggunaan `try-catch` untuk menangani kesalahan input.
+- Penggunaan perulangan untuk meminta input kembali.
+- Pemanfaatan polymorphism ketika menampilkan dan memproses berbagai jenis setoran.
+
+### A. Scanner
 
 ```java
-import java.util.ArrayList;
-import java.util.Scanner;
+private static final Scanner input = new Scanner(System.in);
 ```
 
-Penjelasan:
+`Scanner` digunakan untuk membaca input yang diberikan pengguna melalui terminal.
 
-- `ArrayList`: Digunakan untuk menyimpan kumpulan objek setoran secara dinamis.
-- `Scanner`: Digunakan untuk menerima input dari pengguna melalui terminal.
+Keyword `static` memungkinkan objek Scanner digunakan oleh method static di dalam class.
 
-### ArrayList dengan Referensi Superclass
+Keyword `final` mencegah variabel `input` diarahkan kembali ke objek Scanner yang berbeda.
+
+### B. ArrayList dengan Superclass
 
 ```java
 private static final ArrayList<SetoranSampah> daftarSetoran =
         new ArrayList<>();
 ```
 
-Bagian ini merupakan salah satu implementasi utama Polymorphism pada Pertemuan 10.
+`ArrayList` digunakan untuk menyimpan kumpulan objek setoran.
 
-`ArrayList` menggunakan tipe `SetoranSampah`, sehingga dapat menyimpan berbagai objek subclass yang mewarisi class tersebut.
+Menariknya, tipe data yang digunakan adalah `SetoranSampah`, yaitu superclass dari beberapa jenis setoran.
 
-Objek yang dapat disimpan meliputi:
+Dengan demikian, satu daftar dapat menyimpan objek:
 
 - `SetoranKertas`
 - `SetoranPlastik`
 - `SetoranBotolPET`
 
-Dengan demikian, seluruh transaksi dapat dikelola melalui satu koleksi yang sama.
+Hal ini merupakan penerapan Polymorphism.
 
-### Method main()
+### C. Method main()
 
 ```java
 public static void main(String[] args) {
@@ -595,96 +579,114 @@ Method `main()` merupakan titik awal eksekusi program Java.
 
 Ketika program dijalankan, method ini akan memanggil `jalankanAplikasi()`.
 
-### Method jalankanAplikasi()
-
-Method ini mengatur alur utama aplikasi melalui menu yang ditampilkan secara berulang.
+### D. Method jalankanAplikasi()
 
 ```java
-do {
-    tampilkanJudul();
-    tampilkanMenu();
+static void jalankanAplikasi() {
 
-    System.out.print("Pilih menu: ");
-    pilihan = bacaInteger();
+    int pilihan;
 
-    switch (pilihan) {
-        case 1:
-            tambahSetoran();
-            break;
+    do {
+        tampilkanJudul();
+        tampilkanMenu();
 
-        case 2:
-            tampilkanSemuaSetoran();
-            break;
+        System.out.print("Pilih menu: ");
+        pilihan = bacaInteger();
 
-        case 3:
-            prosesSemuaDaurUlang();
-            break;
+        switch (pilihan) {
+            case 1:
+                tambahSetoran();
+                break;
 
-        case 4:
-            tampilkanRingkasan();
-            break;
+            case 2:
+                tampilkanSemuaSetoran();
+                break;
 
-        case 5:
-            System.out.println("Program selesai.");
-            break;
+            case 3:
+                prosesSemuaDaurUlang();
+                break;
 
-        default:
-            System.out.println("Pilihan tidak valid!");
-    }
+            case 4:
+                tampilkanRingkasan();
+                break;
 
-} while (pilihan != 5);
+            case 5:
+                System.out.println(
+                    "\nTerima kasih telah menggunakan EcoCycle!"
+                );
+                break;
+
+            default:
+                System.out.println("\nPilihan tidak valid!");
+        }
+
+        if (pilihan != 5) {
+            System.out.println("\nTekan Enter untuk melanjutkan...");
+            input.nextLine();
+        }
+
+    } while (pilihan != 5);
+
+    input.close();
+}
 ```
 
-Penjelasan:
+Method ini mengatur alur utama aplikasi menggunakan perulangan `do-while`.
 
-- `do-while`: Menjalankan menu secara berulang sampai pengguna memilih keluar.
-- `switch`: Menentukan proses berdasarkan pilihan menu.
-- `bacaInteger()`: Membaca input angka dari pengguna.
+Pengguna akan terus melihat menu hingga memilih angka 5.
 
-### Method tambahSetoran()
+### E. Method tambahSetoran()
 
-Method ini digunakan untuk menambahkan transaksi baru berdasarkan pilihan pengguna.
+Method `tambahSetoran()` digunakan untuk menambahkan transaksi baru.
 
-Jenis setoran yang tersedia:
+Prosesnya dimulai dengan meminta pengguna memilih jenis sampah, kemudian memasukkan nama nasabah, berat, dan harga per kilogram.
 
-1. Sampah Kertas.
-2. Sampah Plastik.
-3. Botol PET.
+Contoh validasi nama:
 
-Pengguna diminta mengisi:
+```java
+if (nama.isBlank()) {
+    System.out.println("Nama nasabah tidak boleh kosong!");
+    return;
+}
+```
 
-- Nama nasabah.
-- Berat sampah.
-- Harga per kilogram.
-- Jenis kertas, jenis plastik, atau kode resin sesuai pilihan.
+Method `isBlank()` digunakan untuk memeriksa apakah string kosong atau hanya berisi whitespace.
 
-Setelah data dimasukkan, program membuat objek berdasarkan jenis setoran yang dipilih.
+Keyword `return` digunakan untuk menghentikan proses penambahan setoran apabila data tidak memenuhi ketentuan.
+
+Validasi berat dan harga juga dilakukan:
+
+```java
+if (berat <= 0) {
+    System.out.println("Berat harus lebih dari 0!");
+    return;
+}
+
+if (harga < 0) {
+    System.out.println("Harga tidak boleh negatif!");
+    return;
+}
+```
+
+Setelah seluruh data valid, program membuat objek sesuai jenis setoran yang dipilih.
 
 Contoh:
 
 ```java
-SetoranSampah setoran;
-
 setoran = new SetoranKertas(
     nama, berat, harga, jenisKertas
 );
 ```
 
-Objek `SetoranKertas` disimpan melalui variabel bertipe `SetoranSampah`.
-
-Untuk pilihan lainnya, program dapat membuat objek `SetoranPlastik` atau `SetoranBotolPET` menggunakan variabel yang sama.
-
-Selanjutnya:
+Objek tersebut kemudian disimpan ke dalam `ArrayList`:
 
 ```java
 daftarSetoran.add(setoran);
 ```
 
-digunakan untuk menyimpan objek ke dalam `ArrayList`.
+### F. Method tampilkanSemuaSetoran()
 
-### Method tampilkanSemuaSetoran()
-
-Method ini digunakan untuk menampilkan seluruh transaksi yang telah dimasukkan.
+Method ini digunakan untuk menampilkan seluruh transaksi yang telah disimpan.
 
 ```java
 for (int i = 0; i < daftarSetoran.size(); i++) {
@@ -695,11 +697,9 @@ for (int i = 0; i < daftarSetoran.size(); i++) {
 }
 ```
 
-Perulangan digunakan untuk mengakses seluruh objek dalam `ArrayList`.
+Perulangan `for` digunakan untuk membaca setiap elemen dalam `ArrayList`.
 
-Setiap objek kemudian dikirim ke method `tampilkanSetoran()`.
-
-### Implementasi Runtime Polymorphism
+Selanjutnya, method `tampilkanSetoran()` dipanggil:
 
 ```java
 static void tampilkanSetoran(SetoranSampah setoran) {
@@ -707,48 +707,38 @@ static void tampilkanSetoran(SetoranSampah setoran) {
 }
 ```
 
-Method ini menerima parameter bertipe superclass `SetoranSampah`.
+Walaupun parameter menggunakan tipe superclass `SetoranSampah`, Java akan menjalankan method sesuai objek subclass sebenarnya.
 
-Walaupun demikian, objek yang diterima dapat berasal dari subclass yang berbeda.
+Hal ini merupakan Runtime Polymorphism.
 
-Ketika `tampilkanInformasi()` dipanggil, Java menjalankan implementasi berdasarkan class objek sebenarnya.
-
-Contohnya:
-
-- Objek `SetoranKertas` menjalankan method milik `SetoranKertas`.
-- Objek `SetoranPlastik` menjalankan method milik `SetoranPlastik`.
-- Objek `SetoranBotolPET` menjalankan method milik `SetoranBotolPET`.
-
-Inilah penerapan Runtime Polymorphism melalui Dynamic Method Dispatch.
-
-### Method prosesSemuaDaurUlang()
-
-Method ini digunakan untuk menjalankan proses daur ulang seluruh transaksi.
+### G. Method prosesSemuaDaurUlang()
 
 ```java
 for (SetoranSampah setoran : daftarSetoran) {
 
     if (setoran instanceof DapatDidaurUlang material) {
 
-        System.out.println(
-            "Nasabah: " + setoran.getNamaNasabah()
-        );
+        System.out.println("\nNasabah: " +
+                setoran.getNamaNasabah());
 
         material.prosesDaurUlang();
     }
 }
 ```
 
-Penjelasan:
+Method ini digunakan untuk menjalankan proses daur ulang seluruh transaksi.
 
-- Perulangan `for-each` digunakan untuk mengakses setiap objek setoran.
-- `instanceof` digunakan untuk memeriksa apakah objek mendukung interface `DapatDidaurUlang`.
-- `material` merupakan pattern variable yang dapat digunakan sebagai referensi bertipe interface setelah pemeriksaan berhasil.
-- `prosesDaurUlang()` menjalankan implementasi sesuai jenis objek sebenarnya.
+Keyword `instanceof` digunakan untuk memeriksa apakah objek merupakan implementasi dari interface `DapatDidaurUlang`.
 
-Penggunaan interface memungkinkan proses daur ulang dijalankan tanpa harus mengetahui class konkret objek terlebih dahulu.
+Pada kode tersebut digunakan pattern matching:
 
-### Method tampilkanRingkasan()
+```java
+setoran instanceof DapatDidaurUlang material
+```
+
+Jika kondisi terpenuhi, variabel `material` dapat langsung digunakan sebagai referensi bertipe `DapatDidaurUlang`.
+
+### H. Method tampilkanRingkasan()
 
 Method ini digunakan untuk menghitung jumlah transaksi dan total nilai seluruh setoran.
 
@@ -760,15 +750,13 @@ for (SetoranSampah setoran : daftarSetoran) {
 }
 ```
 
-Perulangan mengakses seluruh objek yang tersimpan dalam `ArrayList`.
+Perulangan `for-each` digunakan untuk membaca setiap objek dalam daftar setoran.
 
-Method `hitungNilaiSetoran()` berasal dari superclass `SetoranSampah`, sehingga dapat dipanggil melalui referensi superclass.
+Method `hitungNilaiSetoran()` dipanggil untuk memperoleh nilai setiap transaksi, kemudian seluruh nilai dijumlahkan.
 
-Hasil perhitungan kemudian ditampilkan sebagai ringkasan transaksi.
+### I. Method bacaInteger()
 
-### Method bacaInteger() dan bacaDouble()
-
-Kedua method ini digunakan untuk menerima input angka dari pengguna.
+Bagian ini merupakan salah satu implementasi utama Exception Handling pada Pertemuan 11.
 
 ```java
 static int bacaInteger() {
@@ -776,6 +764,7 @@ static int bacaInteger() {
         try {
             int nilai = Integer.parseInt(input.nextLine());
             return nilai;
+
         } catch (NumberFormatException e) {
             System.out.print("Masukkan angka yang valid: ");
         }
@@ -783,13 +772,94 @@ static int bacaInteger() {
 }
 ```
 
-Method `bacaInteger()` membaca input bilangan bulat dan menangani kesalahan apabila pengguna memasukkan format yang tidak sesuai.
+Method ini digunakan untuk membaca input berupa bilangan bulat.
 
-Sementara itu, `bacaDouble()` digunakan untuk membaca angka desimal, termasuk input yang menggunakan koma sebagai pemisah desimal.
+**Penjelasan sintaks:**
 
-Kedua method tersebut membantu menjaga proses input agar lebih terkontrol.
+1. `while (true)`
 
-### Method formatRupiah()
+   Membuat perulangan tanpa batas yang akan terus berjalan sampai terdapat kondisi untuk keluar.
+
+2. `try`
+
+   Menampung kode yang berpotensi menghasilkan exception.
+
+3. `Integer.parseInt()`
+
+   Mengubah input berbentuk String menjadi tipe data `int`.
+
+4. `return nilai`
+
+   Mengembalikan nilai apabila konversi berhasil sekaligus menghentikan method.
+
+5. `catch (NumberFormatException e)`
+
+   Menangkap kesalahan ketika input tidak dapat dikonversi menjadi bilangan bulat.
+
+6. Pesan kesalahan
+
+   Jika terjadi kesalahan, program menampilkan pesan dan mengulangi proses input.
+
+**Contoh ketika pengguna memasukkan huruf:**
+
+```text
+Pilih menu: abc
+Masukkan angka yang valid:
+```
+
+Program tidak langsung berhenti, tetapi meminta input kembali.
+
+### J. Method bacaDouble()
+
+```java
+static double bacaDouble() {
+    while (true) {
+        try {
+            double nilai = Double.parseDouble(
+                input.nextLine().replace(',', '.')
+            );
+
+            if (Double.isFinite(nilai)) {
+                return nilai;
+            }
+
+            System.out.print("Masukkan angka yang valid: ");
+
+        } catch (NumberFormatException e) {
+            System.out.print("Masukkan angka yang valid: ");
+        }
+    }
+}
+```
+
+Method ini digunakan untuk membaca input berupa bilangan desimal.
+
+**Penjelasan sintaks:**
+
+- `Double.parseDouble()` digunakan untuk mengubah String menjadi tipe data `double`.
+- `replace(',', '.')` memungkinkan pengguna memasukkan angka desimal menggunakan koma.
+- `Double.isFinite()` digunakan untuk memastikan angka bukan `NaN` maupun nilai tak terhingga.
+- `return nilai` mengembalikan angka apabila input valid.
+- `catch (NumberFormatException e)` menangani kesalahan konversi input.
+
+Contoh input yang dapat diterima:
+
+```text
+5
+2.5
+2,5
+```
+
+Contoh input yang tidak dapat diterima:
+
+```text
+abc
+lima
+```
+
+Jika terjadi kesalahan, program akan meminta input kembali.
+
+### K. Method formatRupiah()
 
 ```java
 static String formatRupiah(double nilai) {
@@ -797,68 +867,188 @@ static String formatRupiah(double nilai) {
 }
 ```
 
-Method ini digunakan untuk mengubah nilai numerik menjadi format rupiah yang lebih mudah dibaca.
+Method ini digunakan untuk mengubah angka menjadi format yang lebih mudah dibaca.
 
 Contoh:
 
 ```text
-15000 → 15.000
-3000  → 3.000
+15000  -> 15.000
+38000  -> 38.000
 ```
 
-## 🧠 Konsep OOP yang Diterapkan
+## 🛡️ Konsep Exception Handling
 
-Berikut rangkuman konsep OOP yang digunakan dalam pengembangan EcoCycle Pertemuan 10.
+Exception Handling merupakan mekanisme dalam Java yang digunakan untuk menangani kesalahan ketika program sedang dijalankan.
+
+Kesalahan tersebut dapat terjadi karena berbagai kondisi, misalnya pengguna memasukkan huruf ketika program mengharapkan angka.
+
+Tanpa penanganan yang tepat, kesalahan dapat menyebabkan program berhenti secara tidak normal.
+
+Pada EcoCycle, Exception Handling diterapkan menggunakan beberapa komponen berikut.
+
+### 1. try
+
+Blok `try` digunakan untuk menampung kode yang berpotensi menghasilkan exception.
+
+Contoh:
+
+```java
+try {
+    int nilai = Integer.parseInt(input.nextLine());
+    return nilai;
+}
+```
+
+Program mencoba mengubah input pengguna menjadi bilangan bulat.
+
+Apabila proses tersebut berhasil, nilai akan dikembalikan.
+
+Namun, apabila input tidak sesuai, Java akan menghasilkan exception.
+
+### 2. catch
+
+Blok `catch` digunakan untuk menangkap dan menangani exception yang terjadi di dalam blok `try`.
+
+Contoh:
+
+```java
+catch (NumberFormatException e) {
+    System.out.print("Masukkan angka yang valid: ");
+}
+```
+
+Pada contoh tersebut, program menangani kesalahan konversi angka dengan menampilkan pesan kepada pengguna.
+
+Variabel `e` merupakan objek exception yang dapat digunakan untuk memperoleh informasi mengenai kesalahan.
+
+### 3. NumberFormatException
+
+`NumberFormatException` merupakan jenis exception yang muncul ketika program mencoba mengonversi String menjadi angka, tetapi isi String tidak memiliki format angka yang sesuai.
+
+Contoh:
+
+```java
+Integer.parseInt("abc");
+```
+
+Kode tersebut akan menghasilkan `NumberFormatException` karena teks `"abc"` tidak dapat diubah menjadi bilangan bulat.
+
+Dalam EcoCycle, exception ini ditangani pada:
+
+- `bacaInteger()`
+- `bacaDouble()`
+
+### 4. while (true)
+
+Perulangan `while (true)` digunakan agar program dapat meminta input kembali ketika terjadi kesalahan.
+
+Contoh:
+
+```java
+while (true) {
+    try {
+        int nilai = Integer.parseInt(input.nextLine());
+        return nilai;
+
+    } catch (NumberFormatException e) {
+        System.out.print("Masukkan angka yang valid: ");
+    }
+}
+```
+
+Perulangan akan terus berjalan selama input belum berhasil dikonversi.
+
+Ketika input valid, `return` akan menghentikan method.
+
+### 5. finally
+
+Pada materi Exception Handling, Java juga menyediakan blok `finally`.
+
+Blok ini umumnya digunakan untuk menjalankan kode pembersihan yang perlu dilakukan setelah proses `try-catch`, baik ketika terjadi exception maupun tidak.
+
+Contoh:
+
+```java
+try {
+    System.out.println("Proses dijalankan.");
+
+} catch (Exception e) {
+    System.out.println("Terjadi kesalahan.");
+
+} finally {
+    System.out.println("Proses selesai.");
+}
+```
+
+**Catatan:** Pada implementasi EcoCycle Pertemuan 11 saat ini, blok `finally` belum digunakan. Materi tersebut tetap dipelajari melalui contoh terpisah pada folder materi Pertemuan 11.
+
+### 6. Perbedaan Exception Handling dan Validasi Biasa
+
+Tidak semua kesalahan input harus ditangani menggunakan exception.
+
+Pada EcoCycle, terdapat dua pendekatan:
+
+| Pendekatan | Implementasi | Fungsi |
+|---|---|---|
+| Exception Handling | `try-catch` | Menangani input yang gagal dikonversi menjadi angka. |
+| Validasi biasa | `if` | Memeriksa nama kosong, berat tidak valid, dan harga negatif. |
+
+Contohnya, ketika pengguna memasukkan `"abc"` untuk berat sampah, `Double.parseDouble()` akan menghasilkan `NumberFormatException`.
+
+Namun, ketika pengguna memasukkan `-5`, input tersebut tetap dapat dikonversi menjadi angka. Oleh karena itu, program menggunakan kondisi `if` untuk menolak nilai negatif.
+
+Kedua pendekatan tersebut saling melengkapi dalam menjaga validitas data.
+
+## 🧠 Konsep OOP yang Dipertahankan
+
+Berikut rangkuman konsep OOP yang tetap digunakan dalam pengembangan EcoCycle Pertemuan 11.
 
 | Konsep | Implementasi |
 |---|---|
-| Class & Object | Seluruh class dan objek transaksi setoran |
-| Encapsulation | Atribut `private`, getter, dan setter |
-| Inheritance | `extends` |
-| Superclass | `SetoranSampah` |
-| Subclass | `SetoranKertas`, `SetoranPlastik`, `SetoranBotolPET` |
-| Constructor | Inisialisasi objek setoran |
-| `super()` | Memanggil constructor superclass |
-| Method Overriding | `@Override` |
-| `super.method()` | Memanggil implementasi method superclass |
-| Hierarchical Inheritance | Kertas dan plastik mewarisi SetoranSampah |
-| Multilevel Inheritance | Botol PET mewarisi SetoranPlastik |
-| Interface | `DapatDidaurUlang` |
-| Multiple Inheritance melalui Interface | Class mewarisi superclass dan mengimplementasikan interface |
-| Runtime Polymorphism | Referensi superclass menjalankan method sesuai objek sebenarnya |
-| Collection | `ArrayList<SetoranSampah>` |
-| Input | `Scanner` |
-| Percabangan | `switch` |
-| Perulangan | `do-while` dan `for-each` |
-| Validasi Input | `try-catch` dan pemeriksaan nilai |
+| Class & Object | Seluruh class dan objek transaksi setoran. |
+| Encapsulation | Atribut `private`, getter, dan setter. |
+| Constructor | Inisialisasi objek setoran. |
+| Inheritance | Keyword `extends`. |
+| Superclass | `SetoranSampah`. |
+| Subclass | `SetoranKertas`, `SetoranPlastik`, `SetoranBotolPET`. |
+| `super()` | Memanggil constructor superclass. |
+| Method Overriding | Annotation `@Override`. |
+| Interface | `DapatDidaurUlang`. |
+| Hierarchical Inheritance | Kertas dan plastik mewarisi `SetoranSampah`. |
+| Multilevel Inheritance | Botol PET mewarisi `SetoranPlastik`. |
+| Polymorphism | ArrayList menggunakan tipe referensi `SetoranSampah`. |
+| Exception Handling | `try-catch` dan `NumberFormatException`. |
+| Input Validation | `Integer.parseInt()`, `Double.parseDouble()`, dan percabangan `if`. |
+| Collection | `ArrayList` untuk menyimpan transaksi. |
 
 ## 🔄 Alur Program
 
-Berikut urutan proses yang dilakukan ketika aplikasi EcoCycle dijalankan:
+Berikut urutan proses yang dilakukan ketika aplikasi dijalankan:
 
 1. Program dimulai melalui method `main()`.
 2. Method `jalankanAplikasi()` dipanggil.
-3. Program menampilkan judul dan menu utama EcoCycle.
-4. Pengguna memilih menu yang tersedia.
-5. Jika memilih tambah setoran, program meminta jenis sampah.
-6. Pengguna memasukkan nama nasabah, berat sampah, harga per kilogram, serta informasi tambahan sesuai jenis sampah.
-7. Program membuat objek dari subclass yang dipilih.
-8. Objek disimpan ke dalam `ArrayList<SetoranSampah>`.
-9. Jika memilih lihat semua setoran, program mengakses seluruh objek dan menampilkan informasi melalui Runtime Polymorphism.
-10. Jika memilih proses daur ulang, program menjalankan method `prosesDaurUlang()` melalui interface.
-11. Jika memilih ringkasan, program menghitung jumlah transaksi dan total nilai seluruh setoran.
-12. Program kembali menampilkan menu hingga pengguna memilih keluar.
+3. Program menampilkan judul dan menu utama.
+4. Pengguna memasukkan pilihan menu.
+5. Method `bacaInteger()` membaca dan memvalidasi format input.
+6. Jika input bukan angka, `NumberFormatException` ditangani melalui `catch`.
+7. Jika input valid, program menjalankan menu sesuai pilihan.
+8. Ketika pengguna memilih tambah setoran, program meminta data transaksi.
+9. Program memvalidasi nama nasabah, berat, dan harga.
+10. Program membuat objek sesuai jenis sampah yang dipilih.
+11. Objek disimpan ke dalam `ArrayList<SetoranSampah>`.
+12. Pengguna dapat melihat seluruh setoran, menjalankan proses daur ulang, atau melihat ringkasan transaksi.
+13. Program terus berjalan hingga pengguna memilih menu keluar.
 
 ## 🖥️ Output Program
 
-Berikut gambaran simulasi penggunaan aplikasi EcoCycle Pertemuan 10.
+Berikut gambaran interaksi program EcoCycle Pertemuan 11.
 
-### 1. Menu Utama
+### 1. Tampilan Menu Utama
 
 ```text
 ====================================
        EcoCycle - Bank Sampah
-          Pertemuan 10
+          Pertemuan 11
 ====================================
 
 ========== MENU UTAMA ==========
@@ -868,20 +1058,28 @@ Berikut gambaran simulasi penggunaan aplikasi EcoCycle Pertemuan 10.
 4. Ringkasan Setoran
 5. Keluar
 ================================
+
 Pilih menu:
 ```
 
-### 2. Menambahkan Setoran
+### 2. Pengujian Input Menu Tidak Valid
 
-Contoh pengguna menambahkan setoran kertas:
+```text
+Pilih menu: abc
+Masukkan angka yang valid: 1
+```
+
+Program menangkap `NumberFormatException` dan meminta input kembali.
+
+### 3. Menambahkan Setoran
 
 ```text
 ====== TAMBAH SETORAN ======
 1. Sampah Kertas
 2. Sampah Plastik
 3. Botol PET
-Pilih jenis setoran: 1
 
+Pilih jenis setoran: 1
 Nama Nasabah: Ilham
 Berat Sampah (kg): 5
 Harga per Kg (Rp): 3000
@@ -891,11 +1089,7 @@ Setoran berhasil ditambahkan!
 Nilai Setoran: Rp15.000
 ```
 
-### 3. Melihat Seluruh Setoran
-
-Jika pengguna telah menambahkan beberapa transaksi, program menampilkan informasi setiap objek berdasarkan jenis setoran.
-
-Contoh:
+### 4. Menampilkan Semua Setoran
 
 ```text
 ====== DAFTAR SETORAN ======
@@ -907,83 +1101,81 @@ Berat Sampah : 5.0 kg
 Harga per Kg : Rp3.000
 Nilai Setoran: Rp15.000
 Jenis Kertas: Kardus
-
-Setoran ke-2
-=== SETORAN SAMPAH PLASTIK ===
-Nama Nasabah : Budi
-Berat Sampah : 4.0 kg
-Harga per Kg : Rp2.000
-Nilai Setoran: Rp8.000
-Jenis Plastik: Botol Plastik
 ```
 
-### 4. Proses Daur Ulang
+### 5. Proses Daur Ulang
 
 ```text
 ====== PROSES DAUR ULANG ======
 
 Nasabah: Ilham
 Kertas dipilah, dihancurkan, dan diproses menjadi bahan kertas baru.
-
-Nasabah: Budi
-Plastik dipilah, dibersihkan, dan diolah menjadi bahan baku plastik.
 ```
 
-### 5. Ringkasan Setoran
+### 6. Ringkasan Setoran
 
 ```text
 ====== RINGKASAN SETORAN ======
-
-Jumlah Transaksi : 2
-Total Nilai      : Rp23.000
+Jumlah Transaksi : 1
+Total Nilai      : Rp15.000
 ```
 
-**Catatan:** Output di atas merupakan ilustrasi simulasi berdasarkan data contoh. Hasil aktual bergantung pada input transaksi yang dimasukkan pengguna.
+### 7. Keluar dari Program
+
+```text
+Terima kasih telah menggunakan EcoCycle!
+```
+
+**Catatan:** Output di atas merupakan ilustrasi salah satu skenario pengujian. Hasil sebenarnya bergantung pada data yang dimasukkan pengguna selama program berjalan.
 
 ## ▶️ Cara Menjalankan Program
 
 Pastikan Java Development Kit (JDK) sudah terpasang.
 
-Periksa instalasi Java:
+Periksa instalasi Java melalui terminal:
 
 ```bash
 java -version
 javac -version
 ```
 
-Pastikan terminal berada di root repository **Belajar Java**.
+Pastikan terminal berada di root repository `Belajar Java`.
 
 ### 1. Kompilasi Program
 
 ```bash
-javac -d out src/project_ecocycle/pertemuan_10/*.java
+javac -d out src/project_ecocycle/pertemuan_11/*.java
 ```
 
-Perintah tersebut digunakan untuk mengompilasi seluruh file Java pada folder Pertemuan 10.
+Perintah tersebut digunakan untuk mengompilasi seluruh file Java yang berada di folder Pertemuan 11.
 
-Hasil kompilasi akan disimpan dalam folder `out`.
+Opsi `-d out` digunakan untuk menempatkan hasil kompilasi ke dalam folder `out`.
 
 ### 2. Menjalankan Program
 
 ```bash
-java -cp out project_ecocycle.pertemuan_10.EcoCycle
+java -cp out project_ecocycle.pertemuan_11.EcoCycle
 ```
 
-Jika proses kompilasi berhasil, aplikasi EcoCycle akan menampilkan menu utama dan pengguna dapat mulai melakukan transaksi setoran sampah.
+Keterangan:
 
-**Catatan:** Program menggunakan `ArrayList` sehingga data transaksi hanya tersimpan selama aplikasi berjalan. Data belum disimpan secara permanen ke database atau file.
+- `java`: Menjalankan aplikasi Java.
+- `-cp out`: Menentukan folder tempat file hasil kompilasi berada.
+- `project_ecocycle.pertemuan_11.EcoCycle`: Menentukan class utama yang akan dijalankan.
+
+Jika proses kompilasi berhasil, program akan menampilkan menu utama EcoCycle.
 
 ## 📝 Kesimpulan
 
-Pengembangan EcoCycle pada Pertemuan 10 menunjukkan penerapan konsep Polymorphism dalam sebuah aplikasi Java yang dikembangkan secara bertahap.
+Pengembangan EcoCycle pada Pertemuan 11 menunjukkan penerapan konsep Exception Handling dalam sebuah aplikasi berbasis Java.
 
-Melalui superclass `SetoranSampah`, berbagai jenis setoran dapat dikelola menggunakan satu tipe referensi yang sama. Setiap subclass tetap memiliki implementasi method yang berbeda sesuai karakteristiknya.
+Melalui method `bacaInteger()` dan `bacaDouble()`, program dapat menangani kesalahan input yang terjadi ketika pengguna memasukkan data dengan format yang tidak sesuai.
 
-Penggunaan `ArrayList<SetoranSampah>` memungkinkan aplikasi menyimpan berbagai objek setoran secara dinamis. Selanjutnya, Method Overriding dan Runtime Polymorphism memungkinkan setiap objek menjalankan perilaku yang sesuai ketika method dipanggil.
+Penggunaan `try-catch` bersama perulangan `while` memungkinkan program meminta input kembali tanpa harus menghentikan seluruh aplikasi.
 
-Selain itu, penggunaan `Scanner` membuat aplikasi dapat menerima input transaksi secara langsung dari pengguna. Interface `DapatDidaurUlang` tetap digunakan untuk menyediakan perilaku daur ulang pada setiap jenis material.
+Selain itu, project tetap mempertahankan berbagai konsep OOP yang telah dipelajari sebelumnya, seperti Encapsulation, Inheritance, Interface, dan Polymorphism.
 
-Dengan pengembangan ini, EcoCycle menjadi aplikasi yang lebih interaktif, fleksibel, dan terstruktur, sekaligus menunjukkan bagaimana konsep Inheritance, Encapsulation, Interface, dan Polymorphism dapat dikombinasikan dalam sebuah project Java.
+Dengan pengembangan ini, EcoCycle menjadi aplikasi simulasi bank sampah yang memiliki mekanisme penanganan kesalahan input sekaligus mempertahankan struktur pemrograman berorientasi objek yang telah dibangun secara bertahap sejak pertemuan sebelumnya.
 
 ---
 
@@ -993,8 +1185,8 @@ Dengan pengembangan ini, EcoCycle menjadi aplikasi yang lebih interaktif, fleksi
 
 **Project:** EcoCycle — Bank Sampah
 
-**Meeting:** Pertemuan 10
+**Meeting:** Pertemuan 11
 
-**Topic:** Polymorphism
+**Topic:** Exception Handling
 
 **Language:** Java
