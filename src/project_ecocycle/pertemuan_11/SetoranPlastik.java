@@ -1,7 +1,7 @@
 package project_ecocycle.pertemuan_11;
 
 public class SetoranPlastik extends SetoranSampah
-        implements DapatDidaurUlang { // implementasi ini artinya SetoranPlastik harus menyediakan implementasi untuk metode prosesDaurUlang() dari interface DapatDidaurUlang.
+        implements DapatDidaurUlang {
 
     private String jenisPlastik;
 
@@ -20,9 +20,13 @@ public class SetoranPlastik extends SetoranSampah
     }
 
     public void setJenisPlastik(String jenisPlastik) {
-        if (jenisPlastik != null && !jenisPlastik.isBlank()) {
-            this.jenisPlastik = jenisPlastik;
+        if (jenisPlastik == null || jenisPlastik.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Jenis plastik tidak boleh kosong."
+            );
         }
+
+        this.jenisPlastik = jenisPlastik.trim();
     }
 
     @Override
