@@ -1,8 +1,7 @@
 package project_ecocycle.pertemuan_11;
 
-// Subclass dari SetoranPlastik.
-public class SetoranBotolPET extends SetoranPlastik { 
-    // Constructor untuk menginisialisasi objek SetoranBotolPET
+public class SetoranBotolPET extends SetoranPlastik {
+
     private String kodeResin;
 
     public SetoranBotolPET(
@@ -20,9 +19,13 @@ public class SetoranBotolPET extends SetoranPlastik {
     }
 
     public void setKodeResin(String kodeResin) {
-        if (kodeResin != null && !kodeResin.isBlank()) {
-            this.kodeResin = kodeResin;
+        if (kodeResin == null || kodeResin.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Kode resin tidak boleh kosong."
+            );
         }
+
+        this.kodeResin = kodeResin.trim();
     }
 
     @Override
@@ -39,19 +42,3 @@ public class SetoranBotolPET extends SetoranPlastik {
         );
     }
 }
-
-/*
-Hubungan pewarisannya:
-SetoranSampah
-      |
-      v
-SetoranPlastik
-      |
-      v
-SetoranBotolPET
-
-- SetoranBotolPET mendapatkan fitur dari SetoranPlastik, sekaligus mewarisi fitur yang berasal dari SetoranSampah.
-- Selain itu, SetoranBotolPET juga mewarisi implementasi interface DapatDidaurUlang dari SetoranPlastik, 
-  lalu melakukan overriding terhadap method prosesDaurUlang().
-- Inilah contoh Multilevel Inheritance.
-*/
