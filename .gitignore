@@ -1,6 +1,9 @@
 # Abaikan folder GitHub
 .github/
 
+# Abaikan folder bin
+bin/
+
 # Abaikan JVM crash log
 hs_err_pid*.log
 
