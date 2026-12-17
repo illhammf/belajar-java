@@ -12,3 +12,6 @@ hs_err_pid*.log
 
 # Abaikan hasil kompilasi Java
 *.class
+
+# Abaikan file classpath
+.classpath
