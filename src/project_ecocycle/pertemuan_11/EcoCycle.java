@@ -7,7 +7,6 @@ public class EcoCycle {
 
     private static final Scanner input = new Scanner(System.in);
 
-    // ArrayList menggunakan superclass sebagai tipe referensi.
     private static final ArrayList<SetoranSampah> daftarSetoran =
             new ArrayList<>();
 
@@ -23,8 +22,7 @@ public class EcoCycle {
             tampilkanJudul();
             tampilkanMenu();
 
-            System.out.print("Pilih menu: ");
-            pilihan = bacaInteger();
+            pilihan = bacaInteger("Pilih menu: ");
 
             switch (pilihan) {
                 case 1:
@@ -44,7 +42,9 @@ public class EcoCycle {
                     break;
 
                 case 5:
-                    System.out.println("\nTerima kasih telah menggunakan EcoCycle!");
+                    System.out.println(
+                            "\nTerima kasih telah menggunakan EcoCycle!"
+                    );
                     break;
 
                 default:
@@ -64,7 +64,7 @@ public class EcoCycle {
     static void tampilkanJudul() {
         System.out.println("\n====================================");
         System.out.println("       EcoCycle - Bank Sampah");
-        System.out.println("          Pertemuan 10");
+        System.out.println("          Pertemuan 11");
         System.out.println("====================================");
     }
 
@@ -80,44 +80,55 @@ public class EcoCycle {
 
     static void tambahSetoran() {
 
-        System.out.println("\n====== TAMBAH SETORAN ======");
-        System.out.println("1. Sampah Kertas");
-        System.out.println("2. Sampah Plastik");
-        System.out.println("3. Botol PET");
+        try {
+            System.out.println("\n====== TAMBAH SETORAN ======");
+            System.out.println("1. Sampah Kertas");
+            System.out.println("2. Sampah Plastik");
+            System.out.println("3. Botol PET");
 
-        System.out.print("Pilih jenis setoran: ");
-        int jenis = bacaInteger();
+            int jenis = bacaInteger("Pilih jenis setoran: ");
 
-        if (jenis < 1 || jenis > 3) {
-            System.out.println("Jenis setoran tidak tersedia!");
-            return;
+            if (jenis < 1 || jenis > 3) {
+                throw new IllegalArgumentException(
+                        "Jenis setoran tidak tersedia."
+                );
+            }
+
+            System.out.print("Nama Nasabah: ");
+            String nama = input.nextLine();
+
+            double berat = bacaDouble("Berat Sampah (kg): ");
+            double harga = bacaDouble("Harga per Kg (Rp): ");
+
+            SetoranSampah setoran = buatSetoran(
+                    jenis, nama, berat, harga
+            );
+
+            daftarSetoran.add(setoran);
+
+            System.out.println("\nSetoran berhasil ditambahkan!");
+            System.out.println(
+                    "Nilai Setoran: Rp" +
+                    formatRupiah(setoran.hitungNilaiSetoran())
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            System.out.println("\nGagal menambahkan setoran!");
+            System.out.println("Penyebab: " + e.getMessage());
+
+        } finally {
+
+            System.out.println("\n--- Proses penambahan setoran selesai ---");
         }
+    }
 
-        System.out.print("Nama Nasabah: ");
-        String nama = input.nextLine();
-
-        if (nama.isBlank()) {
-            System.out.println("Nama nasabah tidak boleh kosong!");
-            return;
-        }
-
-        System.out.print("Berat Sampah (kg): ");
-        double berat = bacaDouble();
-
-        if (berat <= 0) {
-            System.out.println("Berat harus lebih dari 0!");
-            return;
-        }
-
-        System.out.print("Harga per Kg (Rp): ");
-        double harga = bacaDouble();
-
-        if (harga < 0) {
-            System.out.println("Harga tidak boleh negatif!");
-            return;
-        }
-
-        SetoranSampah setoran;
+    static SetoranSampah buatSetoran(
+            int jenis,
+            String nama,
+            double berat,
+            double harga
+    ) throws IllegalArgumentException { // menunjukkan bahwa method tersebut dapat menghasilkan IllegalArgumentException. Exception itu kemudian ditangani oleh try-catch pada tambahSetoran().
 
         switch (jenis) {
 
@@ -125,54 +136,31 @@ public class EcoCycle {
                 System.out.print("Jenis Kertas: ");
                 String jenisKertas = input.nextLine();
 
-                if (jenisKertas.isBlank()) {
-                    System.out.println("Jenis kertas tidak boleh kosong!");
-                    return;
-                }
-
-                setoran = new SetoranKertas(
+                return new SetoranKertas(
                         nama, berat, harga, jenisKertas
                 );
-                break;
 
             case 2:
                 System.out.print("Jenis Plastik: ");
                 String jenisPlastik = input.nextLine();
 
-                if (jenisPlastik.isBlank()) {
-                    System.out.println("Jenis plastik tidak boleh kosong!");
-                    return;
-                }
-
-                setoran = new SetoranPlastik(
+                return new SetoranPlastik(
                         nama, berat, harga, jenisPlastik
                 );
-                break;
 
             case 3:
                 System.out.print("Kode Resin: ");
                 String kodeResin = input.nextLine();
 
-                if (kodeResin.isBlank()) {
-                    System.out.println("Kode resin tidak boleh kosong!");
-                    return;
-                }
-
-                setoran = new SetoranBotolPET(
+                return new SetoranBotolPET(
                         nama, berat, harga, kodeResin
                 );
-                break;
 
             default:
-                return;
+                throw new IllegalArgumentException(
+                        "Jenis setoran tidak dikenal."
+                );
         }
-
-        // Menyimpan berbagai subclass melalui referensi superclass.
-        daftarSetoran.add(setoran);
-
-        System.out.println("\nSetoran berhasil ditambahkan!");
-        System.out.println("Nilai Setoran: Rp" +
-                formatRupiah(setoran.hitungNilaiSetoran()));
     }
 
     static void tampilkanSemuaSetoran() {
@@ -187,9 +175,6 @@ public class EcoCycle {
         for (int i = 0; i < daftarSetoran.size(); i++) {
 
             System.out.println("\nSetoran ke-" + (i + 1));
-
-            // Runtime Polymorphism:
-            // method mengikuti objek subclass sebenarnya.
             tampilkanSetoran(daftarSetoran.get(i));
         }
     }
@@ -209,11 +194,11 @@ public class EcoCycle {
 
         for (SetoranSampah setoran : daftarSetoran) {
 
-            // Memeriksa apakah objek mendukung interface daur ulang.
             if (setoran instanceof DapatDidaurUlang material) {
 
-                System.out.println("\nNasabah: " +
-                        setoran.getNamaNasabah());
+                System.out.println(
+                        "\nNasabah: " + setoran.getNamaNasabah()
+                );
 
                 material.prosesDaurUlang();
             }
@@ -235,37 +220,56 @@ public class EcoCycle {
             totalSetoran += setoran.hitungNilaiSetoran();
         }
 
-        System.out.println("Jumlah Transaksi : " + daftarSetoran.size());
-        System.out.println("Total Nilai      : Rp" +
-                formatRupiah(totalSetoran));
+        System.out.println(
+                "Jumlah Transaksi : " + daftarSetoran.size()
+        );
+
+        System.out.println(
+                "Total Nilai      : Rp" +
+                formatRupiah(totalSetoran)
+        );
     }
 
-    static int bacaInteger() {
+    static int bacaInteger(String pesan) {
+
         while (true) {
             try {
-                int nilai = Integer.parseInt(input.nextLine());
-                return nilai;
+                System.out.print(pesan);
+
+                return Integer.parseInt(input.nextLine().trim());
+
             } catch (NumberFormatException e) {
-                System.out.print("Masukkan angka yang valid: ");
+
+                System.out.println(
+                        "Input harus berupa bilangan bulat!"
+                );
             }
         }
     }
 
-    static double bacaDouble() {
+    static double bacaDouble(String pesan) {
+
         while (true) {
             try {
+                System.out.print(pesan);
+
                 double nilai = Double.parseDouble(
-                        input.nextLine().replace(',', '.')
+                        input.nextLine().trim().replace(',', '.')
                 );
 
-                if (Double.isFinite(nilai)) {
-                    return nilai;
+                if (!Double.isFinite(nilai)) {
+                    throw new NumberFormatException(
+                            "Nilai harus berupa angka yang terbatas."
+                    );
                 }
 
-                System.out.print("Masukkan angka yang valid: ");
+                return nilai;
 
             } catch (NumberFormatException e) {
-                System.out.print("Masukkan angka yang valid: ");
+
+                System.out.println(
+                        "Input harus berupa angka yang valid!"
+                );
             }
         }
     }
@@ -274,4 +278,3 @@ public class EcoCycle {
         return String.format("%,.0f", nilai).replace(',', '.');
     }
 }
-
