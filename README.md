@@ -30,7 +30,7 @@ Berikut merupakan daftar materi yang dipelajari berdasarkan urutan pertemuan per
 | [Pertemuan 08](src/pertemuan_08/) | Inheritance (Basic & Case Study) | ✅ |
 | [Pertemuan 09](src/pertemuan_09/) | Inheritance (Detail) | ✅ |
 | [Pertemuan 10](src/pertemuan_10/) | Polymorphism | ✅ |
-| [Pertemuan 11](src/pertemuan_11/) | Exception Handling | ⏳ |
+| [Pertemuan 11](src/pertemuan_11/) | Exception Handling | ✅ |
 | [Pertemuan 12](src/pertemuan_12/) | Standard Template Library | ⏳ |
 | [Pertemuan 13](src/pertemuan_13/) | Java GUI (Graphical User Interface) | ⏳ |
 | [Pertemuan 14](src/pertemuan_14/) | Class Presentation and Cource Review | ⏳ |
