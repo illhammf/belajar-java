@@ -87,3 +87,23 @@ public class DemoArrayListOperations {
         System.out.println("====================================");
     }
 }
+
+/*
+Method:	                        Penjelasan:
+"add(""Ilham"")"	            Menambahkan data ke dalam ArrayList
+get(0)	                        Mengambil data pada indeks 0
+"set(2, ""Muhammad Dafa"")"	    Mengubah data pada indeks 2
+remove(3)	                    Menghapus data berdasarkan indeks 3
+"remove(""Adelia"")"	        Menghapus data berdasarkan nilai
+"contains(""Ilham"")"	        Memeriksa apakah data tersedia
+"indexOf(""Muhammad Dafa"")"	Mengembalikan indeks data
+size()	                        Menghitung jumlah elemen
+isEmpty()	                    Memeriksa apakah ArrayList kosong
+clear()	                        Menghapus seluruh elemen
+
+Perhatikan perbedaan remove(3) dan remove("Adelia"):
+- remove(3) menghapus elemen berdasarkan indeks.
+- remove("Adelia") menghapus elemen berdasarkan nilai.
+
+Ini penting dipahami agar tidak salah ketika mengelola data.
+*/
