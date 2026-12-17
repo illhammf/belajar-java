@@ -1,6 +1,9 @@
 # Abaikan folder GitHub
 .github/
 
+# Abaikan folder vscode
+.vscode/
+
 # Abaikan folder bin
 bin/
 
