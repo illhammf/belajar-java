@@ -1,13 +1,10 @@
 package project_ecocycle.pertemuan_11;
 
-// Subclass yang mewarisi SetoranSampah
-// sekaligus mengimplementasikan interface DapatDidaurUlang.
 public class SetoranKertas extends SetoranSampah
-        implements DapatDidaurUlang { // implementasi ini artinya SetoranKertas harus menyediakan implementasi untuk metode prosesDaurUlang() dari interface DapatDidaurUlang.
+        implements DapatDidaurUlang {
 
     private String jenisKertas;
 
-    // Constructor untuk menginisialisasi objek SetoranKertas
     public SetoranKertas(
             String namaNasabah,
             double berat,
@@ -23,19 +20,23 @@ public class SetoranKertas extends SetoranSampah
     }
 
     public void setJenisKertas(String jenisKertas) {
-        if (jenisKertas != null && !jenisKertas.isBlank()) {
-            this.jenisKertas = jenisKertas;
+        if (jenisKertas == null || jenisKertas.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Jenis kertas tidak boleh kosong."
+            );
         }
+
+        this.jenisKertas = jenisKertas.trim();
     }
 
-    @Override // Override menandakan bahwa metode ini mengubah perilaku metode dari superclass SetoranSampah.
+    @Override
     public void tampilkanInformasi() {
         System.out.println("=== SETORAN SAMPAH KERTAS ===");
         super.tampilkanInformasi();
         System.out.println("Jenis Kertas: " + jenisKertas);
     }
 
-    @Override // Override menandakan bahwa metode ini mengubah perilaku metode dari interface DapatDidaurUlang.
+    @Override
     public void prosesDaurUlang() {
         System.out.println(
                 "Kertas dipilah, dihancurkan, dan diproses menjadi bahan kertas baru."
