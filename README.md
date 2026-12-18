@@ -55,12 +55,12 @@ Pertemuan 08  ████████████████████ 100%
 Pertemuan 09  ████████████████████ 100%
 Pertemuan 10  ████████████████████ 100%
 Pertemuan 11  ████████████████████ 100%
-Pertemuan 12  ███░░░░░░░░░░░░░░░░░   15%
+Pertemuan 12  ████████████████████ 100%
 Pertemuan 13  ░░░░░░░░░░░░░░░░░░░░   0%
 Pertemuan 14  ░░░░░░░░░░░░░░░░░░░░   0%
 ```
 
-**Progress pembelajaran: 11 dari 14 pertemuan (78,57%).**
+**Progress pembelajaran: 12 dari 14 pertemuan (85,71%).**
 
 > Progress akan diperbarui seiring bertambahnya materi, contoh program, latihan, dan dokumentasi setiap pertemuan.
 
