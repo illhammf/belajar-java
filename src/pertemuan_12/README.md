@@ -234,6 +234,21 @@ Jangan hanya membaca source code. Cobalah menjalankan program, mengubah data, me
 
 ---
 
+## Kuis Praktikum
+
+Selain materi pembelajaran, Pertemuan 12 dilengkapi dengan kuis praktikum
+untuk menguji pemahaman mahasiswa terhadap konsep OOP.
+
+Kuis terdiri dari tiga studi kasus:
+
+1. [Soal 1 — Program Suara Hewan](./kuis/soal_1/README.md)
+2. [Soal 2 — Biaya Parkir Kendaraan](./kuis/soal_2/README.md)
+3. [Soal 3 — Jasa Pengiriman Barang](./kuis/soal_3/README.md)
+
+[Buka Dokumentasi Kuis Pertemuan 12](./kuis/README.md)
+
+---
+
 **Pemrograman Berorientasi Objek (PBO)**  
 Materi Pembelajaran Java — Pertemuan 12  
 *Collections Framework*
