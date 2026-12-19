@@ -21,3 +21,11 @@ public abstract class Kendaraan {
     public abstract int hitungBiaya(int jam); // Metode abstrak untuk menghitung biaya berdasarkan jumlah jam
 
 }
+
+/*
+Penjelasan:
+- Kendaraan menjadi superclass.
+- namaKendaraan dan tarifPerJam merupakan atribut umum.
+- Constructor digunakan untuk mengisi informasi kendaraan.
+- Method hitungBiaya(int jam) wajib diimplementasikan oleh setiap subclass.
+*/
