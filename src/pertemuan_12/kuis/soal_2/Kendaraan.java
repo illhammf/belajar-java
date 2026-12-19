@@ -1,5 +1,23 @@
 package pertemuan_12.kuis.soal_2;
 
-public class Kendaraan {
-    
+public abstract class Kendaraan {
+
+    protected String namaKendaraan;
+    protected int tarifPerJam;
+
+    public Kendaraan(String namaKendaraan, int tarifPerJam) {
+        this.namaKendaraan = namaKendaraan;
+        this.tarifPerJam = tarifPerJam;
+    }
+
+    public String getNamaKendaraan() {
+        return namaKendaraan;
+    }
+
+    public int getTarifPerJam() {
+        return tarifPerJam;
+    }
+
+    public abstract int hitungBiaya(int jam);
+
 }
