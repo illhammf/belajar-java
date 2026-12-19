@@ -1,5 +1,29 @@
 package pertemuan_12.kuis.soal_3;
 
-public class Pengiriman {
-    
+public abstract class Pengiriman {
+
+    protected String namaLayanan;
+    protected int tarifPerKg;
+    protected int biayaTambahan;
+
+    public Pengiriman(String namaLayanan, int tarifPerKg, int biayaTambahan) {
+        this.namaLayanan = namaLayanan;
+        this.tarifPerKg = tarifPerKg;
+        this.biayaTambahan = biayaTambahan;
+    }
+
+    public String getNamaLayanan() {
+        return namaLayanan;
+    }
+
+    public int getTarifPerKg() {
+        return tarifPerKg;
+    }
+
+    public int getBiayaTambahan() {
+        return biayaTambahan;
+    }
+
+    public abstract int hitungBiaya(int berat) throws Exception;
+
 }
