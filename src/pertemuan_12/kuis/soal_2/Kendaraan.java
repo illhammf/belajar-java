@@ -18,6 +18,6 @@ public abstract class Kendaraan {
         return tarifPerJam;
     }
 
-    public abstract int hitungBiaya(int jam);
+    public abstract int hitungBiaya(int jam); // Metode abstrak untuk menghitung biaya berdasarkan jumlah jam
 
 }
