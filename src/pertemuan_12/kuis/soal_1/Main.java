@@ -1,7 +1,7 @@
 package pertemuan_12.kuis.soal_1;
 
-import java.util.InputMismatchException;
-import java.util.Scanner;
+import java.util.InputMismatchException; // Import untuk menangani kesalahan input
+import java.util.Scanner; // Import untuk membaca input dari pengguna
 
 public class Main {
 
@@ -13,14 +13,14 @@ public class Main {
         System.out.println("1. Kucing");
         System.out.println("2. Anjing");
 
-        try {
+        try { // Menangkap kesalahan input dari pengguna
             System.out.print("Masukkan pilihan : ");
             int pilihan = input.nextInt();
 
             // Referensi superclass untuk runtime polymorphism
             Hewan hewan;
 
-            switch (pilihan) {
+            switch (pilihan) { // Memilih hewan berdasarkan input pengguna
                 case 1:
                     hewan = new Kucing();
 
@@ -37,12 +37,12 @@ public class Main {
                     hewan.suara();
                     break;
 
-                default:
+                default: // Jika input tidak sesuai dengan pilihan yang tersedia
                     System.out.println("Pilihan hewan tidak tersedia.");
                     break;
             }
 
-        } catch (InputMismatchException e) {
+        } catch (InputMismatchException e) { // Menangkap kesalahan jika input bukan angka
 
             System.out.println("Terjadi kesalahan!");
             System.out.println("Input harus berupa angka.");
