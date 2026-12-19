@@ -8,3 +8,10 @@ public class Kucing extends Hewan {
     }
 
 }
+
+/*
+Penjelasan:
+- extends Hewan menerapkan inheritance.
+- @Override menunjukkan bahwa method suara() mengimplementasikan method dari superclass.
+- Kucing memiliki perilaku suara "Meong meong".
+*/
