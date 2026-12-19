@@ -27,3 +27,11 @@ public abstract class Pengiriman {
     public abstract int hitungBiaya(int berat) throws Exception;
 
 }
+
+/*
+Penjelasan:
+- Pengiriman merupakan superclass.
+- Menyimpan nama layanan, tarif per kilogram, dan biaya tambahan.
+- Constructor digunakan oleh subclass melalui super().
+- Method hitungBiaya() dibuat abstract agar setiap layanan memiliki implementasi sendiri.
+*/
