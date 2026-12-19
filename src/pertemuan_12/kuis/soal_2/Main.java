@@ -46,7 +46,7 @@ public class Main {
                         );
                 }
 
-                System.out.print("Masukkan lama parkir : ");
+                System.out.print("Masukkan lama parkir (per jam) : ");
                 int jam = input.nextInt();
 
                 // Validasi lama parkir
