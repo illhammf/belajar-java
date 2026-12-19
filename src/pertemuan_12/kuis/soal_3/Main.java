@@ -1,6 +1,6 @@
 package pertemuan_12.kuis.soal_3;
 
-import java.util.InputMismatchException;
+import java.util.InputMismatchException; // Menangkap kesalahan input yang tidak sesuai dengan tipe data yang diharapkan
 import java.util.Scanner;
 
 public class Main {
@@ -82,7 +82,7 @@ public class Main {
 
                 System.out.println("\nTransaksi berhasil.");
 
-            } catch (InputMismatchException e) {
+            } catch (InputMismatchException e) { // Menangkap kesalahan jika input bukan angka
 
                 System.out.println(
                     "Input harus berupa bilangan bulat."
@@ -91,18 +91,18 @@ public class Main {
                 // Menghapus token yang tidak valid
                 input.nextLine();
 
-            } catch (ArrayIndexOutOfBoundsException e) {
+            } catch (ArrayIndexOutOfBoundsException e) { // Menangkap kesalahan jika input tidak sesuai dengan pilihan yang tersedia
 
                 System.out.println(
                     "Pilihan layanan tidak tersedia."
                 );
 
-            } catch (Exception e) {
+            } catch (Exception e) { // Menangkap kesalahan jika berat barang tidak sesuai dengan ketentuan
 
                 System.out.println(e.getMessage());
                 System.out.println("Transaksi gagal.");
 
-            } finally {
+            } finally { // Menampilkan pesan bahwa proses transaksi selesai, baik berhasil maupun gagal
 
                 System.out.println(
                     "Proses transaksi selesai."
