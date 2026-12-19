@@ -4,6 +4,7 @@ public class Express extends Pengiriman {
 
     public Express() {
         super("Express", 20000, 5000);
+        // Layanan Express dengan tarif Rp20.000 per kilogram dan biaya tambahan Rp5.000.
     }
 
     @Override
