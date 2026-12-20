@@ -1,4 +1,4 @@
-package pertemuan_13.contoh;
+package pertemuan_13.contoh._01_hello_swing;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
