@@ -36,7 +36,7 @@ Setelah mempelajari contoh ini, mahasiswa diharapkan mampu:
 ```text
 _01_hello_swing/
 ├── HelloSwing.java
-├── image01.png
+├── Hello.png
 └── README.md
 ```
 
