@@ -1,8 +1,8 @@
 package pertemuan_13.contoh._01_hello_swing;
 
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.SwingConstants;
+import javax.swing.JFrame; // Library untuk membuat jendela aplikasi
+import javax.swing.JLabel; // Library untuk membuat komponen label
+import javax.swing.SwingConstants; // Library untuk mengatur posisi teks pada label
 
 public class HelloSwing {
 
