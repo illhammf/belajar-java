@@ -6,12 +6,12 @@ public class SetoranKertas extends SetoranSampah
     private String jenisKertas;
 
     public SetoranKertas(
-            String namaNasabah,
+            Nasabah nasabah,
             double berat,
             double hargaPerKg,
             String jenisKertas) {
 
-        super(namaNasabah, berat, hargaPerKg);
+        super(nasabah, berat, hargaPerKg);
         setJenisKertas(jenisKertas);
     }
 

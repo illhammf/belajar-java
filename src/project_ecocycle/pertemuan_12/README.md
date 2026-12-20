@@ -36,6 +36,9 @@ Setelah menyelesaikan implementasi ini, diharapkan mahasiswa mampu:
 ```text
 pertemuan_12/
 ├── EcoCycle.java
+├── Nasabah.java
+├── JenisSampah.java
+├── KatalogSampah.java
 ├── SetoranSampah.java
 ├── SetoranKertas.java
 ├── SetoranPlastik.java
@@ -69,25 +72,33 @@ daftarSetoran.add(setoran);
 
 ### 2. HashSet — Daftar Nasabah Unik
 
-`HashSet` digunakan untuk menyimpan nama nasabah tanpa duplikasi berdasarkan kesamaan nilai objek `String`.
+`HashSet` digunakan untuk menyimpan objek `Nasabah` (nama, No. HP, dan alamat) tanpa duplikasi nama.
 
 ```java
-private static final Set<String> daftarNasabah =
+private static final Set<Nasabah> daftarNasabah =
         new HashSet<>();
 ```
 
-Penambahan nama nasabah:
+Penambahan nasabah:
 
 ```java
-daftarNasabah.add(setoran.getNamaNasabah());
+daftarNasabah.add(nasabah);
 ```
 
 **Fungsi:**
-- Menyimpan nama nasabah yang unik.
-- Mencegah nama yang sama tersimpan berulang kali.
-- Menyediakan koleksi nama tanpa membutuhkan indeks.
+- Menyimpan data nasabah yang unik.
+- Mencegah nasabah yang sama tersimpan berulang kali.
+- Menyediakan koleksi nasabah tanpa membutuhkan indeks.
 
-**Catatan:** Perbandingan nama menggunakan kesamaan `String` yang bersifat case-sensitive. Contohnya, `Andi` dan `andi` dianggap berbeda. Urutan elemen `HashSet` juga tidak dijamin.
+**Catatan:** Kesamaan nasabah ditentukan oleh `equals()` dan `hashCode()` pada class `Nasabah`, yang tidak membedakan huruf besar dan kecil. Contohnya, `Andi` dan `andi` dianggap nasabah yang sama. Urutan elemen `HashSet` tidak dijamin, sehingga data diurutkan berdasarkan nama sebelum ditampilkan.
+
+Karena nama menentukan `hashCode()`, objek dikeluarkan dulu dari `HashSet` sebelum namanya diedit, lalu dimasukkan kembali:
+
+```java
+daftarNasabah.remove(nasabah);
+nasabah.setNama(dataBaru.getNama());
+daftarNasabah.add(nasabah);
+```
 
 ### 3. Queue — Antrean Daur Ulang
 
@@ -198,6 +209,18 @@ while (iterator.hasNext()) {
 - Mengambil elemen berikutnya menggunakan `next()`.
 - Menelusuri koleksi tanpa mengakses indeks secara langsung.
 
+## 🗃️ Katalog Jenis Sampah
+
+Pilihan jenis sampah disimpan sebagai `List<JenisSampah>` di `KatalogSampah.java`. Untuk menambah jenis atau mengubah harga, cukup edit daftar di file tersebut.
+
+| Kategori | Pilihan |
+|---|---|
+| Kertas | HVS, Kardus, Koran, Majalah, Buku Bekas, Duplex, Kertas Campur, Lainnya |
+| Plastik | HDPE, PVC, LDPE, PP, PS, Plastik Campur, Lainnya |
+| Botol PET | Bening, Biru Muda, Hijau, Warna Lain, Campur (kode resin otomatis 1) |
+
+Harga pada katalog hanya contoh dan dapat diganti saat menambahkan setoran.
+
 ## 🏗️ Integrasi dengan Konsep OOP
 
 Implementasi Collections Framework tidak menggantikan konsep OOP yang telah dipelajari pada pertemuan sebelumnya.
@@ -238,13 +261,15 @@ Pemanggilan method seperti `tampilkanInformasi()` dan `prosesDaurUlang()` dapat 
 
 | No. | Fitur | Deskripsi |
 |---|---|---|
-| 1 | Tambah Setoran | Memasukkan data setoran berdasarkan kategori sampah. |
+| 1 | Tambah Setoran | Memasukkan data setoran dengan memilih jenis sampah dari katalog. |
 | 2 | Lihat Semua Setoran | Menampilkan seluruh transaksi yang tersimpan. |
 | 3 | Proses Antrean Daur Ulang | Memproses setoran berdasarkan urutan FIFO. |
 | 4 | Ringkasan Setoran | Menampilkan jumlah transaksi dan total nilai berdasarkan kategori. |
-| 5 | Daftar Nasabah | Menampilkan daftar nama nasabah unik. |
+| 5 | Daftar Nasabah | Menampilkan nama, No. HP, dan alamat nasabah unik. |
 | 6 | Riwayat Setoran Terbaru | Menampilkan transaksi terbaru terlebih dahulu. |
-| 7 | Keluar | Mengakhiri aplikasi. |
+| 7 | Edit Data Nasabah | Mengubah nama, No. HP, atau alamat nasabah. |
+| 8 | Edit Setoran | Mengubah jenis, berat, atau harga setoran. |
+| 9 | Keluar | Mengakhiri aplikasi. |
 
 ## ▶️ Cara Menjalankan
 
@@ -285,12 +310,15 @@ Beberapa skenario yang dapat digunakan untuk menguji implementasi:
 | 1 | Menambahkan setoran kertas | Data masuk ke daftar setoran dan antrean daur ulang. |
 | 2 | Menambahkan setoran plastik | Data tersimpan dengan kategori Plastik. |
 | 3 | Menambahkan setoran Botol PET | Data dikenali sebagai kategori Botol PET, bukan Plastik. |
-| 4 | Menambahkan beberapa setoran dari nasabah yang sama | Nama nasabah hanya muncul satu kali pada HashSet. |
+| 4 | Menambahkan beberapa setoran dari nasabah yang sama | Nasabah hanya muncul satu kali pada HashSet. |
 | 5 | Menampilkan seluruh setoran | Semua transaksi ditampilkan sesuai urutan penambahan. |
 | 6 | Memproses antrean | Setoran diproses berdasarkan prinsip FIFO. |
 | 7 | Menampilkan ringkasan | Jumlah dan nilai transaksi dikelompokkan berdasarkan kategori. |
 | 8 | Menampilkan riwayat | Setoran terbaru muncul terlebih dahulu. |
 | 9 | Menambahkan setoran setelah antrean kosong | Setoran baru dapat dimasukkan dan diproses kembali. |
+| 10 | Mengedit nama nasabah | Nama baru muncul di semua setoran milik nasabah tersebut. |
+| 11 | Mengganti nama dengan nama nasabah lain | Perubahan ditolak dan data lama tetap utuh. |
+| 12 | Mengedit berat atau harga setoran | Nilai setoran dan ringkasan ikut berubah. |
 
 ## 📝 Catatan Implementasi
 
@@ -299,7 +327,7 @@ Beberapa skenario yang dapat digunakan untuk menguji implementasi:
 3. `HashSet` dan `HashMap` tidak menjamin urutan elemen.
 4. `ArrayList` menyimpan seluruh transaksi, sedangkan `Queue` hanya menyimpan setoran yang masih menunggu proses daur ulang.
 5. `Deque` menyimpan riwayat transaksi secara terpisah dari antrean.
-6. Ringkasan diperbarui ketika transaksi baru ditambahkan.
+6. Ringkasan diperbarui ketika transaksi baru ditambahkan atau diedit.
 
 ## 📚 Kesimpulan
 

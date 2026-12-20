@@ -2,37 +2,41 @@ package project_ecocycle.pertemuan_12;
 
 public class SetoranBotolPET extends SetoranPlastik {
 
-    private String kodeResin;
+    // Semua plastik PET memakai kode resin 1.
+    public static final String KODE_RESIN = "1";
+
+    private String warnaBotol;
 
     public SetoranBotolPET(
-            String namaNasabah,
+            Nasabah nasabah,
             double berat,
             double hargaPerKg,
-            String kodeResin) {
+            String warnaBotol) {
 
-        super(namaNasabah, berat, hargaPerKg, "Botol PET");
-        setKodeResin(kodeResin);
+        super(nasabah, berat, hargaPerKg, "Botol PET");
+        setWarnaBotol(warnaBotol);
     }
 
-    public String getKodeResin() {
-        return kodeResin;
+    public String getWarnaBotol() {
+        return warnaBotol;
     }
 
-    public void setKodeResin(String kodeResin) {
-        if (kodeResin == null || kodeResin.isBlank()) {
+    public void setWarnaBotol(String warnaBotol) {
+        if (warnaBotol == null || warnaBotol.isBlank()) {
             throw new IllegalArgumentException(
-                    "Kode resin tidak boleh kosong."
+                    "Warna botol tidak boleh kosong."
             );
         }
 
-        this.kodeResin = kodeResin.trim();
+        this.warnaBotol = warnaBotol.trim();
     }
 
     @Override
     public void tampilkanInformasi() {
         System.out.println("=== SETORAN BOTOL PET ===");
         super.tampilkanInformasi();
-        System.out.println("Kode Resin: " + kodeResin);
+        System.out.println("Warna Botol: " + warnaBotol);
+        System.out.println("Kode Resin: " + KODE_RESIN);
     }
 
     @Override

@@ -2,11 +2,13 @@ package project_ecocycle.pertemuan_12;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Scanner;
@@ -20,8 +22,8 @@ public class EcoCycle {
     private static final ArrayList<SetoranSampah> daftarSetoran =
             new ArrayList<>();
 
-    // Menyimpan nama nasabah tanpa duplikasi.
-    private static final Set<String> daftarNasabah =
+    // Menyimpan data nasabah tanpa duplikasi nama.
+    private static final Set<Nasabah> daftarNasabah =
             new HashSet<>();
 
     // Antrean setoran yang belum diproses.
@@ -81,6 +83,14 @@ public class EcoCycle {
                     break;
 
                 case 7:
+                    editNasabah();
+                    break;
+
+                case 8:
+                    editSetoran();
+                    break;
+
+                case 9:
                     System.out.println(
                             "\nTerima kasih telah menggunakan EcoCycle!"
                     );
@@ -90,12 +100,12 @@ public class EcoCycle {
                     System.out.println("\nPilihan tidak valid!");
             }
 
-            if (pilihan != 7) { // Jika bukan keluar, tunggu pengguna menekan Enter sebelum kembali ke menu.
+            if (pilihan != 9) { // Jika bukan keluar, tunggu pengguna menekan Enter sebelum kembali ke menu.
                 System.out.println("\nTekan Enter untuk melanjutkan...");
                 input.nextLine();
             }
 
-        } while (pilihan != 7);
+        } while (pilihan != 9);
 
         input.close();
     }
@@ -115,7 +125,9 @@ public class EcoCycle {
         System.out.println("4. Ringkasan Setoran");
         System.out.println("5. Daftar Nasabah");
         System.out.println("6. Riwayat Setoran Terbaru");
-        System.out.println("7. Keluar");
+        System.out.println("7. Edit Data Nasabah");
+        System.out.println("8. Edit Setoran");
+        System.out.println("9. Keluar");
         System.out.println("================================");
     }
 
@@ -139,21 +151,27 @@ public class EcoCycle {
                 );
             }
 
-            System.out.print("Nama Nasabah: ");
-            String nama = input.nextLine();
+            String kategori = switch (jenis) {
+                case 1 -> "Kertas";
+                case 2 -> "Plastik";
+                default -> "Botol PET";
+            };
+
+            JenisSampah pilihanJenis = pilihJenis(kategori);
+            Nasabah nasabah = bacaNasabah();
 
             double berat = bacaDouble("Berat Sampah (kg): ");
-            double harga = bacaDouble("Harga per Kg (Rp): ");
+            double harga = bacaHarga(pilihanJenis.hargaPerKg());
 
             SetoranSampah setoran = buatSetoran(
-                    jenis, nama, berat, harga
+                    kategori, nasabah, berat, harga, pilihanJenis.nama()
             );
 
             // Menyimpan transaksi ke ArrayList.
             daftarSetoran.add(setoran);
 
-            // Menambahkan nama ke HashSet.
-            daftarNasabah.add(setoran.getNamaNasabah());
+            // Menambahkan nasabah ke HashSet. Nasabah lama tidak terduplikasi.
+            daftarNasabah.add(nasabah);
 
             // Menambahkan transaksi ke antrean Queue.
             antreanDaurUlang.offer(setoran);
@@ -162,19 +180,7 @@ public class EcoCycle {
             riwayatSetoran.addFirst(setoran);
 
             // Memperbarui ringkasan Map.
-            String kategori = tentukanKategori(setoran);
-
-            ringkasanNilai.merge(
-                    kategori,
-                    setoran.hitungNilaiSetoran(),
-                    Double::sum
-            );
-
-            ringkasanJumlah.merge(
-                    kategori,
-                    1,
-                    Integer::sum
-            );
+            catatRingkasan(setoran);
 
             System.out.println("\nSetoran berhasil ditambahkan!");
             System.out.println(
@@ -201,42 +207,346 @@ public class EcoCycle {
 
     // Fungsi untuk membuat objek SetoranSampah berdasarkan jenis yang dipilih.
     static SetoranSampah buatSetoran(
-            int jenis,
-            String nama,
+            String kategori,
+            Nasabah nasabah,
             double berat,
-            double harga
+            double harga,
+            String namaJenis
     ) {
 
-        switch (jenis) {
+        return switch (kategori) {
+            case "Kertas" -> new SetoranKertas(
+                    nasabah, berat, harga, namaJenis
+            );
 
-            case 1:
-                System.out.print("Jenis Kertas: ");
-                String jenisKertas = input.nextLine();
+            case "Plastik" -> new SetoranPlastik(
+                    nasabah, berat, harga, namaJenis
+            );
 
-                return new SetoranKertas(
-                        nama, berat, harga, jenisKertas
-                );
+            case "Botol PET" -> new SetoranBotolPET(
+                    nasabah, berat, harga, namaJenis
+            );
 
-            case 2:
-                System.out.print("Jenis Plastik: ");
-                String jenisPlastik = input.nextLine();
+            default -> throw new IllegalArgumentException(
+                    "Jenis setoran tidak dikenal."
+            );
+        };
+    }
 
-                return new SetoranPlastik(
-                        nama, berat, harga, jenisPlastik
-                );
+    // Menambahkan satu setoran ke ringkasan Map.
+    static void catatRingkasan(SetoranSampah setoran) {
 
-            case 3:
-                System.out.print("Kode Resin: ");
-                String kodeResin = input.nextLine();
+        String kategori = tentukanKategori(setoran);
 
-                return new SetoranBotolPET(
-                        nama, berat, harga, kodeResin
-                );
+        ringkasanNilai.merge(
+                kategori,
+                setoran.hitungNilaiSetoran(),
+                Double::sum
+        );
 
-            default:
+        ringkasanJumlah.merge(
+                kategori,
+                1,
+                Integer::sum
+        );
+    }
+
+    // ==========================================
+    // MEMILIH JENIS SAMPAH
+    // ==========================================
+
+    static void tampilkanPilihanJenis(String kategori) {
+
+        System.out.println("\nPilihan jenis " + kategori + ":");
+
+        int nomor = 1;
+
+        for (JenisSampah jenis : KatalogSampah.ambilDaftar(kategori)) {
+
+            String harga = jenis.hargaPerKg() == null
+                    ? ""
+                    : "Rp" + formatRupiah(jenis.hargaPerKg()) + "/kg";
+
+            System.out.println(String.format(
+                    "%d. %-33s %s", nomor++, jenis.nama(), harga
+            ).stripTrailing());
+        }
+    }
+
+    static JenisSampah pilihJenis(String kategori) {
+
+        tampilkanPilihanJenis(kategori);
+
+        int jumlah = KatalogSampah.ambilDaftar(kategori).size();
+
+        return ambilJenis(
+                kategori, bacaPilihan("Pilih jenis: ", 1, jumlah)
+        );
+    }
+
+    // Mengambil jenis dari katalog, atau meminta nama jenis jika "Lainnya".
+    static JenisSampah ambilJenis(String kategori, int nomor) {
+
+        JenisSampah jenis =
+                KatalogSampah.ambilDaftar(kategori).get(nomor - 1);
+
+        if (jenis != KatalogSampah.LAINNYA) {
+            return jenis;
+        }
+
+        while (true) {
+            System.out.print("Nama jenis " + kategori + ": ");
+            String nama = input.nextLine().trim();
+
+            if (!nama.isEmpty()) {
+                return new JenisSampah(nama, null);
+            }
+
+            System.out.println("Nama jenis tidak boleh kosong!");
+        }
+    }
+
+    // ==========================================
+    // DATA NASABAH
+    // ==========================================
+
+    // Memakai data nasabah lama jika namanya sudah terdaftar.
+    static Nasabah bacaNasabah() {
+
+        System.out.print("\nNama Nasabah: ");
+        String nama = input.nextLine();
+
+        Nasabah terdaftar = cariNasabah(nama);
+
+        if (terdaftar != null) {
+            System.out.println(
+                    "Nasabah sudah terdaftar, data lama digunakan."
+            );
+            return terdaftar;
+        }
+
+        // Nama divalidasi lebih dulu sebelum meminta data lainnya.
+        Nasabah nasabah = new Nasabah(nama, "", "");
+
+        System.out.print("No. HP [Enter = kosong]: ");
+        nasabah.setNoHp(input.nextLine());
+
+        System.out.print("Alamat [Enter = kosong]: ");
+        nasabah.setAlamat(input.nextLine());
+
+        return nasabah;
+    }
+
+    // Mengembalikan null jika nama belum terdaftar.
+    static Nasabah cariNasabah(String nama) {
+
+        for (Nasabah nasabah : daftarNasabah) {
+            if (nasabah.bernama(nama)) {
+                return nasabah;
+            }
+        }
+
+        return null;
+    }
+
+    // HashSet tidak memiliki urutan, jadi datanya disalin ke ArrayList
+    // lalu diurutkan berdasarkan nama.
+    static List<Nasabah> urutkanNasabah() {
+
+        List<Nasabah> hasil = new ArrayList<>(daftarNasabah);
+
+        hasil.sort(Comparator.comparing(
+                Nasabah::getNama, String.CASE_INSENSITIVE_ORDER
+        ));
+
+        return hasil;
+    }
+
+    // ==========================================
+    // EDIT DATA NASABAH
+    // ==========================================
+
+    static void editNasabah() {
+
+        System.out.println("\n====== EDIT DATA NASABAH ======");
+
+        if (daftarNasabah.isEmpty()) {
+            System.out.println("Belum ada nasabah.");
+            return;
+        }
+
+        List<Nasabah> pilihan = urutkanNasabah();
+
+        for (int i = 0; i < pilihan.size(); i++) {
+            System.out.println((i + 1) + ". " + pilihan.get(i).getNama());
+        }
+
+        int nomor = bacaPilihan(
+                "Pilih nasabah [0 = batal]: ", 0, pilihan.size()
+        );
+
+        if (nomor == 0) {
+            System.out.println("Edit dibatalkan.");
+            return;
+        }
+
+        Nasabah nasabah = pilihan.get(nomor - 1);
+
+        System.out.println();
+        nasabah.tampilkanInformasi();
+        System.out.println(
+                "\nTekan Enter jika data tidak ingin diubah."
+        );
+        System.out.println(
+                "Isi tanda - untuk mengosongkan No. HP atau alamat."
+        );
+
+        try {
+            // Objek sementara memastikan semua data valid
+            // sebelum data asli diubah.
+            Nasabah dataBaru = new Nasabah(
+                    bacaTeks("Nama baru: ", nasabah.getNama()),
+                    bacaTeks("No. HP baru: ", nasabah.getNoHp()),
+                    bacaTeks("Alamat baru: ", nasabah.getAlamat())
+            );
+
+            Nasabah pemilikNama = cariNasabah(dataBaru.getNama());
+
+            if (pemilikNama != null && pemilikNama != nasabah) {
                 throw new IllegalArgumentException(
-                        "Jenis setoran tidak dikenal."
+                        "Nama sudah dipakai nasabah lain."
                 );
+            }
+
+            // Nama menentukan posisi objek di HashSet, sehingga objek
+            // dikeluarkan dulu dan dimasukkan kembali setelah diubah.
+            daftarNasabah.remove(nasabah);
+            nasabah.setNama(dataBaru.getNama());
+            nasabah.setNoHp(dataBaru.getNoHp());
+            nasabah.setAlamat(dataBaru.getAlamat());
+            daftarNasabah.add(nasabah);
+
+            System.out.println("\nData nasabah berhasil diubah!");
+            nasabah.tampilkanInformasi();
+
+        } catch (IllegalArgumentException e) {
+
+            System.out.println("\nGagal mengubah data nasabah!");
+            System.out.println("Penyebab: " + e.getMessage());
+        }
+    }
+
+    // ==========================================
+    // EDIT SETORAN
+    // ==========================================
+
+    static void editSetoran() {
+
+        System.out.println("\n====== EDIT SETORAN ======");
+
+        if (daftarSetoran.isEmpty()) {
+            System.out.println("Belum ada data setoran.");
+            return;
+        }
+
+        for (int i = 0; i < daftarSetoran.size(); i++) {
+
+            SetoranSampah data = daftarSetoran.get(i);
+
+            System.out.println(
+                    (i + 1) + ". " + data.getNamaNasabah() +
+                    " | " + tentukanKategori(data) +
+                    " | " + data.getBerat() + " kg" +
+                    " | Rp" + formatRupiah(data.hitungNilaiSetoran())
+            );
+        }
+
+        int nomor = bacaPilihan(
+                "Pilih setoran [0 = batal]: ", 0, daftarSetoran.size()
+        );
+
+        if (nomor == 0) {
+            System.out.println("Edit dibatalkan.");
+            return;
+        }
+
+        SetoranSampah setoran = daftarSetoran.get(nomor - 1);
+        String kategori = tentukanKategori(setoran);
+
+        System.out.println();
+        tampilkanSetoran(setoran);
+
+        try {
+            tampilkanPilihanJenis(kategori);
+
+            int nomorJenis = bacaPilihan(
+                    "Pilih jenis baru [0 = tidak diubah]: ",
+                    0,
+                    KatalogSampah.ambilDaftar(kategori).size()
+            );
+
+            JenisSampah jenisBaru = nomorJenis == 0
+                    ? null
+                    : ambilJenis(kategori, nomorJenis);
+
+            double berat = bacaDouble(
+                    "Berat Sampah (kg) [Enter = " +
+                    setoran.getBerat() + "]: ",
+                    setoran.getBerat()
+            );
+
+            // Jika jenis diganti, harga acuan jenis baru yang ditawarkan.
+            boolean adaHargaAcuan =
+                    jenisBaru != null && jenisBaru.hargaPerKg() != null;
+
+            double harga = bacaHarga(
+                    adaHargaAcuan
+                            ? jenisBaru.hargaPerKg()
+                            : Double.valueOf(setoran.getHargaPerKg())
+            );
+
+            // Objek sementara memastikan berat dan harga valid
+            // sebelum data asli diubah.
+            new SetoranSampah(setoran.getNasabah(), berat, harga);
+
+            if (jenisBaru != null) {
+                ubahJenis(setoran, jenisBaru.nama());
+            }
+
+            setoran.setBerat(berat);
+            setoran.setHargaPerKg(harga);
+            hitungUlangRingkasan();
+
+            System.out.println("\nSetoran berhasil diubah!");
+            tampilkanSetoran(setoran);
+
+        } catch (IllegalArgumentException e) {
+
+            System.out.println("\nGagal mengubah setoran!");
+            System.out.println("Penyebab: " + e.getMessage());
+        }
+    }
+
+    static void ubahJenis(SetoranSampah setoran, String namaJenis) {
+
+        // Botol PET diperiksa lebih dulu karena merupakan turunan Plastik.
+        if (setoran instanceof SetoranBotolPET botol) {
+            botol.setWarnaBotol(namaJenis);
+        } else if (setoran instanceof SetoranPlastik plastik) {
+            plastik.setJenisPlastik(namaJenis);
+        } else if (setoran instanceof SetoranKertas kertas) {
+            kertas.setJenisKertas(namaJenis);
+        }
+    }
+
+    // Menyusun ulang ringkasan setelah ada setoran yang diedit.
+    static void hitungUlangRingkasan() {
+
+        ringkasanNilai.clear();
+        ringkasanJumlah.clear();
+
+        for (SetoranSampah setoran : daftarSetoran) {
+            catatRingkasan(setoran);
         }
     }
 
@@ -408,8 +718,9 @@ public class EcoCycle {
 
         int nomor = 1;
 
-        for (String nama : daftarNasabah) {
-            System.out.println(nomor++ + ". " + nama);
+        for (Nasabah nasabah : urutkanNasabah()) {
+            System.out.println("\nNasabah ke-" + nomor++);
+            nasabah.tampilkanInformasi();
         }
     }
 
@@ -470,23 +781,48 @@ public class EcoCycle {
         }
     }
 
-    static double bacaDouble(String pesan) {
+    // Membaca nomor pilihan dan mengulang jika di luar batas.
+    static int bacaPilihan(String pesan, int minimum, int maksimum) {
 
         while (true) {
+            int pilihan = bacaInteger(pesan);
+
+            if (pilihan >= minimum && pilihan <= maksimum) {
+                return pilihan;
+            }
+
+            System.out.println(
+                    "Pilih nomor " + minimum + " sampai " + maksimum + "!"
+            );
+        }
+    }
+
+    // Membaca teks. Enter berarti memakai nilai lama.
+    static String bacaTeks(String pesan, String nilaiLama) {
+
+        System.out.print(pesan);
+        String teks = input.nextLine();
+
+        return teks.isBlank() ? nilaiLama : teks;
+    }
+
+    static double bacaDouble(String pesan) {
+        return bacaDouble(pesan, null);
+    }
+
+    // Enter berarti memakai nilaiAwal. Isi null jika input wajib diisi.
+    static double bacaDouble(String pesan, Double nilaiAwal) {
+
+        while (true) {
+            System.out.print(pesan);
+            String teks = input.nextLine().trim();
+
+            if (teks.isEmpty() && nilaiAwal != null) {
+                return nilaiAwal;
+            }
+
             try {
-                System.out.print(pesan);
-
-                double nilai = Double.parseDouble(
-                        input.nextLine().trim().replace(',', '.')
-                );
-
-                if (!Double.isFinite(nilai)) {
-                    throw new NumberFormatException(
-                            "Nilai harus berupa angka terbatas."
-                    );
-                }
-
-                return nilai;
+                return ubahKeAngka(teks);
 
             } catch (NumberFormatException e) {
 
@@ -495,6 +831,51 @@ public class EcoCycle {
                 );
             }
         }
+    }
+
+    // Membaca harga. Penulisan ribuan seperti 2.500 dibaca 2500.
+    static double bacaHarga(Double hargaAwal) {
+
+        String pesan = hargaAwal == null
+                ? "Harga per Kg (Rp): "
+                : "Harga per Kg [Enter = Rp" +
+                  formatRupiah(hargaAwal) + "]: ";
+
+        while (true) {
+            System.out.print(pesan);
+            String teks = input.nextLine().trim();
+
+            if (teks.isEmpty() && hargaAwal != null) {
+                return hargaAwal;
+            }
+
+            if (teks.matches("\\d{1,3}([.,]\\d{3})+")) {
+                teks = teks.replaceAll("[.,]", "");
+            }
+
+            try {
+                return ubahKeAngka(teks);
+
+            } catch (NumberFormatException e) {
+
+                System.out.println(
+                        "Input harus berupa angka yang valid!"
+                );
+            }
+        }
+    }
+
+    static double ubahKeAngka(String teks) {
+
+        double nilai = Double.parseDouble(teks.replace(',', '.'));
+
+        if (!Double.isFinite(nilai)) {
+            throw new NumberFormatException(
+                    "Nilai harus berupa angka terbatas."
+            );
+        }
+
+        return nilai;
     }
 
     // Fungsi untuk memformat angka menjadi format Rupiah.

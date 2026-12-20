@@ -2,32 +2,34 @@ package project_ecocycle.pertemuan_12;
 
 public class SetoranSampah {
 
-    private String namaNasabah;
+    private final Nasabah nasabah;
     private double berat;
     private double hargaPerKg;
 
     public SetoranSampah(
-            String namaNasabah,
+            Nasabah nasabah,
             double berat,
             double hargaPerKg) {
 
-        setNamaNasabah(namaNasabah);
+        if (nasabah == null) {
+            throw new IllegalArgumentException(
+                    "Data nasabah tidak boleh kosong."
+            );
+        }
+
+        this.nasabah = nasabah;
         setBerat(berat);
         setHargaPerKg(hargaPerKg);
     }
 
-    public String getNamaNasabah() {
-        return namaNasabah;
+    public Nasabah getNasabah() {
+        return nasabah;
     }
 
-    public void setNamaNasabah(String namaNasabah) {
-        if (namaNasabah == null || namaNasabah.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Nama nasabah tidak boleh kosong."
-            );
-        }
-
-        this.namaNasabah = namaNasabah.trim();
+    // Nama diambil dari objek Nasabah, sehingga setoran selalu
+    // menampilkan nama terbaru setelah data nasabah diedit.
+    public String getNamaNasabah() {
+        return nasabah.getNama();
     }
 
     public double getBerat() {
@@ -63,7 +65,7 @@ public class SetoranSampah {
     }
 
     public void tampilkanInformasi() {
-        System.out.println("Nama Nasabah : " + namaNasabah);
+        System.out.println("Nama Nasabah : " + getNamaNasabah());
         System.out.println("Berat Sampah : " + berat + " kg");
         System.out.println("Harga per Kg : Rp" + formatRupiah(hargaPerKg));
         System.out.println("Nilai Setoran: Rp" +
@@ -78,6 +80,6 @@ public class SetoranSampah {
 /*
 - throw new IllegalArgumentException(...) melempar exception ketika nilai tidak sesuai aturan.
 - Double.isFinite() mencegah nilai khusus seperti NaN dan Infinity.
-- trim() menghilangkan spasi di awal dan akhir nama.
+- Setoran menyimpan referensi ke objek Nasabah, bukan salinan namanya.
 - Constructor tetap menggunakan setter, sehingga validasi otomatis dijalankan saat objek dibuat.
 */

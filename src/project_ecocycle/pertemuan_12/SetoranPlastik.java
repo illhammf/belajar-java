@@ -6,12 +6,12 @@ public class SetoranPlastik extends SetoranSampah
     private String jenisPlastik;
 
     public SetoranPlastik(
-            String namaNasabah,
+            Nasabah nasabah,
             double berat,
             double hargaPerKg,
             String jenisPlastik) {
 
-        super(namaNasabah, berat, hargaPerKg);
+        super(nasabah, berat, hargaPerKg);
         setJenisPlastik(jenisPlastik);
     }
 
