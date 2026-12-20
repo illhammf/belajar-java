@@ -497,6 +497,7 @@ public class EcoCycle {
         }
     }
 
+    // Fungsi untuk memformat angka menjadi format Rupiah.
     static String formatRupiah(double nilai) {
         return String.format("%,.0f", nilai).replace(',', '.');
     }
