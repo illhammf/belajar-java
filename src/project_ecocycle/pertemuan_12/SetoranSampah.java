@@ -1,4 +1,4 @@
-package project_ecocycle.pertemuan_11;
+package project_ecocycle.pertemuan_12;
 
 public class SetoranSampah {
 
