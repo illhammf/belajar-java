@@ -1,6 +1,6 @@
 package pertemuan_13.contoh._02_joptionpane;
 
-import javax.swing.JOptionPane;
+import javax.swing.JOptionPane; // Library untuk membuat dialog input dan pesan
 
 public class JOptionPaneDemo {
 
