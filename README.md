@@ -102,7 +102,7 @@ Berikut merupakan tahapan pengembangan EcoCycle berdasarkan materi perkuliahan y
 | [09](src/project_ecocycle/pertemuan_09/) | Pengembangan Struktur Inheritance | Penguatan dan pengembangan konsep Inheritance, termasuk Multilevel Inheritance dan Interface | ✅ |
 | [10](src/project_ecocycle/pertemuan_10/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Polymorphism | ✅ |
 | [11](src/project_ecocycle/pertemuan_11/) | Pengembangan Validasi dan Penanganan Kesalahan | Seluruh materi sebelumnya + Exception Handling | ✅ |
-| 12 | - | Materi Pertemuan 01–12 | ⏳ |
+| [12](src/project_ecocycle/pertemuan_12/) | Pengelolaan Data Nasabah, Katalog Sampah, dan Setoran | Seluruh materi sebelumnya + Standard Template Library (Java Collections Framework) | ✅ |
 | 13 | - | Materi Pertemuan 01–13 | ⏳ |
 | 14 | - | Materi Pertemuan 01–14 | ⏳ |
 
@@ -147,26 +147,68 @@ Untuk memulai pembelajaran, silakan mengikuti panduan instalasi dan konfigurasi 
 
 ## 📁 Struktur Repository
 
-Repository ini memiliki dua bagian utama, yaitu direktori materi pembelajaran dan direktori implementasi project EcoCycle.
+Repository ini memiliki tiga bagian utama, yaitu direktori materi pembelajaran, direktori implementasi project EcoCycle, dan direktori laporan serta tugas praktikum.
 
 ```text
 Belajar Java/
+│
+├── docs/
+│   ├── pertemuan01/
+│   ├── pertemuan02/
+│   ├── pertemuan03/
+│   ├── pertemuan04/
+│   ├── pertemuan05/
+│   ├── pertemuan06/
+│   ├── pertemuan07/
+│   ├── pertemuan08/
+│   ├── pertemuan09/
+│   ├── pertemuan10/
+│   ├── pertemuan11/
+│   └── pertemuan12/
 │
 ├── src/
 │   │
 │   ├── pertemuan_01/
 │   │   ├── instalasi/
 │   │   ├── contoh/
-│   │   ├── kuis/
+│   │   ├── quiz/
 │   │   └── README.md
 │   │
 │   ├── pertemuan_02/
+│   │   ├── bangunruang/
+│   │   ├── contoh/
+│   │   ├── quiz/
+│   │   └── README.md
+│   │
 │   ├── pertemuan_03/
+│   │   ├── contoh/
+│   │   ├── quiz/
+│   │   └── README.md
+│   │
 │   ├── pertemuan_04/
+│   │   ├── contoh/
+│   │   └── README.md
+│   │
 │   ├── pertemuan_05/
+│   │   ├── contoh/
+│   │   └── README.md
+│   │
 │   ├── pertemuan_06/
+│   │   ├── kuis_01/
+│   │   ├── kuis_02/
+│   │   ├── kuis_03/
+│   │   ├── kuis_04_opsional/
+│   │   └── README.md
+│   │
 │   ├── pertemuan_07/
+│   │   ├── contoh/
+│   │   ├── KUIS/
+│   │   └── README.md
+│   │
 │   ├── pertemuan_08/
+│   │   ├── materi/
+│   │   ├── kuis/
+│   │   └── README.md
 │   │
 │   ├── pertemuan_09/
 │   │   ├── materi/
@@ -180,7 +222,11 @@ Belajar Java/
 │   │
 │   ├── pertemuan_11/
 │   │   ├── materi/
-│   │   │   └── contoh/
+│   │   ├── kuis/
+│   │   └── README.md
+│   │
+│   ├── pertemuan_12/
+│   │   ├── materi/
 │   │   ├── kuis/
 │   │   └── README.md
 │   │
@@ -193,10 +239,11 @@ Belajar Java/
 │       ├── pertemuan_08/
 │       ├── pertemuan_09/
 │       ├── pertemuan_10/
-│       └── pertemuan_11/
+│       ├── pertemuan_11/
+│       ├── pertemuan_12/
+│       └── README.md
 │
 ├── .gitignore
-├── .classpath
 └── README.md
 ```
 
@@ -213,7 +260,7 @@ Setiap folder pertemuan dapat memiliki beberapa direktori dan file pendukung:
 - `README.md` — Dokumentasi penjelasan materi yang dipelajari.
 - `materi/` — Pengelompokan materi pembelajaran.
 - `contoh/` — Kumpulan implementasi kode berdasarkan contoh yang terdapat dalam slide materi perkuliahan.
-- `kuis/` — Kumpulan latihan, soal, dan tugas pemrograman apabila tersedia.
+- `kuis/` atau `quiz/` — Kumpulan latihan, soal, dan tugas pemrograman apabila tersedia.
 - File lainnya — Source code atau dokumen pendukung sesuai kebutuhan materi.
 
 Tidak semua pertemuan harus memiliki struktur folder yang sama. Susunan direktori disesuaikan dengan karakteristik materi dan instruksi perkuliahan.
@@ -226,7 +273,11 @@ Setiap folder `pertemuan_xx/` merupakan versi pengembangan project berdasarkan m
 
 Dengan struktur ini, setiap tahap pengembangan dapat dipelajari secara terpisah tanpa mengubah implementasi dari pertemuan sebelumnya.
 
-**3. `README.md`**
+**3. `docs/`**
+
+Direktori untuk menyimpan laporan praktikum dan tugas dalam format PDF, dikelompokkan berdasarkan pertemuan.
+
+**4. `README.md`**
 
 File dokumentasi utama repository yang berisi informasi mengenai tujuan pembelajaran, daftar materi, progress, project EcoCycle, lingkungan pengembangan, dan struktur direktori.
 
