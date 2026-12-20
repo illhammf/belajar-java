@@ -240,7 +240,7 @@ Jika berhasil, aplikasi akan menampilkan jendela Java Swing dengan judul `Belaja
 
 Berikut merupakan screenshot hasil eksekusi program Hello Java Swing.
 
-![Hasil Eksekusi Hello Java Swing](image01.png)
+![Hasil Eksekusi Hello Java Swing](Hello.png)
 
 **Keterangan:** Program berhasil membuat jendela aplikasi desktop sederhana menggunakan `JFrame` dan menampilkan teks menggunakan `JLabel`.
 
