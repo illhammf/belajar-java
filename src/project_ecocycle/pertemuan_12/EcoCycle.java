@@ -41,14 +41,15 @@ public class EcoCycle {
             new HashMap<>();
 
     public static void main(String[] args) {
-        jalankanAplikasi();
+        jalankanAplikasi(); // Memulai aplikasi EcoCycle.
     }
 
+    // Fungsi utama untuk menjalankan aplikasi EcoCycle.
     static void jalankanAplikasi() {
 
         int pilihan;
 
-        do {
+        do { // Looping menu utama hingga pengguna memilih keluar.
             tampilkanJudul();
             tampilkanMenu();
 
@@ -89,7 +90,7 @@ public class EcoCycle {
                     System.out.println("\nPilihan tidak valid!");
             }
 
-            if (pilihan != 7) {
+            if (pilihan != 7) { // Jika bukan keluar, tunggu pengguna menekan Enter sebelum kembali ke menu.
                 System.out.println("\nTekan Enter untuk melanjutkan...");
                 input.nextLine();
             }
@@ -185,7 +186,7 @@ public class EcoCycle {
                     "Posisi antrean: " + antreanDaurUlang.size()
             );
 
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException e) { // Menangkap kesalahan input dan menampilkan pesan error.
 
             System.out.println("\nGagal menambahkan setoran!");
             System.out.println("Penyebab: " + e.getMessage());
@@ -198,6 +199,7 @@ public class EcoCycle {
         }
     }
 
+    // Fungsi untuk membuat objek SetoranSampah berdasarkan jenis yang dipilih.
     static SetoranSampah buatSetoran(
             int jenis,
             String nama,
