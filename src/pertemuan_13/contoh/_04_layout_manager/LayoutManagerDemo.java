@@ -27,6 +27,12 @@ public class LayoutManagerDemo {
 
             // Container utama menggunakan BorderLayout
             frame.setLayout(new BorderLayout(10, 10));
+            /*
+            Parameter yang digunakan:
+            - FlowLayout.CENTER: komponen disejajarkan ke tengah.
+            - 10: jarak horizontal antarkomponen.
+            - 10: jarak vertikal antarkomponen.
+            */
 
             // =====================================
             // 1. FLOW LAYOUT
