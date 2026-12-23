@@ -4,6 +4,7 @@ package pertemuan_13.contoh._03_swing_components;
 import java.awt.FlowLayout; // Library untuk mengatur layout komponen dalam panel (Flow untuk mengatur komponen secara horizontal)
 import java.awt.GridLayout; // Library untuk mengatur layout komponen dalam panel (Grid untuk mengatur komponen dalam bentuk grid)
 
+// Library Swing untuk membuat GUI
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
