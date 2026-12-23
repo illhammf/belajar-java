@@ -3,9 +3,9 @@ package pertemuan_13.contoh._06_mouse_event;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.awt.event.MouseMotionListener;
+import java.awt.event.MouseEvent; // menyimpan informasi mengenai interaksi mouse.
+import java.awt.event.MouseListener; // menangani klik, tekan, lepas, masuk, dan keluar.
+import java.awt.event.MouseMotionListener; // menangani pergerakan dan drag mouse.
 
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
@@ -14,7 +14,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
-public class MouseEventDemo implements MouseListener, MouseMotionListener {
+public class MouseEventDemo implements MouseListener, MouseMotionListener { // Class mengimplementasikan dua interface sekaligus.
 
     private JFrame frame;
     private JPanel panelArea;
