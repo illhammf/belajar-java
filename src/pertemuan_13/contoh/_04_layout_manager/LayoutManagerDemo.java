@@ -58,6 +58,14 @@ public class LayoutManagerDemo {
             JPanel panelGrid = new JPanel(
                 new GridLayout(2, 3, 10, 10)
             );
+            /*
+            Artinya:
+            - 2 baris.
+            - 3 kolom.
+            - Jarak horizontal 10 piksel.
+            - Jarak vertikal 10 piksel.
+            Setiap komponen akan menempati sel dengan ukuran yang sama.
+            */
 
             panelGrid.setBorder(
                 BorderFactory.createTitledBorder("2. GridLayout")
