@@ -4,8 +4,8 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.KeyAdapter; // digunakan untuk menangani event keyboard tanpa harus mengimplementasikan semua method KeyListener.
+import java.awt.event.KeyEvent; // digunakan untuk mendapatkan informasi tombol yang ditekan.
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
