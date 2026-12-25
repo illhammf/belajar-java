@@ -32,7 +32,7 @@ Berikut merupakan daftar materi yang dipelajari berdasarkan urutan pertemuan per
 | [Pertemuan 10](src/pertemuan_10/) | Polymorphism | ✅ |
 | [Pertemuan 11](src/pertemuan_11/) | Exception Handling | ✅ |
 | [Pertemuan 12](src/pertemuan_12/) | Standard Template Library | ✅ |
-| [Pertemuan 13](src/pertemuan_13/) | Java GUI (Graphical User Interface) | ⏳ process... |
+| [Pertemuan 13](src/pertemuan_13/) | Java GUI (Graphical User Interface) | ✅ |
 | [Pertemuan 14](src/pertemuan_14/) | Class Presentation and Course Review | ⏳ |
 
 > Materi setiap pertemuan akan diperbarui secara bertahap mengikuti proses pembelajaran dan materi perkuliahan.
@@ -56,11 +56,11 @@ Pertemuan 09  ████████████████████ 100%
 Pertemuan 10  ████████████████████ 100%
 Pertemuan 11  ████████████████████ 100%
 Pertemuan 12  ████████████████████ 100%
-Pertemuan 13  ░░░░░░░░░░░░░░░░░░░░   0%
+Pertemuan 13  ████████████████████ 100%
 Pertemuan 14  ░░░░░░░░░░░░░░░░░░░░   0%
 ```
 
-**Progress pembelajaran: 12 dari 14 pertemuan (85,71%).**
+**Progress pembelajaran: 13 dari 14 pertemuan (92,85%).**
 
 > Progress akan diperbarui seiring bertambahnya materi, contoh program, latihan, dan dokumentasi setiap pertemuan.
 
