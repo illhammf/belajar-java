@@ -57,7 +57,7 @@ public class KeyboardEventDemo {
 
             // Membuat panel permainan
             JPanel panelArea = new JPanel() {
-
+                // Panel dibuat dengan posisi awal karakter pada koordinat X = 250 dan Y = 150.
                 private int x = 250;
                 private int y = 150;
                 private final int ukuran = 40;
