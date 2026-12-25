@@ -23,14 +23,14 @@
         <!-- JavaFX Controls -->
         <dependency>
             <groupId>org.openjfx</groupId>
-            <artifactId>javafx-controls</artifactId>
-            <version>${javafx.version}</version>
+            <artifactId>javafx-controls</artifactId> <!-- Menyediakan Button, Label, TextField, dan komponen GUI lainnya. -->
+            <version>${javafx.version}</version> <!-- Menggunakan versi JavaFX yang ditentukan dalam properti javafx.version. -->
         </dependency>
 
         <!-- JavaFX FXML -->
         <dependency>
             <groupId>org.openjfx</groupId>
-            <artifactId>javafx-fxml</artifactId>
+            <artifactId>javafx-fxml</artifactId> <!-- 	Mendukung pemuatan desain antarmuka dari FXML. -->
             <version>${javafx.version}</version>
         </dependency>
     </dependencies>
