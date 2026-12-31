@@ -16,5 +16,9 @@ hs_err_pid*.log
 # Abaikan hasil kompilasi Java
 *.class
 
-# Abaikan file classpath
+# Abaikan file project dan classpath
 .classpath
+.project
+
+# Abaikan hasil build Maven
+target/
