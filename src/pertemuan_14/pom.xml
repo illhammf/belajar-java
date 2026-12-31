@@ -17,6 +17,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
         <javafx.version>25</javafx.version>
+
+        <!-- Contoh yang dijalankan oleh mvn javafx:run. Contoh lain dipilih dengan "-Dmain.class=package.NamaClass" -->
+        <main.class>hello_javafx.HelloJavaFX</main.class>
     </properties>
 
     <dependencies>
@@ -53,7 +56,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>hello_javafx.HelloJavaFX</mainClass>
+                    <mainClass>${main.class}</mainClass>
                 </configuration>
             </plugin>
         </plugins>
