@@ -71,7 +71,7 @@ public class EcoCycle {
     static void tampilkanJudul() {
         System.out.println("====================================");
         System.out.println("       EcoCycle - Bank Sampah");
-        System.out.println("       Pertemuan 8");
+        System.out.println("       Pertemuan 9");
         System.out.println("====================================");
         System.out.println();
     }

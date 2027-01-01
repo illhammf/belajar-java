@@ -2,7 +2,7 @@
 
 EcoCycle merupakan project simulasi sistem bank sampah yang dikembangkan menggunakan bahasa pemrograman Java dengan pendekatan Object-Oriented Programming (OOP).
 
-Pada Pertemuan 8, project ini dikembangkan dengan menerapkan konsep **Inheritance (Pewarisan)**. Pengembangan dilakukan dengan mempertahankan struktur superclass dan subclass dari pertemuan sebelumnya, kemudian menambahkan konsep Multilevel Inheritance serta Interface.
+Pada Pertemuan 9, project ini melanjutkan penerapan konsep **Inheritance (Pewarisan)** dari Pertemuan 8. Class yang digunakan masih sama, sedangkan pembahasannya diperdalam pada Multilevel Inheritance dan Interface.
 
 Melalui implementasi ini, setiap jenis setoran sampah dapat memiliki karakteristik dan perilaku tersendiri tanpa harus mendefinisikan ulang seluruh atribut dan method yang sudah tersedia pada kelas induk.
 
@@ -25,7 +25,7 @@ Melalui implementasi ini, setiap jenis setoran sampah dapat memiliki karakterist
 
 ## 🎯 Tujuan Pengembangan
 
-Pengembangan EcoCycle pada Pertemuan 8 bertujuan untuk:
+Pengembangan EcoCycle pada Pertemuan 9 bertujuan untuk:
 
 1. Memahami konsep Inheritance dalam pemrograman Java.
 2. Mengimplementasikan superclass dan subclass.
@@ -39,10 +39,10 @@ Pengembangan EcoCycle pada Pertemuan 8 bertujuan untuk:
 
 ## 📂 Struktur Folder
 
-Berikut struktur project EcoCycle pada Pertemuan 8:
+Berikut struktur project EcoCycle pada Pertemuan 9:
 
 ```text
-pertemuan_08/
+pertemuan_09/
 │
 ├── EcoCycle.java
 ├── SetoranSampah.java
@@ -421,7 +421,7 @@ Method ini merupakan implementasi perilaku daur ulang khusus untuk sampah plasti
 
 `SetoranBotolPET` merupakan subclass dari `SetoranPlastik`.
 
-Class ini menjadi pengembangan baru pada Pertemuan 8 untuk menerapkan konsep Multilevel Inheritance.
+Class ini menerapkan konsep Multilevel Inheritance, karena `SetoranPlastik` sendiri sudah mewarisi `SetoranSampah`.
 
 ### Deklarasi Class
 
@@ -578,7 +578,7 @@ Hasilnya kemudian ditampilkan sebagai total seluruh setoran.
 
 ## 🧠 Konsep OOP yang Diterapkan
 
-Berikut rangkuman konsep OOP yang digunakan dalam pengembangan EcoCycle Pertemuan 8.
+Berikut rangkuman konsep OOP yang digunakan dalam pengembangan EcoCycle Pertemuan 9.
 
 | Konsep | Implementasi |
 |---|---|
@@ -614,12 +614,12 @@ Berikut urutan proses yang dilakukan ketika aplikasi dijalankan:
 
 ## 🖥️ Output Program
 
-Berikut gambaran hasil eksekusi program EcoCycle Pertemuan 8:
+Berikut gambaran hasil eksekusi program EcoCycle Pertemuan 9:
 
 ```text
 ====================================
        EcoCycle - Bank Sampah
-       Pertemuan 8
+       Pertemuan 9
 ====================================
 
 === SETORAN SAMPAH PLASTIK ===
@@ -676,24 +676,24 @@ Pastikan terminal berada di root repository `Belajar Java`.
 ### 1. Kompilasi Program
 
 ```bash
-javac -d out src/project_ecocycle/pertemuan_08/*.java
+javac -d out src/project_ecocycle/pertemuan_09/*.java
 ```
 
-Perintah tersebut digunakan untuk mengompilasi seluruh file Java pada folder Pertemuan 8.
+Perintah tersebut digunakan untuk mengompilasi seluruh file Java pada folder Pertemuan 9.
 
 ### 2. Menjalankan Program
 
 ```bash
-java -cp out project_ecocycle.pertemuan_08.EcoCycle
+java -cp out project_ecocycle.pertemuan_09.EcoCycle
 ```
 
 Jika proses kompilasi berhasil, program akan menampilkan informasi setoran plastik, kertas, botol PET, proses daur ulang, serta ringkasan total setoran.
 
 ## 📝 Kesimpulan
 
-Pengembangan EcoCycle pada Pertemuan 8 menunjukkan penerapan konsep Inheritance yang lebih luas dibandingkan pertemuan sebelumnya.
+EcoCycle pada Pertemuan 9 memperdalam penerapan konsep Inheritance dari Pertemuan 8.
 
-Melalui class `SetoranSampah`, `SetoranKertas`, dan `SetoranPlastik`, program menerapkan Hierarchical Inheritance. Selanjutnya, penambahan class `SetoranBotolPET` memperlihatkan penerapan Multilevel Inheritance.
+Melalui class `SetoranSampah`, `SetoranKertas`, dan `SetoranPlastik`, program menerapkan Hierarchical Inheritance. Selanjutnya, class `SetoranBotolPET` memperlihatkan penerapan Multilevel Inheritance.
 
 Selain itu, penggunaan interface `DapatDidaurUlang` memungkinkan beberapa jenis setoran memiliki perilaku daur ulang yang dapat diimplementasikan secara berbeda.
 
@@ -709,7 +709,7 @@ Dengan pengembangan ini, EcoCycle menjadi contoh penerapan berbagai konsep OOP d
 
 **Project:** EcoCycle — Bank Sampah
 
-**Meeting:** Pertemuan 8
+**Meeting:** Pertemuan 9
 
 **Topic:** Inheritance (Basic & Detail)
 
