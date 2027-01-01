@@ -53,26 +53,23 @@ Contoh: jika pengguna menyetorkan 3 kg plastik dengan harga simulasi Rp4.000/kg,
 
 Nilai tersebut merupakan hasil perhitungan setoran, bukan saldo nasabah yang tersimpan secara permanen.
 
+## 📂 Struktur Folder
+
+```text
+pertemuan_03/
+├── EcoCycle.java
+└── README.md
+```
+
 ## ▶️ Cara Menjalankan Program
 
 Pastikan Java Development Kit (JDK) sudah terpasang.
 
-Buka terminal VS Code, lalu masuk ke folder pertemuan 3:
+Buka terminal VS Code di direktori utama repository, lalu kompilasi dan jalankan program:
 
 ```powershell
-cd src/project_ecocycle/pertemuan_03
-```
-
-Kompilasi program:
-
-```powershell
-javac EcoCycle.java
-```
-
-Jalankan program:
-
-```powershell
-java EcoCycle
+javac -d out -sourcepath src src/project_ecocycle/pertemuan_03/EcoCycle.java
+java -cp out project_ecocycle.pertemuan_03.EcoCycle
 ```
 
 ## 🧪 Skenario Pengujian

@@ -17,6 +17,58 @@ Jenis inheritance-nya sama, tetapi hampir semua contoh di sini memakai **constru
 
 Tanda `→` dibaca "diwarisi oleh" atau "diimplementasikan oleh".
 
+## Struktur Folder
+
+```text
+materi/
+├── contoh/
+│   ├── single_inheritance/
+│   │   ├── Kendaraan.java
+│   │   ├── Mobil.java
+│   │   ├── DemoSingleInheritance.java
+│   │   └── README.md
+│   │
+│   ├── multilevel_inheritance/
+│   │   ├── Organisme.java
+│   │   ├── Hewan.java
+│   │   ├── Kucing.java
+│   │   ├── DemoMultilevelInheritance.java
+│   │   └── README.md
+│   │
+│   ├── hierarchical_inheritance/
+│   │   ├── Pegawai.java
+│   │   ├── Manager.java
+│   │   ├── Developer.java
+│   │   ├── Designer.java
+│   │   ├── DemoHierarchicalInheritance.java
+│   │   └── README.md
+│   │
+│   ├── multiple_inheritance/
+│   │   ├── Kamera.java
+│   │   ├── PemutarMusik.java
+│   │   ├── Smartphone.java
+│   │   ├── DemoMultipleInheritance.java
+│   │   └── README.md
+│   │
+│   ├── hybrid_inheritance/
+│   │   ├── Perangkat.java
+│   │   ├── Komputer.java
+│   │   ├── BisaDibawa.java
+│   │   ├── BisaDiisiDaya.java
+│   │   ├── Laptop.java
+│   │   ├── DemoHybridInheritance.java
+│   │   └── README.md
+│   │
+│   └── method_overriding/
+│       ├── Pembayaran.java
+│       ├── PembayaranTunai.java
+│       ├── PembayaranTransfer.java
+│       ├── DemoMethodOverriding.java
+│       └── README.md
+│
+└── README.md
+```
+
 ---
 
 ## Constructor dan `super(...)`

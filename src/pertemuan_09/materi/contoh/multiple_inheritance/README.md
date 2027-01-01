@@ -63,7 +63,7 @@ Dengan demikian, satu objek Smartphone dapat menggunakan kemampuan dari kedua in
 
 Class `Smartphone` mengimplementasikan interface `Kamera` dan `PemutarMusik` menggunakan keyword `implements`.
 
-## 5. Struktur File
+## 5. Struktur Folder
 
 ```text
 multiple_inheritance/

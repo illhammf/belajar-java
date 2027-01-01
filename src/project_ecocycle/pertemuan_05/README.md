@@ -73,11 +73,11 @@ Harga hanya digunakan sebagai data simulasi pembelajaran.
 
 ## ▶️ Cara Menjalankan
 
-Jalankan dari folder `pertemuan_05`:
+Jalankan perintah berikut dari direktori utama repository:
 
 ```powershell
-javac *.java
-java EcoCycle
+javac -d out -sourcepath src src/project_ecocycle/pertemuan_05/EcoCycle.java
+java -cp out project_ecocycle.pertemuan_05.EcoCycle
 ```
 
 ## 🔄 Perkembangan dari Pertemuan 4

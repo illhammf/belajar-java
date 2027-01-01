@@ -83,33 +83,116 @@ mvn javafx:run
 
 Persiapan database dijelaskan di [README Pertemuan 14](./pertemuan_14/README.md). Bagian kode yang menghubungkannya dijelaskan di [README koneksi PostgreSQL](./pertemuan_14/src/main/java/database/README.md).
 
-## 🗂️ Struktur Folder
+## 📂 Struktur Folder
 
 ```text
 project_ecocycle/
 ├── pertemuan_03/
+│   ├── EcoCycle.java
+│   └── README.md
+│
 ├── pertemuan_04/
+│   ├── EcoCycle.java
+│   └── README.md
+│
 ├── pertemuan_05/
+│   ├── EcoCycle.java
+│   ├── SetoranSampah.java
+│   └── README.md
+│
 ├── pertemuan_06/
+│   ├── SetoranSampah.java
+│   ├── SetoranPlastik.java
+│   ├── SetoranKertas.java
+│   ├── EcoCycle.java
+│   └── README.md
+│
 ├── pertemuan_07/
+│   ├── EcoCycle.java
+│   ├── SetoranSampah.java
+│   ├── SetoranPlastik.java
+│   ├── SetoranKertas.java
+│   └── README.md
+│
 ├── pertemuan_08/
+│   ├── EcoCycle.java
+│   ├── SetoranSampah.java
+│   ├── SetoranKertas.java
+│   ├── SetoranPlastik.java
+│   ├── SetoranBotolPET.java
+│   ├── DapatDidaurUlang.java
+│   └── README.md
+│
 ├── pertemuan_09/
+│   ├── EcoCycle.java
+│   ├── SetoranSampah.java
+│   ├── SetoranKertas.java
+│   ├── SetoranPlastik.java
+│   ├── SetoranBotolPET.java
+│   ├── DapatDidaurUlang.java
+│   └── README.md
+│
 ├── pertemuan_10/
+│   ├── EcoCycle.java
+│   ├── SetoranSampah.java
+│   ├── SetoranKertas.java
+│   ├── SetoranPlastik.java
+│   ├── SetoranBotolPET.java
+│   ├── DapatDidaurUlang.java
+│   └── README.md
+│
 ├── pertemuan_11/
+│   ├── EcoCycle.java
+│   ├── SetoranSampah.java
+│   ├── SetoranKertas.java
+│   ├── SetoranPlastik.java
+│   ├── SetoranBotolPET.java
+│   ├── DapatDidaurUlang.java
+│   └── README.md
+│
 ├── pertemuan_12/
+│   ├── EcoCycle.java
+│   ├── Nasabah.java
+│   ├── JenisSampah.java
+│   ├── KatalogSampah.java
+│   ├── SetoranSampah.java
+│   ├── SetoranKertas.java
+│   ├── SetoranPlastik.java
+│   ├── SetoranBotolPET.java
+│   ├── DapatDidaurUlang.java
+│   └── README.md
+│
 ├── pertemuan_13/
 │   ├── model/
 │   ├── data/
 │   ├── tampilan/
 │   ├── gaya/
+│   ├── screenshot/
 │   ├── EcoCycle.java
 │   └── README.md
+│
 ├── pertemuan_14/
-│   ├── src/main/
-│   │   ├── java/
-│   │   └── resources/
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/
+│   │       │   ├── app/
+│   │       │   ├── controller/
+│   │       │   ├── service/
+│   │       │   ├── repository/
+│   │       │   ├── database/
+│   │       │   ├── model/
+│   │       │   ├── exception/
+│   │       │   └── util/
+│   │       │
+│   │       └── resources/
+│   │           ├── css/
+│   │           ├── database/
+│   │           └── fxml/
+│   │
+│   ├── screenshot/
 │   ├── pom.xml
 │   └── README.md
+│
 └── README.md
 ```
 

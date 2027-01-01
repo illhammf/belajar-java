@@ -67,7 +67,7 @@ Ketiga subclass tersebut mewarisi informasi umum dari Pegawai, tetapi masing-mas
 
 Ketiga subclass memiliki superclass yang sama, tetapi tidak saling mewarisi satu sama lain.
 
-## 5. Struktur File
+## 5. Struktur Folder
 
 ```text
 hierarchical_inheritance/

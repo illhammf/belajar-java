@@ -14,6 +14,18 @@
     Bulan
 ```
 
+## Struktur Folder
+
+```text
+_07_hybrid_inheritance/
+├── Tata_surya.java
+├── Bumi.java
+├── Mars.java
+├── Bulan.java
+├── DemoHybridInheritance.java
+└── README.md
+```
+
 | File | Fungsi |
 |---|---|
 | [`Tata_surya.java`](./Tata_surya.java) | Superclass paling atas |

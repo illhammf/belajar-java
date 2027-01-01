@@ -63,18 +63,24 @@ Melalui ketiga studi kasus ini, mahasiswa diharapkan mampu:
 ## 📂 Struktur Folder
 
 ```text
-KUIS-PBO/
-├── README.md
-│
+KUIS/
 ├── Soal1/
-│   └── Buku.java
+│   ├── Buku.java
+│   └── Buku2.java
 │
 ├── Soal2/
-│   └── Mahasiswa.java
+│   ├── Mahasiswa.java
+│   └── Mahasiswa2.java
 │
-└── Soal3/
-    ├── Barang.java
-    └── Toko.java
+├── Soal3/
+│   ├── pakai_scanner/
+│   │   ├── Barang.java
+│   │   └── Toko.java
+│   │
+│   ├── Barang.java
+│   └── Toko.java
+│
+└── README.md
 ```
 
 ### Penjelasan Struktur
@@ -83,9 +89,12 @@ KUIS-PBO/
 |---|---|
 | `README.md` | Dokumentasi seluruh studi kasus dan panduan menjalankan program |
 | `Soal1/Buku.java` | Mengelola data buku dan menampilkan informasinya |
+| `Soal1/Buku2.java` | Soal 1 dengan input dari pengguna |
 | `Soal2/Mahasiswa.java` | Mengelola identitas, nilai, perhitungan nilai akhir, dan status kelulusan |
+| `Soal2/Mahasiswa2.java` | Soal 2 dengan input dari pengguna |
 | `Soal3/Barang.java` | Mengelola informasi barang, validasi, stok, dan perhitungan pembayaran |
 | `Soal3/Toko.java` | Menampilkan menu toko, menerima input, memproses transaksi, dan mencetak struk |
+| `Soal3/pakai_scanner/` | Versi lain dari Soal 3. Menu dan cara kerjanya sama, kodenya lebih ringkas |
 
 Setiap folder soal memiliki implementasi yang terpisah agar program mudah dipelajari, diuji, dan dikembangkan.
 
@@ -1031,6 +1040,13 @@ java -cp out pertemuan_07.KUIS.Soal2.Mahasiswa2
 ```bash
 javac -d out -sourcepath src src/pertemuan_07/KUIS/Soal3/Toko.java
 java -cp out pertemuan_07.KUIS.Soal3.Toko
+```
+
+Versi lain di folder `pakai_scanner/`:
+
+```bash
+javac -d out -sourcepath src src/pertemuan_07/KUIS/Soal3/pakai_scanner/Toko.java
+java -cp out pertemuan_07.KUIS.Soal3.pakai_scanner.Toko
 ```
 
 > **Catatan:** Dengan `-sourcepath src`, class lain yang dipakai program ikut dikompilasi secara otomatis.

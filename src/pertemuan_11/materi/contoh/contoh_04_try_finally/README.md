@@ -24,7 +24,6 @@ Apabila terjadi kesalahan input atau pembagian dengan nol, program akan menangan
 
 ```text
 contoh_04_try_finally/
-│
 ├── DemoTryFinally.java
 └── README.md
 ```

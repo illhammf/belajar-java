@@ -17,7 +17,7 @@ Materi dilengkapi dengan beberapa contoh program Java untuk membantu memahami ko
 - [5. Call Frames dengan Simple Variables](#5-call-frames-dengan-simple-variables)
 - [6. Call Frames dengan Reference Variables](#6-call-frames-dengan-reference-variables)
 - [7. Memory Deallocation](#7-memory-deallocation)
-- [Daftar File Program](#-daftar-file-program)
+- [Struktur Folder](#-struktur-folder)
 - [Penjelasan Setiap File Java](#-penjelasan-setiap-file-java)
 - [Cara Menjalankan Program](#-cara-menjalankan-program)
 - [Kesimpulan](#-kesimpulan)
@@ -624,9 +624,9 @@ Java mengelola proses pembersihan objek secara otomatis sehingga programmer umum
 
 ---
 
-## 📂 Daftar File Program
+## 📂 Struktur Folder
 
-Semua contoh program pertemuan ini disimpan di folder `contoh/`.
+Semua contoh program pertemuan ini disimpan di folder `contoh/`. Soal dan jawaban kuis disimpan di folder [`KUIS/`](./KUIS/README.md).
 
 ```text
 pertemuan_07/
@@ -639,7 +639,29 @@ pertemuan_07/
 │   ├── ReferenceDemo.java
 │   ├── ReferenceChangeDemo.java
 │   └── ReturnValueDemo.java
-└── README.md
+│
+├── KUIS/
+│   ├── Soal1/
+│   │   ├── Buku.java
+│   │   └── Buku2.java
+│   │
+│   ├── Soal2/
+│   │   ├── Mahasiswa.java
+│   │   └── Mahasiswa2.java
+│   │
+│   ├── Soal3/
+│   │   ├── pakai_scanner/
+│   │   │   ├── Barang.java
+│   │   │   └── Toko.java
+│   │   │
+│   │   ├── Barang.java
+│   │   └── Toko.java
+│   │
+│   └── README.md
+│
+├── README.md
+├── KUIS PBO.pptx
+└── Week_7_-_Memory_Management[1].pdf
 ```
 
 ### Ringkasan File

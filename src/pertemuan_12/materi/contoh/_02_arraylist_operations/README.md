@@ -8,7 +8,7 @@ Materi ini merupakan bagian dari **Pertemuan 12 — Java Collections Framework**
 
 - [Tujuan Pembelajaran](#-tujuan-pembelajaran)
 - [Lokasi Folder](#-lokasi-folder)
-- [Struktur File](#-struktur-file)
+- [Struktur Folder](#-struktur-folder)
 - [Mengenal ArrayList Operations](#-mengenal-arraylist-operations)
 - [Penjelasan Source Code](#-penjelasan-source-code)
 - [Output Program](#-output-program)
@@ -36,13 +36,11 @@ Lokasi materi ini berada pada:
 
 `src/pertemuan_12/materi/contoh/_02_arraylist_operations/`
 
-## 📁 Struktur File
+## 📂 Struktur Folder
 
 ```text
 _02_arraylist_operations/
-│
 ├── DemoArrayListOperations.java
-│
 └── README.md
 ```
 

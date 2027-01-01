@@ -8,7 +8,7 @@ Class `Kucing` mewarisi atribut dan method dari class `Hewan`. Dengan demikian, 
 
 ## 📚 Daftar Isi
 
-- [Struktur Class](#-struktur-class)
+- [Struktur Folder](#-struktur-folder)
 - [1. Superclass — Hewan.java](#1-superclass--hewanjava)
 - [2. Subclass — Kucing.java](#2-subclass--kucingjava)
 - [3. Penjelasan Sintaks Penting](#3-penjelasan-sintaks-penting)
@@ -17,7 +17,7 @@ Class `Kucing` mewarisi atribut dan method dari class `Hewan`. Dengan demikian, 
 - [Cara Menjalankan Program](#-cara-menjalankan-program)
 - [Kesimpulan](#-kesimpulan)
 
-## 📂 Struktur Class
+## 📂 Struktur Folder
 
 ```text
 _01_inheritance_dasar/

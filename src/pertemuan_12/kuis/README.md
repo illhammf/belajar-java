@@ -39,6 +39,36 @@ Seluruh program dikerjakan menggunakan Java melalui Visual Studio Code dengan pe
 | 03 | Sulit | Jasa Pengiriman Barang | 50 | 50 menit |
 | | **Total** | | **100** | **100 menit** |
 
+## Struktur Folder
+
+```text
+kuis/
+├── soal_1/
+│   ├── Hewan.java
+│   ├── Kucing.java
+│   ├── Anjing.java
+│   ├── Main.java
+│   └── README.md
+│
+├── soal_2/
+│   ├── Kendaraan.java
+│   ├── Motor.java
+│   ├── Mobil.java
+│   ├── Bus.java
+│   ├── Main.java
+│   └── README.md
+│
+├── soal_3/
+│   ├── Pengiriman.java
+│   ├── Reguler.java
+│   ├── Express.java
+│   ├── ExpressPremium.java
+│   ├── Main.java
+│   └── README.md
+│
+└── README.md
+```
+
 ## Daftar Soal
 
 ### 1. Program Suara Hewan

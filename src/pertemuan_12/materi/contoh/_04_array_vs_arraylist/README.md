@@ -6,7 +6,7 @@ Contoh ini membahas perbandingan antara **Array** dan **ArrayList** dalam bahasa
 
 Keduanya digunakan untuk menyimpan sekumpulan data, tetapi memiliki karakteristik dan cara pengelolaan yang berbeda. Array memiliki ukuran tetap, sedangkan ArrayList memungkinkan penambahan dan penghapusan elemen secara dinamis.
 
-## 📂 Struktur File
+## 📂 Struktur Folder
 
 ```text
 _04_array_vs_arraylist/

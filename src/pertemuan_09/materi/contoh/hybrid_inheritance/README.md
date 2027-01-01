@@ -20,7 +20,7 @@ Contoh ini menggunakan sistem perangkat komputer dengan struktur:
 
 Class `Laptop` menggabungkan pewarisan dari class `Komputer` dan implementasi dua interface.
 
-## Struktur File
+## Struktur Folder
 
 ```text
 hybrid_inheritance/

@@ -31,7 +31,7 @@ Program daftar hewan yang menampilkan suara dari beberapa jenis hewan.
 | `Burung` | Subclass | Cuit |
 | `Sapi` | Subclass | Moo |
 
-## Struktur File
+## Struktur Folder
 
 ```text
 polymorphic_array/

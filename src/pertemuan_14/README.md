@@ -158,50 +158,93 @@ Setelah menyelesaikan materi Pertemuan 14, mahasiswa diharapkan mampu:
 ## 📂 Struktur Folder
 
 ```text
-src/
-└── pertemuan_14/
-    ├── 00_instalasi/
-    │   ├── ApacheMaven.png
-    │   └── README.md
-    │
-    ├── src/
-    │   └── main/
-    │       ├── java/
-    │       │   ├── _01_hello_javafx/
-    │       │   │   └── HelloJavaFX.java
-    │       │   ├── _02_javafx_controls/
-    │       │   │   └── JavaFXControlsDemo.java
-    │       │   ├── _03_layout_panes/
-    │       │   │   └── LayoutPanesDemo.java
-    │       │   ├── _04_event_handling/
-    │       │   │   └── EventHandlingDemo.java
-    │       │   ├── _05_tableview/
-    │       │   │   ├── SetoranSampah.java
-    │       │   │   └── TableViewDemo.java
-    │       │   ├── _06_dialog_alert/
-    │       │   │   ├── DialogAlertDemo.java
-    │       │   │   └── Nasabah.java
-    │       │   ├── _07_css_styling/
-    │       │   │   └── CssStylingDemo.java
-    │       │   └── _08_fxml/
-    │       │       ├── FxmlDemo.java
-    │       │       └── SetoranController.java
-    │       │
-    │       └── resources/
-    │           ├── css/
-    │           │   └── ecocycle.css
-    │           └── fxml/
-    │               └── setoran.fxml
-    │
-    ├── pom.xml
-    ├── README.md
-    └── Week 14 -  Class Presentation and Cource Review.pdf
+pertemuan_14/
+├── 00_instalasi/
+│   ├── ApacheMaven.png
+│   └── README.md
+│
+├── src/
+│   └── main/
+│       ├── java/
+│       │   ├── _01_hello_javafx/
+│       │   │   ├── HelloJavaFX.java
+│       │   │   ├── HelloJavaFX.png
+│       │   │   └── README.md
+│       │   │
+│       │   ├── _02_javafx_controls/
+│       │   │   ├── JavaFXControlsDemo.java
+│       │   │   ├── 01-FormNasabah.png
+│       │   │   ├── 02-DataNasabah.png
+│       │   │   └── README.md
+│       │   │
+│       │   ├── _03_layout_panes/
+│       │   │   ├── LayoutPanesDemo.java
+│       │   │   ├── 01-LayoutPanes.png
+│       │   │   ├── 02-FlowPane.png
+│       │   │   └── README.md
+│       │   │
+│       │   ├── _04_event_handling/
+│       │   │   ├── EventHandlingDemo.java
+│       │   │   ├── 01-ValidasiInput.png
+│       │   │   ├── 02-SetoranTercatat.png
+│       │   │   ├── 03-ResetForm.png
+│       │   │   └── README.md
+│       │   │
+│       │   ├── _05_tableview/
+│       │   │   ├── SetoranSampah.java
+│       │   │   ├── TableViewDemo.java
+│       │   │   ├── 01-TampilanAwal.png
+│       │   │   ├── 02-TambahSetoran.png
+│       │   │   ├── 03-PilihBaris.png
+│       │   │   ├── 04-UbahSetoran.png
+│       │   │   ├── 05-HapusSetoran.png
+│       │   │   └── README.md
+│       │   │
+│       │   ├── _06_dialog_alert/
+│       │   │   ├── DialogAlertDemo.java
+│       │   │   ├── Nasabah.java
+│       │   │   ├── 01-TampilanAwal.png
+│       │   │   ├── 02-Peringatan.png
+│       │   │   ├── 03-TambahNasabah.png
+│       │   │   ├── 04-Informasi.png
+│       │   │   ├── 05-UbahLayanan.png
+│       │   │   ├── 06-GagalMenghapus.png
+│       │   │   ├── 07-KonfirmasiHapus.png
+│       │   │   └── README.md
+│       │   │
+│       │   ├── _07_css_styling/
+│       │   │   ├── CssStylingDemo.java
+│       │   │   ├── 01-TanpaCSS.png
+│       │   │   ├── 02-DenganCSS.png
+│       │   │   ├── 03-InputSalah.png
+│       │   │   ├── 04-ModeGelap.png
+│       │   │   └── README.md
+│       │   │
+│       │   └── _08_fxml/
+│       │       ├── FxmlDemo.java
+│       │       ├── SetoranController.java
+│       │       ├── 01-TampilanAwal.png
+│       │       ├── 02-InputSalah.png
+│       │       ├── 03-TambahSetoran.png
+│       │       ├── 04-KonfirmasiHapus.png
+│       │       └── README.md
+│       │
+│       └── resources/
+│           ├── css/
+│           │   └── ecocycle.css
+│           │
+│           └── fxml/
+│               └── setoran.fxml
+│
+├── pom.xml
+├── README.md
+└── Week 14 -  Class Presentation and Cource Review.pdf
 ```
 
 Keterangan:
 
 - `00_instalasi/` — Panduan memasang JDK, Maven, dan Visual Studio Code.
-- `src/main/java/` — Source code. Setiap folder materi juga berisi `README.md` dan screenshot hasil programnya.
+- `src/main/java/` — Source code, `README.md`, dan screenshot hasil program setiap materi.
 - `src/main/resources/` — File selain Java yang dibutuhkan aplikasi, yaitu CSS dan FXML.
 - `pom.xml` — Konfigurasi proyek Maven, termasuk versi JavaFX.
 

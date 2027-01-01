@@ -47,27 +47,14 @@ Pengembangan EcoCycle pada Pertemuan 11 bertujuan untuk:
 Berikut struktur project EcoCycle pada Pertemuan 11:
 
 ```text
-project_ecocycle/
-│
-├── pertemuan_03/
-├── pertemuan_04/
-├── pertemuan_05/
-├── pertemuan_06/
-├── pertemuan_07/
-├── pertemuan_08/
-├── pertemuan_09/
-├── pertemuan_10/
-│
-└── pertemuan_11/
-    │
-    ├── EcoCycle.java
-    ├── SetoranSampah.java
-    ├── SetoranKertas.java
-    ├── SetoranPlastik.java
-    ├── SetoranBotolPET.java
-    ├── DapatDidaurUlang.java
-    │
-    └── README.md
+pertemuan_11/
+├── EcoCycle.java
+├── SetoranSampah.java
+├── SetoranKertas.java
+├── SetoranPlastik.java
+├── SetoranBotolPET.java
+├── DapatDidaurUlang.java
+└── README.md
 ```
 
 ### Keterangan File

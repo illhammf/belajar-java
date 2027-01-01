@@ -14,6 +14,17 @@ Java tidak dapat langsung berbicara dengan PostgreSQL. Ada tiga hal yang dibutuh
 
 **JDBC** (*Java Database Connectivity*) adalah bagian dari Java untuk bekerja dengan database.
 
+## 📂 Struktur Folder
+
+```text
+database/
+├── BerkasPengaturan.java
+├── Database.java
+├── OperasiDatabase.java
+├── PengaturanDatabase.java
+└── README.md
+```
+
 ## 🔌 Bagian yang Menghubungkan ke PostgreSQL
 
 Inti koneksinya ada di method `bukaKoneksi()` pada [`Database.java`](Database.java):

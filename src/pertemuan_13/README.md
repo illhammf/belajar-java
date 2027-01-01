@@ -45,62 +45,61 @@ Setelah menyelesaikan materi Pertemuan 13, mahasiswa diharapkan mampu:
 ## 📂 Struktur Folder
 
 ```text
-src/
-└── pertemuan_13/
-    ├── contoh/
-    │   ├── _01_hello_swing/
-    │   │   ├── HelloSwing.java
-    │   │   ├── image01.png
-    │   │   └── README.md
-    │   │
-    │   ├── _02_joptionpane/
-    │   │   ├── JOptionPaneDemo.java
-    │   │   ├── 01_Informasi.png
-    │   │   ├── 02_InputNama.png
-    │   │   ├── 03_Salam.png
-    │   │   ├── 04_AkhiriProgram.png
-    │   │   ├── 06_Selesai.png
-    │   │   └── README.md
-    │   │
-    │   ├── _03_swing_components/
-    │   │   ├── ComponentDemo.java
-    │   │   ├── 01_tampilanform.png
-    │   │   ├── 02_dropdownjenissampah.png
-    │   │   ├── 03_inputform.png
-    │   │   └── README.md
-    │   │
-    │   ├── _04_layout_manager/
-    │   │   ├── LayoutManagerDemo.java
-    │   │   ├── 01_LayoutManager.png
-    │   │   └── README.md
-    │   │
-    │   ├── _05_event_handling/
-    │   │   ├── EventHandlingDemo.java
-    │   │   ├── 01_InputNamaNasabah.png
-    │   │   ├── 02_Informasi.png
-    │   │   ├── 03_ResetForm.png
-    │   │   └── README.md
-    │   │
-    │   ├── _06_mouse_event/
-    │   │   ├── MouseEventDemo.java
-    │   │   ├── 01_mouseditekan.png
-    │   │   └── README.md
-    │   │
-    │   ├── _07_keyboard_event/
-    │   │   ├── KeyboardEventDemo.java
-    │   │   ├── 01_DemoKeyboard.png
-    │   │   └── README.md
-    │   │
-    │   └── _08_integrated_swing/
-    │       ├── IntegratedSwingDemo.java
-    │       ├── 01_TampilanAwal.png
-    │       ├── 02_FormTerisi.png
-    │       ├── 03_DetailMahasiswa.png
-    │       ├── 04_KonfirmasiHapus.png
-    │       └── README.md
-    │
-    ├── README.md
-    └── Week 13 - Java GUI.pdf
+pertemuan_13/
+├── contoh/
+│   ├── _01_hello_swing/
+│   │   ├── HelloSwing.java
+│   │   ├── Hello.png
+│   │   └── README.md
+│   │
+│   ├── _02_joptionpane/
+│   │   ├── JOptionPaneDemo.java
+│   │   ├── 01_Informasi.png
+│   │   ├── 02_InputNama.png
+│   │   ├── 03_Salam.png
+│   │   ├── 04_AkhiriProgram.png
+│   │   ├── 06_Selesai.png
+│   │   └── README.md
+│   │
+│   ├── _03_swing_components/
+│   │   ├── ComponentDemo.java
+│   │   ├── 01_tampilanform.png
+│   │   ├── 02_dropdownjenissampah.png
+│   │   ├── 03_inputform.png
+│   │   └── README.md
+│   │
+│   ├── _04_layout_manager/
+│   │   ├── LayoutManagerDemo.java
+│   │   ├── 01_LayoutManager.png
+│   │   └── README.md
+│   │
+│   ├── _05_event_handling/
+│   │   ├── EventHandlingDemo.java
+│   │   ├── 01_InputNamaNasabah.png
+│   │   ├── 02_Informasi.png
+│   │   ├── 03_ResetForm.png
+│   │   └── README.md
+│   │
+│   ├── _06_mouse_event/
+│   │   ├── MouseEventDemo.java
+│   │   ├── 01_mouseditekan.png
+│   │   └── README.md
+│   │
+│   ├── _07_keyboard_event/
+│   │   ├── KeyboardEventDemo.java
+│   │   ├── 01_DemoKeyboard.png
+│   │   └── README.md
+│   │
+│   └── _08_integrated_swing/
+│       ├── IntegratedSwingDemo.java
+│       ├── 01_TampilanAwal.png
+│       ├── 02_FormTerisi.png
+│       ├── 03_DetailMahasiswa.png
+│       ├── 04_KonfirmasiHapus.png
+│       └── README.md
+│
+├── README.md
+└── Week 13 -  Java GUI.pdf
 ```
 
 ## 📚 Materi Pembelajaran
@@ -346,7 +345,7 @@ Setiap contoh dibuat sebagai program mandiri sehingga dapat dipelajari dan dijal
 
 Materi pembelajaran utama:
 
-- `Week 13 - Java GUI.pdf`
+- `Week 13 -  Java GUI.pdf`
 
 Dokumen tersebut menjadi referensi pembelajaran Java GUI pada Pertemuan 13.
 

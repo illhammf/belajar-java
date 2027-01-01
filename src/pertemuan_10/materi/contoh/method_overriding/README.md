@@ -29,7 +29,7 @@ Sistem transportasi sederhana yang menggambarkan perbedaan cara bergerak beberap
 | `Kapal` | Subclass | Bergerak di perairan |
 | `Pesawat` | Subclass | Terbang di udara |
 
-## Struktur File
+## Struktur Folder
 
 ```text
 method_overriding/

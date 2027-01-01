@@ -6,7 +6,7 @@ Contoh ini membahas penggunaan **Generics pada Java Collection**, khususnya `Arr
 
 Generics memungkinkan kita menentukan tipe data elemen yang dapat disimpan dalam sebuah collection. Dengan begitu, program menjadi lebih aman dari kesalahan tipe data (*type safety*) dan mengurangi kebutuhan konversi tipe data secara manual.
 
-## 📂 Struktur File
+## 📂 Struktur Folder
 
 ```text
 _03_generic_collection/

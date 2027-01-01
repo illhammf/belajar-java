@@ -28,7 +28,7 @@ Sistem informasi buah sederhana yang terdiri dari:
 | `Apple` | Subclass | `taste` |
 | `Banana` | Subclass | `length` |
 
-## Struktur File
+## Struktur Folder
 
 ```text
 soal2/

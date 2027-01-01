@@ -57,7 +57,7 @@ Kendaraan (Superclass)
 
 Hubungan tersebut menunjukkan bahwa `Mobil` merupakan turunan dari `Kendaraan`.
 
-## 5. Struktur File
+## 5. Struktur Folder
 
 ```text
 single_inheritance/

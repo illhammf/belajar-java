@@ -955,9 +955,7 @@ Aplikasi Pengelolaan Keuangan
 # 📂 Struktur Folder
 
 ```text
-pertemuan-02/
-├── README.md
-│
+pertemuan_02/
 ├── contoh/
 │   ├── TipeData.java
 │   ├── Variabel.java
@@ -965,11 +963,18 @@ pertemuan-02/
 │   ├── MathMethod.java
 │   └── Operator.java
 │
+├── bangunruang/
+│   ├── Kubus.java
+│   ├── Balok.java
+│   ├── Tabung.java
+│   ├── Kerucut.java
+│   └── Bola.java
+│
 ├── quiz/
 │   └── KalkulatorMatematika.java
 │
-└── task/
-    └── IdeProject.java
+├── README.md
+└── Week 2 - Tipe Data, Variabel, Method dan Ekspresi dalam OOP.pptx
 ```
 
 ---

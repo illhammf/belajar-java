@@ -28,7 +28,7 @@ Sistem informasi sederhana yang menggambarkan dua jenis peran seseorang:
 | `Student` | Subclass | `studentId`, `major` |
 | `Teacher` | Subclass | `subject`, `salary` |
 
-## Struktur File
+## Struktur Folder
 
 ```text
 soal3/

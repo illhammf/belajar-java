@@ -11,6 +11,16 @@ Backend   connectServer() → "Menghubungkan ke server"
 Language  connectServer() → "Java berhasil terhubung ke server"
 ```
 
+## Struktur Folder
+
+```text
+_08_method_overriding/
+├── Backend.java
+├── Language.java
+├── DemoMethodOverriding.java
+└── README.md
+```
+
 | File | Fungsi |
 |---|---|
 | [`Backend.java`](./Backend.java) | Superclass dengan method `connectServer()` |

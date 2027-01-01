@@ -179,28 +179,141 @@ Mode gelap diaktifkan dari bagian bawah menu. Beranda kini menampilkan setoran d
 
 ![Beranda dalam mode gelap](screenshot/11-ModeGelap.png)
 
-## 📂 Struktur Project
+## 📂 Struktur Folder
 
 ```text
 pertemuan_14/
-├── pom.xml                      Library dan class utama
-├── README.md
-├── screenshot/                  Gambar untuk README
-└── src/main/
-    ├── java/
-    │   ├── app/                 Class utama yang membuka jendela
-    │   ├── controller/          Mengatur setiap halaman
-    │   ├── service/             Aturan bank sampah
-    │   ├── repository/          Perintah SQL
-    │   ├── database/            Koneksi dan transaksi PostgreSQL, beserta README-nya
-    │   ├── model/               Data: nasabah, setoran, penjemputan, dan lainnya
-    │   ├── exception/           Exception buatan sendiri
-    │   └── util/                Format angka, tabel, tema, dan pekerjaan latar
-    └── resources/
-        ├── css/                 Warna dan gaya tampilan
-        ├── database/            schema.sql dan data_contoh.sql
-        └── fxml/                Susunan setiap halaman
+├── src/
+│   └── main/
+│       ├── java/
+│       │   ├── app/
+│       │   │   └── EcoCycleApp.java
+│       │   │
+│       │   ├── controller/
+│       │   │   ├── AntreanController.java
+│       │   │   ├── BerandaController.java
+│       │   │   ├── HalamanController.java
+│       │   │   ├── JenisSampahController.java
+│       │   │   ├── KoneksiController.java
+│       │   │   ├── LaporanController.java
+│       │   │   ├── NasabahController.java
+│       │   │   ├── PenjemputanController.java
+│       │   │   ├── SaldoController.java
+│       │   │   ├── SetoranController.java
+│       │   │   └── UtamaController.java
+│       │   │
+│       │   ├── service/
+│       │   │   ├── JenisSampahService.java
+│       │   │   ├── LaporanService.java
+│       │   │   ├── Layanan.java
+│       │   │   ├── NasabahService.java
+│       │   │   ├── PenjemputanService.java
+│       │   │   ├── SaldoService.java
+│       │   │   └── SetoranService.java
+│       │   │
+│       │   ├── repository/
+│       │   │   ├── JenisSampahRepository.java
+│       │   │   ├── LaporanRepository.java
+│       │   │   ├── NasabahRepository.java
+│       │   │   ├── PenjemputanRepository.java
+│       │   │   ├── Repository.java
+│       │   │   ├── SaldoRepository.java
+│       │   │   └── SetoranRepository.java
+│       │   │
+│       │   ├── database/
+│       │   │   ├── BerkasPengaturan.java
+│       │   │   ├── Database.java
+│       │   │   ├── OperasiDatabase.java
+│       │   │   ├── PengaturanDatabase.java
+│       │   │   └── README.md
+│       │   │
+│       │   ├── model/
+│       │   │   ├── DapatDidaurUlang.java
+│       │   │   ├── DataBeranda.java
+│       │   │   ├── DataLaporan.java
+│       │   │   ├── JenisSampah.java
+│       │   │   ├── KategoriSampah.java
+│       │   │   ├── Nasabah.java
+│       │   │   ├── Penjemputan.java
+│       │   │   ├── RincianSaldo.java
+│       │   │   ├── RingkasanBulanan.java
+│       │   │   ├── RingkasanKategori.java
+│       │   │   ├── RingkasanNasabah.java
+│       │   │   ├── SetoranBotolPET.java
+│       │   │   ├── SetoranKertas.java
+│       │   │   ├── SetoranPlastik.java
+│       │   │   ├── SetoranSampah.java
+│       │   │   ├── StatistikBeranda.java
+│       │   │   ├── StatusPenjemputan.java
+│       │   │   ├── StatusSetoran.java
+│       │   │   └── TransaksiSaldo.java
+│       │   │
+│       │   ├── exception/
+│       │   │   ├── DatabaseException.java
+│       │   │   └── ValidasiException.java
+│       │   │
+│       │   └── util/
+│       │       ├── FormatData.java
+│       │       ├── GrafikKategori.java
+│       │       ├── KolomTabel.java
+│       │       ├── KotakPesan.java
+│       │       ├── PilihanCombo.java
+│       │       ├── Tema.java
+│       │       └── TugasLatar.java
+│       │
+│       └── resources/
+│           ├── css/
+│           │   └── ecocycle.css
+│           │
+│           ├── database/
+│           │   ├── data_contoh.sql
+│           │   └── schema.sql
+│           │
+│           └── fxml/
+│               ├── antrean.fxml
+│               ├── beranda.fxml
+│               ├── jenis_sampah.fxml
+│               ├── koneksi.fxml
+│               ├── laporan.fxml
+│               ├── nasabah.fxml
+│               ├── penjemputan.fxml
+│               ├── saldo.fxml
+│               ├── setoran.fxml
+│               └── utama.fxml
+│
+├── screenshot/
+│   ├── 00-BuatDB.png
+│   ├── 01-Koneksi.png
+│   ├── 02-Beranda.png
+│   ├── 03-TambahNasabah.png
+│   ├── 04-Setoran.png
+│   ├── 05-Antrean.png
+│   ├── 06-Penjemputan.png
+│   ├── 07-Nasabah.png
+│   ├── 08-Saldo.png
+│   ├── 09-HargaSampah.png
+│   ├── 10-Laporan.png
+│   └── 11-ModeGelap.png
+│
+├── pom.xml
+└── README.md
 ```
+
+| Folder atau File | Isi |
+|---|---|
+| `src/main/java/app/` | Class utama yang membuka jendela |
+| `src/main/java/controller/` | Mengatur setiap halaman |
+| `src/main/java/service/` | Aturan bank sampah |
+| `src/main/java/repository/` | Perintah SQL |
+| `src/main/java/database/` | Koneksi dan transaksi PostgreSQL, beserta [README-nya](src/main/java/database/README.md) |
+| `src/main/java/model/` | Data: nasabah, setoran, penjemputan, dan lainnya |
+| `src/main/java/exception/` | Exception buatan sendiri |
+| `src/main/java/util/` | Format angka, tabel, tema, dan pekerjaan latar |
+| `src/main/resources/css/` | Warna dan gaya tampilan |
+| `src/main/resources/database/` | Perintah SQL untuk membuat tabel dan mengisi data contoh |
+| `src/main/resources/fxml/` | Susunan setiap halaman |
+| `screenshot/` | Gambar untuk README |
+| `pom.xml` | Library dan class utama |
 
 ## 🏛️ Cara Kerja Aplikasi
 

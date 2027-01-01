@@ -66,7 +66,7 @@ Organisme
 
 Class `Hewan` memiliki dua peran, yaitu sebagai subclass dari `Organisme` dan superclass dari `Kucing`.
 
-## 5. Struktur File
+## 5. Struktur Folder
 
 ```text
 multilevel_inheritance/

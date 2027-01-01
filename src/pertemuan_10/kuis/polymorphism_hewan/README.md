@@ -32,7 +32,7 @@ Sistem informasi hewan sederhana dengan tiga kategori:
 
 Setiap jenis hewan mempunyai perilaku berbeda meskipun menggunakan method yang sama dari superclass.
 
-## Struktur File
+## Struktur Folder
 
 ```text
 polymorphism_hewan/

@@ -38,7 +38,6 @@ Beberapa soal dilengkapi dengan source code Java yang dapat dikompilasi dan dija
 
 ```text
 kuis/
-│
 ├── soal_03_debugging/
 │   └── Soal3.java
 │

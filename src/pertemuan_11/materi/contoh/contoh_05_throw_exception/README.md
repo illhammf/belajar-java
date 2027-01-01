@@ -25,7 +25,6 @@ Apabila umur tidak memenuhi aturan, program melontarkan `IllegalArgumentExceptio
 
 ```text
 contoh_05_throw_exception/
-│
 ├── DemoThrowException.java
 └── README.md
 ```

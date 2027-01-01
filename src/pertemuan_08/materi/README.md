@@ -15,6 +15,67 @@ Contoh 01 menjelaskan kodenya baris demi baris. Contoh 02 sampai 08 mengikuti co
 | 07 | [Hybrid Inheritance](./contoh/_07_hybrid_inheritance/README.md) | Gabungan beberapa jenis inheritance dan `instanceof` |
 | 08 | [Method Overriding](./contoh/_08_method_overriding/README.md) | `@Override` untuk mengganti isi method superclass |
 
+## Struktur Folder
+
+```text
+materi/
+├── contoh/
+│   ├── _01_inheritance_dasar/
+│   │   ├── Hewan.java
+│   │   ├── Kucing.java
+│   │   └── README.md
+│   │
+│   ├── _02_employee/
+│   │   ├── Employee.java
+│   │   ├── Lecturer.java
+│   │   ├── DemoEmployee.java
+│   │   └── README.md
+│   │
+│   ├── _03_single_inheritance/
+│   │   ├── One.java
+│   │   ├── Two.java
+│   │   ├── DemoSingleInheritance.java
+│   │   └── README.md
+│   │
+│   ├── _04_multilevel_inheritance/
+│   │   ├── Satu.java
+│   │   ├── Dua.java
+│   │   ├── Tiga.java
+│   │   ├── DemoMultilevelInheritance.java
+│   │   └── README.md
+│   │
+│   ├── _05_hierarchical_inheritance/
+│   │   ├── PBO.java
+│   │   ├── ControlStatement.java
+│   │   ├── Encapsulation.java
+│   │   ├── Inheritance.java
+│   │   ├── DemoHierarchicalInheritance.java
+│   │   └── README.md
+│   │
+│   ├── _06_multiple_inheritance/
+│   │   ├── Backend.java
+│   │   ├── Frontend.java
+│   │   ├── Language.java
+│   │   ├── DemoMultipleInheritance.java
+│   │   └── README.md
+│   │
+│   ├── _07_hybrid_inheritance/
+│   │   ├── Tata_surya.java
+│   │   ├── Bumi.java
+│   │   ├── Mars.java
+│   │   ├── Bulan.java
+│   │   ├── DemoHybridInheritance.java
+│   │   └── README.md
+│   │
+│   └── _08_method_overriding/
+│       ├── Backend.java
+│       ├── Language.java
+│       ├── DemoMethodOverriding.java
+│       └── README.md
+│
+└── README.md
+```
+
 ## Cara Menjalankan
 
 Jalankan dari direktori utama repository. Contohnya untuk Single Inheritance:

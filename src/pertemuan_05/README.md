@@ -415,10 +415,10 @@ pertemuan_05/
 │   └── Main.java
 │
 ├── README.md
-└── Week 5-6 - Encapsulation (Concept).pdf
+└── Week 5-6 - Encapsulation (Concept)[1].pdf
 ```
 
-**Catatan:** Sesuaikan nama file PDF dengan nama file yang tersimpan di repository. Tidak ada folder `quiz/` karena materi yang digunakan tidak menyediakan bagian kuis tersendiri.
+**Catatan:** Tidak ada folder `quiz/` karena materi yang digunakan tidak menyediakan bagian kuis tersendiri.
 
 ## 💻 Daftar Contoh Program
 

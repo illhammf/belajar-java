@@ -24,7 +24,6 @@ Pengguna diminta memasukkan indeks mahasiswa, kemudian program menampilkan nama 
 
 ```text
 contoh_03_exception_catch/
-│
 ├── DemoExceptionCatch.java
 └── README.md
 ```

@@ -345,6 +345,14 @@ Berikut konfigurasi lingkungan pengembangan yang digunakan dalam pembelajaran:
 
 **Catatan:** Versi Apache Maven pada tabel merupakan versi yang sudah terpasang pada lingkungan pengembangan. Pengguna baru dapat menggunakan rilis stabil yang tersedia pada situs resmi Apache Maven.
 
+## 9. Struktur Folder
+
+```text
+00_instalasi/
+├── ApacheMaven.png
+└── README.md
+```
+
 ## 📝 Kesimpulan
 
 Persiapan lingkungan pengembangan merupakan tahap penting sebelum memulai pembelajaran JavaFX.

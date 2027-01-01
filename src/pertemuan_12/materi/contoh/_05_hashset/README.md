@@ -8,7 +8,7 @@ HashSet merupakan implementasi dari interface `Set` yang digunakan untuk menyimp
 
 Pada contoh ini, HashSet digunakan untuk mengelola daftar mahasiswa, memeriksa data, menghapus elemen, dan memastikan tidak terdapat data duplikat.
 
-## 📂 Struktur File
+## 📂 Struktur Folder
 
 ```text
 _05_hashset/

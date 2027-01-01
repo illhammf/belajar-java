@@ -12,6 +12,18 @@ Pada **Hierarchical Inheritance**, beberapa subclass mewarisi satu superclass ya
 ControlStatement  Encapsulation  Inheritance
 ```
 
+## Struktur Folder
+
+```text
+_05_hierarchical_inheritance/
+├── PBO.java
+├── ControlStatement.java
+├── Encapsulation.java
+├── Inheritance.java
+├── DemoHierarchicalInheritance.java
+└── README.md
+```
+
 | File | Fungsi |
 |---|---|
 | [`PBO.java`](./PBO.java) | Superclass yang dipakai bersama |

@@ -43,14 +43,12 @@ Berikut struktur project EcoCycle pada Pertemuan 8:
 
 ```text
 pertemuan_08/
-│
 ├── EcoCycle.java
 ├── SetoranSampah.java
 ├── SetoranKertas.java
 ├── SetoranPlastik.java
 ├── SetoranBotolPET.java
 ├── DapatDidaurUlang.java
-│
 └── README.md
 ```
 

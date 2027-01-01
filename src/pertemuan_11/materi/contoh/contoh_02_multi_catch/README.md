@@ -24,7 +24,6 @@ Program menangani dua kemungkinan kesalahan, yaitu `NumberFormatException` ketik
 
 ```text
 contoh_02_multi_catch/
-│
 ├── DemoMultiCatch.java
 └── README.md
 ```

@@ -14,6 +14,17 @@ Dua
 Tiga
 ```
 
+## Struktur Folder
+
+```text
+_04_multilevel_inheritance/
+├── Satu.java
+├── Dua.java
+├── Tiga.java
+├── DemoMultilevelInheritance.java
+└── README.md
+```
+
 | File | Fungsi |
 |---|---|
 | [`Satu.java`](./Satu.java) | Superclass paling atas, memiliki `print_pbo()` |

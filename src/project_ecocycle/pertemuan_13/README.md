@@ -217,18 +217,105 @@ Di JavaFX, hasil yang serupa cukup ditulis di CSS:
 
 Tampilan bawaan Swing sebenarnya lebih sederhana, seperti pada [contoh materi Pertemuan 13](../../pertemuan_13/README.md). Package `gaya` dibuat khusus untuk mengubahnya. Jadi, Swing dan JavaFX sama-sama dapat menghasilkan tampilan yang rapi, tetapi JavaFX menyediakan lebih banyak bantuan untuk mengatur gayanya.
 
-## 📂 Struktur Project
+## 📂 Struktur Folder
 
 ```text
 pertemuan_13/
-├── EcoCycle.java        Class utama yang membuka jendela
-├── README.md
-├── screenshot/          Gambar untuk README
-├── model/               Data: nasabah, setoran, penjemputan, dan lainnya
-├── data/                Penyimpanan, aturan bank sampah, format angka, dan CSV
-├── tampilan/            Jendela, halaman, form, tabel, dan grafik
-└── gaya/                Warna, huruf, ikon, dan bentuk komponen
+├── model/
+│   ├── DapatDidaurUlang.java
+│   ├── JenisSampah.java
+│   ├── KategoriSampah.java
+│   ├── Nasabah.java
+│   ├── Penarikan.java
+│   ├── Penjemputan.java
+│   ├── Ringkasan.java
+│   ├── SetoranBotolPET.java
+│   ├── SetoranKertas.java
+│   ├── SetoranPlastik.java
+│   ├── SetoranSampah.java
+│   ├── StatusPenjemputan.java
+│   └── TransaksiSaldo.java
+│
+├── data/
+│   ├── BankSampah.java
+│   ├── DataContoh.java
+│   ├── EksporCsv.java
+│   ├── FormatData.java
+│   └── KatalogAwal.java
+│
+├── tampilan/
+│   ├── BarisDaftar.java
+│   ├── GrafikBatang.java
+│   ├── GrafikKategori.java
+│   ├── Halaman.java
+│   ├── HalamanAntrean.java
+│   ├── HalamanBeranda.java
+│   ├── HalamanHarga.java
+│   ├── HalamanLaporan.java
+│   ├── HalamanNasabah.java
+│   ├── HalamanPenjemputan.java
+│   ├── HalamanSaldo.java
+│   ├── HalamanSetoran.java
+│   ├── HanyaAngka.java
+│   ├── JendelaUtama.java
+│   ├── Kolom.java
+│   ├── KolomWaktu.java
+│   ├── PanelDaftar.java
+│   ├── PanelForm.java
+│   ├── PanelLentur.java
+│   ├── PengamatTeks.java
+│   ├── SelTabel.java
+│   ├── Susun.java
+│   ├── Tabel.java
+│   ├── TeksPanjang.java
+│   └── TombolMenu.java
+│
+├── gaya/
+│   ├── AreaUI.java
+│   ├── GarisBulat.java
+│   ├── Gaya.java
+│   ├── GulirUI.java
+│   ├── IkonDialog.java
+│   ├── IkonKategori.java
+│   ├── IkonMenu.java
+│   ├── IkonNomor.java
+│   ├── IkonPilihan.java
+│   ├── IkonUrut.java
+│   ├── KolomUI.java
+│   ├── Lencana.java
+│   ├── PanelBulat.java
+│   ├── PanelGulir.java
+│   ├── PilihanUI.java
+│   ├── PutarUI.java
+│   ├── TombolPanah.java
+│   └── TombolUI.java
+│
+├── screenshot/
+│   ├── 01-BerandaKosong.png
+│   ├── 02-Beranda.png
+│   ├── 03-Setoran.png
+│   ├── 04-PesanKesalahan.png
+│   ├── 05-Antrean.png
+│   ├── 06-Penjemputan.png
+│   ├── 07-Nasabah.png
+│   ├── 08-Saldo.png
+│   ├── 09-HargaSampah.png
+│   ├── 10-Laporan.png
+│   ├── 11-KonfirmasiTutup.png
+│   └── 12-ModeGelap.png
+│
+├── EcoCycle.java
+└── README.md
 ```
+
+| Folder atau File | Isi |
+|---|---|
+| `model/` | Data: nasabah, setoran, penjemputan, dan lainnya |
+| `data/` | Penyimpanan, aturan bank sampah, format angka, dan CSV |
+| `tampilan/` | Jendela, halaman, form, tabel, dan grafik |
+| `gaya/` | Warna, huruf, ikon, dan bentuk komponen |
+| `screenshot/` | Gambar untuk README |
+| `EcoCycle.java` | Class utama yang membuka jendela |
 
 ### Urutan Membaca Kode
 

@@ -29,6 +29,18 @@ Melalui soal ini, mahasiswa diharapkan mampu:
 9. Menggunakan `finally` dan perulangan.
 10. Mengelola transaksi dan rekapitulasi pendapatan.
 
+## Struktur Folder
+
+```text
+soal_3/
+├── Pengiriman.java
+├── Reguler.java
+├── Express.java
+├── ExpressPremium.java
+├── Main.java
+└── README.md
+```
+
 ## Ketentuan Program
 
 ### 1. Struktur Class

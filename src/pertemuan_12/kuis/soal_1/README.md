@@ -24,6 +24,17 @@ Melalui soal ini, mahasiswa diharapkan mampu:
 4. Menerapkan runtime polymorphism.
 5. Menangani kesalahan input menggunakan exception handling.
 
+## Struktur Folder
+
+```text
+soal_1/
+├── Hewan.java
+├── Kucing.java
+├── Anjing.java
+├── Main.java
+└── README.md
+```
+
 ## Ketentuan Program
 
 ### 1. Struktur Class

@@ -286,71 +286,78 @@ Lokasi: `kuis/soal3/`
 
 ```text
 pertemuan_09/
+├── materi/
+│   ├── contoh/
+│   │   ├── single_inheritance/
+│   │   │   ├── Kendaraan.java
+│   │   │   ├── Mobil.java
+│   │   │   ├── DemoSingleInheritance.java
+│   │   │   └── README.md
+│   │   │
+│   │   ├── multilevel_inheritance/
+│   │   │   ├── Organisme.java
+│   │   │   ├── Hewan.java
+│   │   │   ├── Kucing.java
+│   │   │   ├── DemoMultilevelInheritance.java
+│   │   │   └── README.md
+│   │   │
+│   │   ├── hierarchical_inheritance/
+│   │   │   ├── Pegawai.java
+│   │   │   ├── Manager.java
+│   │   │   ├── Developer.java
+│   │   │   ├── Designer.java
+│   │   │   ├── DemoHierarchicalInheritance.java
+│   │   │   └── README.md
+│   │   │
+│   │   ├── multiple_inheritance/
+│   │   │   ├── Kamera.java
+│   │   │   ├── PemutarMusik.java
+│   │   │   ├── Smartphone.java
+│   │   │   ├── DemoMultipleInheritance.java
+│   │   │   └── README.md
+│   │   │
+│   │   ├── hybrid_inheritance/
+│   │   │   ├── Perangkat.java
+│   │   │   ├── Komputer.java
+│   │   │   ├── BisaDibawa.java
+│   │   │   ├── BisaDiisiDaya.java
+│   │   │   ├── Laptop.java
+│   │   │   ├── DemoHybridInheritance.java
+│   │   │   └── README.md
+│   │   │
+│   │   └── method_overriding/
+│   │       ├── Pembayaran.java
+│   │       ├── PembayaranTunai.java
+│   │       ├── PembayaranTransfer.java
+│   │       ├── DemoMethodOverriding.java
+│   │       └── README.md
+│   │
+│   └── README.md
+│
+├── kuis/
+│   ├── soal1/
+│   │   ├── Employee.java
+│   │   ├── Lecturer.java
+│   │   ├── Manager.java
+│   │   ├── DemoEmployee.java
+│   │   └── README.md
+│   │
+│   ├── soal2/
+│   │   ├── Fruits.java
+│   │   ├── Apple.java
+│   │   ├── Banana.java
+│   │   ├── DemoFruits.java
+│   │   └── README.md
+│   │
+│   └── soal3/
+│       ├── Person.java
+│       ├── Student.java
+│       ├── Teacher.java
+│       ├── DemoPerson.java
+│       └── README.md
 │
 ├── README.md
-│
-├── materi/
-│   ├── README.md
-│   └── contoh/
-│       ├── single_inheritance/
-│       │   ├── Kendaraan.java
-│       │   ├── Mobil.java
-│       │   └── DemoSingleInheritance.java
-│       │
-│       ├── multilevel_inheritance/
-│       │   ├── Organisme.java
-│       │   ├── Hewan.java
-│       │   ├── Kucing.java
-│       │   └── DemoMultilevelInheritance.java
-│       │
-│       ├── hierarchical_inheritance/
-│       │   ├── Pegawai.java
-│       │   ├── Manager.java
-│       │   ├── Developer.java
-│       │   ├── Designer.java
-│       │   └── DemoHierarchicalInheritance.java
-│       │
-│       ├── multiple_inheritance/
-│       │   ├── Kamera.java
-│       │   ├── PemutarMusik.java
-│       │   ├── Smartphone.java
-│       │   └── DemoMultipleInheritance.java
-│       │
-│       ├── hybrid_inheritance/
-│       │   ├── Perangkat.java
-│       │   ├── Komputer.java
-│       │   ├── BisaDibawa.java
-│       │   ├── BisaDiisiDaya.java
-│       │   ├── Laptop.java
-│       │   └── DemoHybridInheritance.java
-│       │
-│       └── method_overriding/
-│           ├── Pembayaran.java
-│           ├── PembayaranTunai.java
-│           ├── PembayaranTransfer.java
-│           └── DemoMethodOverriding.java
-│
-└── kuis/
-    ├── soal1/
-    │   ├── Employee.java
-    │   ├── Lecturer.java
-    │   ├── Manager.java
-    │   ├── DemoEmployee.java
-    │   └── README.md
-    │
-    ├── soal2/
-    │   ├── Fruits.java
-    │   ├── Apple.java
-    │   ├── Banana.java
-    │   ├── DemoFruits.java
-    │   └── README.md
-    │
-    └── soal3/
-        ├── Person.java
-        ├── Student.java
-        ├── Teacher.java
-        ├── DemoPerson.java
-        └── README.md
+└── Modul Praktikum 8-9 - Inheritance (Basic  Detail).pdf
 ```
 
 Setiap folder contoh dan kuis memiliki README masing-masing yang menjelaskan deskripsi, struktur class, konsep Java, serta cara menjalankan program.

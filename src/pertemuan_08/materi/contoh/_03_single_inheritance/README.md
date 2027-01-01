@@ -11,6 +11,16 @@ One
 Two
 ```
 
+## Struktur Folder
+
+```text
+_03_single_inheritance/
+├── One.java
+├── Two.java
+├── DemoSingleInheritance.java
+└── README.md
+```
+
 | File | Fungsi |
 |---|---|
 | [`One.java`](./One.java) | Superclass dengan method `print_pbo()` |

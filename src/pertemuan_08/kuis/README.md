@@ -14,6 +14,31 @@ Ketiga soal memakai pola yang sama:
 2. Atribut khusus disimpan di subclass.
 3. Constructor subclass mengirim data umum ke superclass menggunakan `super(...)`.
 
+## Struktur Folder
+
+```text
+kuis/
+├── soal1/
+│   ├── Employee.java
+│   ├── Manager.java
+│   ├── Developer.java
+│   └── EmployeeDemo.java
+│
+├── soal2/
+│   ├── Fruits.java
+│   ├── Apple.java
+│   ├── Banana.java
+│   └── FruitsDemo.java
+│
+├── soal3/
+│   ├── Person.java
+│   ├── Student.java
+│   ├── Teacher.java
+│   └── PersonDemo.java
+│
+└── README.md
+```
+
 ---
 
 ## Soal 1 — Employee

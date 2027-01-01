@@ -27,7 +27,7 @@ Program sederhana yang menggambarkan perbedaan suara dari beberapa jenis hewan.
 | `Anjing` | Subclass | Guk |
 | `Burung` | Subclass | Cuit |
 
-## Struktur File
+## Struktur Folder
 
 ```text
 basic_polymorphism/

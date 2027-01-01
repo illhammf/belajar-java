@@ -252,13 +252,8 @@ Lokasi implementasi: `kuis/polymorphism_hewan/`
 
 ```text
 pertemuan_10/
-│
-├── README.md
-├── Week 10 - Polymorphism.pdf
-│
 ├── materi/
 │   └── contoh/
-│       │
 │       ├── basic_polymorphism/
 │       │   ├── Hewan.java
 │       │   ├── Kucing.java
@@ -284,14 +279,17 @@ pertemuan_10/
 │           ├── DemoPolymorphicArray.java
 │           └── README.md
 │
-└── kuis/
-    └── polymorphism_hewan/
-        ├── Hewan.java
-        ├── Herbivora.java
-        ├── Karnivora.java
-        ├── Omnivora.java
-        ├── DemoPolymorphismHewan.java
-        └── README.md
+├── kuis/
+│   └── polymorphism_hewan/
+│       ├── Hewan.java
+│       ├── Herbivora.java
+│       ├── Karnivora.java
+│       ├── Omnivora.java
+│       ├── DemoPolymorphismHewan.java
+│       └── README.md
+│
+├── README.md
+└── Week 10 -  Polymorphism.pdf
 ```
 
 Setiap folder contoh dan kuis memiliki README masing-masing yang menjelaskan deskripsi, struktur class, konsep Java, dan cara menjalankan program.

@@ -231,6 +231,25 @@ Dengan environment tersebut, kita sudah siap mengikuti pembelajaran Java dan Pem
 
 ---
 
+# 8. Struktur Folder
+
+```text
+instalasi/
+├── images/
+│   ├── 01-download-vscode.png
+│   ├── 03-download-jdk.png
+│   ├── 05-extension.png
+│   ├── 06-check-java.png
+│   ├── 07-environment.png
+│   ├── 08-environmentvar.png
+│   ├── 09-path.png
+│   └── 10-editpath.png
+│
+└── README.md
+```
+
+---
+
 ## 📌 Catatan
 
 Repository ini menggunakan **Visual Studio Code** sebagai code editor.

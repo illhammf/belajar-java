@@ -24,6 +24,18 @@ Melalui soal ini, mahasiswa diharapkan mampu:
 6. Menggunakan perulangan untuk mengulang input yang salah.
 7. Memahami penggunaan blok `finally`.
 
+## Struktur Folder
+
+```text
+soal_2/
+├── Kendaraan.java
+├── Motor.java
+├── Mobil.java
+├── Bus.java
+├── Main.java
+└── README.md
+```
+
 ## Ketentuan Program
 
 ### 1. Struktur Class

@@ -196,27 +196,69 @@ Ganti `NamaClass` dengan nama class yang memiliki method `main()` pada contoh te
 
 Untuk contoh lainnya, sesuaikan alamat folder dan nama package berdasarkan masing-masing source code.
 
-## Struktur Direktori
+## Struktur Folder
 
 ```text
-pertemuan_12/
-└── materi/
-    ├── README.md
-    └── contoh/
-        ├── _01_arraylist/
-        ├── _02_arraylist_operations/
-        ├── _03_generic_collection/
-        ├── _04_array_vs_arraylist/
-        ├── _05_hashset/
-        ├── _06_treeset/
-        ├── _07_linkedhashset/
-        ├── _08_queue/
-        ├── _09_priorityqueue/
-        ├── _10_deque/
-        ├── _11_map/
-        ├── _12_linkedhashmap/
-        ├── _13_treemap/
-        └── _14_iterator/
+materi/
+├── contoh/
+│   ├── _01_arraylist/
+│   │   ├── DemoArrayList.java
+│   │   └── README.md
+│   │
+│   ├── _02_arraylist_operations/
+│   │   ├── DemoArrayListOperations.java
+│   │   └── README.md
+│   │
+│   ├── _03_generic_collection/
+│   │   ├── DemoGenericCollection.java
+│   │   └── README.md
+│   │
+│   ├── _04_array_vs_arraylist/
+│   │   ├── DemoArrayVsArrayList.java
+│   │   └── README.md
+│   │
+│   ├── _05_hashset/
+│   │   ├── DemoHashSet.java
+│   │   └── README.md
+│   │
+│   ├── _06_treeset/
+│   │   ├── DemoTreeSet.java
+│   │   └── README.md
+│   │
+│   ├── _07_linkedhashset/
+│   │   ├── DemoLinkedHashSet.java
+│   │   └── README.md
+│   │
+│   ├── _08_queue/
+│   │   ├── DemoQueue.java
+│   │   └── README.md
+│   │
+│   ├── _09_priorityqueue/
+│   │   ├── DemoPriorityQueue.java
+│   │   └── README.md
+│   │
+│   ├── _10_deque/
+│   │   ├── DemoDeque.java
+│   │   └── README.md
+│   │
+│   ├── _11_map/
+│   │   ├── DemoMap.java
+│   │   └── README.md
+│   │
+│   ├── _12_linkedhashmap/
+│   │   ├── DemoLinkedHashMap.java
+│   │   └── README.md
+│   │
+│   ├── _13_treemap/
+│   │   ├── DemoTreeMap.java
+│   │   └── README.md
+│   │
+│   └── _14_iterator/
+│       ├── DemoIterator.java
+│       ├── DemoListIterator.java
+│       └── README.md
+│
+└── README.md
 ```
 
 Setiap folder contoh memiliki source code Java dan dokumentasi tersendiri untuk memudahkan proses pembelajaran.

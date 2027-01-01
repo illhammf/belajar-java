@@ -201,17 +201,55 @@ Setup guides, in Indonesian:
 
 ```text
 Belajar Java/
-├── docs/                    Lab reports and assignments in PDF format
+├── docs/                         Lab reports and assignments in PDF format
+│   ├── pertemuan01/
+│   ├── pertemuan02/
+│   ├── pertemuan03/
+│   ├── pertemuan04/
+│   ├── pertemuan05/
+│   ├── pertemuan06/
+│   ├── pertemuan07/
+│   ├── pertemuan08/
+│   ├── pertemuan09/
+│   ├── pertemuan10/
+│   ├── pertemuan11/
+│   ├── pertemuan12/
+│   ├── pertemuan13/
+│   └── pertemuan14/
+│
 ├── src/
-│   ├── pertemuan_01/        Lessons, one folder for each session
-│   ├── ...
-│   ├── pertemuan_14/        JavaFX lessons, a Maven project
-│   └── project_ecocycle/    EcoCycle, one folder for each version
-│       ├── pertemuan_03/
-│       ├── ...
-│       └── pertemuan_14/    JavaFX and PostgreSQL version, a separate Maven project
-├── README.en.md             This page
-└── README.md                The Indonesian version
+│   ├── pertemuan_01/             Introduction to OOP
+│   ├── pertemuan_02/             Data types, variables, methods, and expressions
+│   ├── pertemuan_03/             Control statements and loops
+│   ├── pertemuan_04/             Functions, parameters, and arrays
+│   ├── pertemuan_05/             Encapsulation (concept)
+│   ├── pertemuan_06/             Encapsulation (case study)
+│   ├── pertemuan_07/             Memory management
+│   ├── pertemuan_08/             Inheritance (basics and case study)
+│   ├── pertemuan_09/             Inheritance (in detail)
+│   ├── pertemuan_10/             Polymorphism
+│   ├── pertemuan_11/             Exception handling
+│   ├── pertemuan_12/             Collections Framework
+│   ├── pertemuan_13/             Java Swing
+│   ├── pertemuan_14/             JavaFX, a Maven project
+│   └── project_ecocycle/         The EcoCycle project, one folder for each version
+│       ├── pertemuan_03/         Control statements
+│       ├── pertemuan_04/         Methods and parameters
+│       ├── pertemuan_05/         Encapsulation
+│       ├── pertemuan_06/         Setters, getters, and a first subclass
+│       ├── pertemuan_07/         Memory management
+│       ├── pertemuan_08/         Inheritance
+│       ├── pertemuan_09/         Multilevel inheritance and interfaces
+│       ├── pertemuan_10/         Polymorphism
+│       ├── pertemuan_11/         Exception handling
+│       ├── pertemuan_12/         Collections Framework
+│       ├── pertemuan_13/         Java Swing desktop application
+│       ├── pertemuan_14/         JavaFX and PostgreSQL, a separate Maven project
+│       └── README.md             How to run each version
+│
+├── .gitignore                    Files that Git should ignore
+├── README.en.md                  This page
+└── README.md                     The Indonesian version
 ```
 
 Each session folder has its own `README.md`. Depending on the topic, it may also contain `contoh/` or `materi/` for examples and `kuis/` or `quiz/` for exercises.

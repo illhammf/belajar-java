@@ -18,7 +18,7 @@ Class `Manager` merupakan class turunan tambahan yang dikembangkan untuk memenuh
 - Memahami penggunaan access modifier `protected`.
 - Membuat beberapa subclass dari satu superclass.
 
-## Struktur File
+## Struktur Folder
 
 ```text
 soal1/

@@ -22,7 +22,7 @@ Contoh di folder ini mengikuti slide. Studi kasus yang lebih lengkap untuk jenis
 - [6. Method Overriding](#6-method-overriding)
 - [7. Multiple Inheritance Menggunakan Interface](#7-multiple-inheritance-menggunakan-interface)
 - [8. Quiz dan Tugas Praktik](#8-quiz-dan-tugas-praktik)
-- [Daftar File Program](#-daftar-file-program)
+- [Struktur Folder](#-struktur-folder)
 - [Daftar Contoh Program](#-daftar-contoh-program)
 - [Cara Menjalankan Program](#-cara-menjalankan-program)
 - [Kesimpulan](#-kesimpulan)
@@ -559,31 +559,88 @@ Melalui tugas ini, mahasiswa diharapkan dapat memahami bagaimana inheritance dig
 
 ---
 
-## 📂 Daftar File Program
+## 📂 Struktur Folder
 
 Seluruh implementasi program untuk pertemuan ini disimpan di dalam folder `materi/contoh/` dan `kuis/`.
 
-Struktur direktori:
-
 ```text
 pertemuan_08/
-│
 ├── materi/
 │   ├── contoh/
 │   │   ├── _01_inheritance_dasar/
+│   │   │   ├── Hewan.java
+│   │   │   ├── Kucing.java
+│   │   │   └── README.md
+│   │   │
 │   │   ├── _02_employee/
+│   │   │   ├── Employee.java
+│   │   │   ├── Lecturer.java
+│   │   │   ├── DemoEmployee.java
+│   │   │   └── README.md
+│   │   │
 │   │   ├── _03_single_inheritance/
+│   │   │   ├── One.java
+│   │   │   ├── Two.java
+│   │   │   ├── DemoSingleInheritance.java
+│   │   │   └── README.md
+│   │   │
 │   │   ├── _04_multilevel_inheritance/
+│   │   │   ├── Satu.java
+│   │   │   ├── Dua.java
+│   │   │   ├── Tiga.java
+│   │   │   ├── DemoMultilevelInheritance.java
+│   │   │   └── README.md
+│   │   │
 │   │   ├── _05_hierarchical_inheritance/
+│   │   │   ├── PBO.java
+│   │   │   ├── ControlStatement.java
+│   │   │   ├── Encapsulation.java
+│   │   │   ├── Inheritance.java
+│   │   │   ├── DemoHierarchicalInheritance.java
+│   │   │   └── README.md
+│   │   │
 │   │   ├── _06_multiple_inheritance/
+│   │   │   ├── Backend.java
+│   │   │   ├── Frontend.java
+│   │   │   ├── Language.java
+│   │   │   ├── DemoMultipleInheritance.java
+│   │   │   └── README.md
+│   │   │
 │   │   ├── _07_hybrid_inheritance/
+│   │   │   ├── Tata_surya.java
+│   │   │   ├── Bumi.java
+│   │   │   ├── Mars.java
+│   │   │   ├── Bulan.java
+│   │   │   ├── DemoHybridInheritance.java
+│   │   │   └── README.md
+│   │   │
 │   │   └── _08_method_overriding/
+│   │       ├── Backend.java
+│   │       ├── Language.java
+│   │       ├── DemoMethodOverriding.java
+│   │       └── README.md
+│   │
 │   └── README.md
 │
 ├── kuis/
 │   ├── soal1/
+│   │   ├── Employee.java
+│   │   ├── Manager.java
+│   │   ├── Developer.java
+│   │   └── EmployeeDemo.java
+│   │
 │   ├── soal2/
+│   │   ├── Fruits.java
+│   │   ├── Apple.java
+│   │   ├── Banana.java
+│   │   └── FruitsDemo.java
+│   │
 │   ├── soal3/
+│   │   ├── Person.java
+│   │   ├── Student.java
+│   │   ├── Teacher.java
+│   │   └── PersonDemo.java
+│   │
 │   └── README.md
 │
 ├── README.md

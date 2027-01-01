@@ -31,7 +31,7 @@ Setelah menyelesaikan implementasi ini, diharapkan mahasiswa mampu:
 | Struktur Data | ArrayList, HashSet, Queue, Deque, HashMap |
 | Traversal | Iterator dan Enhanced For Loop |
 
-## 📂 Struktur Project
+## 📂 Struktur Folder
 
 ```text
 pertemuan_12/

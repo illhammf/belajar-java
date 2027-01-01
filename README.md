@@ -246,7 +246,6 @@ Repository ini memiliki tiga bagian utama, yaitu direktori materi pembelajaran, 
 
 ```text
 Belajar Java/
-│
 ├── docs/
 │   ├── pertemuan01/
 │   ├── pertemuan02/
@@ -264,32 +263,36 @@ Belajar Java/
 │   └── pertemuan14/
 │
 ├── src/
-│   │
 │   ├── pertemuan_01/
 │   │   ├── instalasi/
 │   │   ├── contoh/
 │   │   ├── quiz/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 1 - Intro to Object Oriented Programming.pptx
 │   │
 │   ├── pertemuan_02/
-│   │   ├── bangunruang/
 │   │   ├── contoh/
+│   │   ├── bangunruang/
 │   │   ├── quiz/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 2 - Tipe Data, Variabel, Method dan Ekspresi dalam OOP.pptx
 │   │
 │   ├── pertemuan_03/
 │   │   ├── contoh/
 │   │   ├── quiz/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 3 - Control Statement.pptx
 │   │
 │   ├── pertemuan_04/
 │   │   ├── contoh/
 │   │   ├── quiz/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 4 - Function and Parameter.pptx
 │   │
 │   ├── pertemuan_05/
 │   │   ├── contoh/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 5-6 - Encapsulation (Concept)[1].pdf
 │   │
 │   ├── pertemuan_06/
 │   │   ├── kuis_01/
@@ -301,44 +304,56 @@ Belajar Java/
 │   ├── pertemuan_07/
 │   │   ├── contoh/
 │   │   ├── KUIS/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   ├── KUIS PBO.pptx
+│   │   └── Week_7_-_Memory_Management[1].pdf
 │   │
 │   ├── pertemuan_08/
 │   │   ├── materi/
 │   │   ├── kuis/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 8-9 - Inheritance (Basic & Detail ).pdf
 │   │
 │   ├── pertemuan_09/
 │   │   ├── materi/
 │   │   ├── kuis/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Modul Praktikum 8-9 - Inheritance (Basic  Detail).pdf
 │   │
 │   ├── pertemuan_10/
 │   │   ├── materi/
 │   │   ├── kuis/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 10 -  Polymorphism.pdf
 │   │
 │   ├── pertemuan_11/
 │   │   ├── materi/
 │   │   ├── kuis/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 11 -  Exception Handling.pdf
 │   │
 │   ├── pertemuan_12/
 │   │   ├── materi/
 │   │   ├── kuis/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   ├── Kuis praktikum PBO 2.pdf
+│   │   └── Week 12 -  Standard Template Library.pdf
 │   │
 │   ├── pertemuan_13/
 │   │   ├── contoh/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 13 -  Java GUI.pdf
 │   │
 │   ├── pertemuan_14/
 │   │   ├── 00_instalasi/
-│   │   ├── src/main/
-│   │   │   ├── java/
-│   │   │   └── resources/
+│   │   ├── src/
+│   │   │   └── main/
+│   │   │       ├── java/
+│   │   │       └── resources/
+│   │   │
 │   │   ├── pom.xml
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── Week 14 -  Class Presentation and Cource Review.pdf
 │   │
 │   └── project_ecocycle/
 │       ├── pertemuan_03/

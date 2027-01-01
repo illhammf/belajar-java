@@ -526,6 +526,37 @@ quiz/
 
 ---
 
+# 📂 Struktur Folder
+
+```text
+pertemuan_01/
+├── instalasi/
+│   ├── images/
+│   │   ├── 01-download-vscode.png
+│   │   ├── 03-download-jdk.png
+│   │   ├── 05-extension.png
+│   │   ├── 06-check-java.png
+│   │   ├── 07-environment.png
+│   │   ├── 08-environmentvar.png
+│   │   ├── 09-path.png
+│   │   └── 10-editpath.png
+│   │
+│   └── README.md
+│
+├── contoh/
+│   └── Mahasiswa.java
+│
+├── quiz/
+│   ├── LuasSegitiga.java
+│   ├── LuasPersegiPanjang.java
+│   └── KelilingLingkaran.java
+│
+├── README.md
+└── Week 1 - Intro to Object Oriented Programming.pptx
+```
+
+---
+
 # 📌 Kesimpulan
 
 Pada pertemuan pertama, kita telah mempelajari dasar-dasar Pemrograman Berorientasi Objek, mulai dari pengertian PBO, perbedaan pemrograman prosedural dan PBO, konsep **class** dan **object**, prinsip dasar PBO, hingga istilah-istilah dasar OOP dalam Java.

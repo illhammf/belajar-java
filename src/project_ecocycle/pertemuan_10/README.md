@@ -71,14 +71,12 @@ Berikut struktur project EcoCycle pada Pertemuan 10:
 
 ```text
 pertemuan_10/
-│
 ├── EcoCycle.java
 ├── SetoranSampah.java
 ├── SetoranKertas.java
 ├── SetoranPlastik.java
 ├── SetoranBotolPET.java
 ├── DapatDidaurUlang.java
-│
 └── README.md
 ```
 

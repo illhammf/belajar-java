@@ -46,14 +46,22 @@ Harga tersebut hanya digunakan sebagai contoh pembelajaran.
 
 **Rumus:** Nilai Setoran = Berat Sampah × Harga per Kilogram.
 
-## ▶️ Cara Menjalankan
+## 📂 Struktur Folder
 
-```powershell
-javac EcoCycle.java
-java EcoCycle
+```text
+pertemuan_04/
+├── EcoCycle.java
+└── README.md
 ```
 
-Jalankan perintah dari folder `src/project_ecocycle/pertemuan_04`.
+## ▶️ Cara Menjalankan
+
+Jalankan perintah berikut dari direktori utama repository:
+
+```powershell
+javac -d out -sourcepath src src/project_ecocycle/pertemuan_04/EcoCycle.java
+java -cp out project_ecocycle.pertemuan_04.EcoCycle
+```
 
 ## 🧪 Skenario Pengujian
 

@@ -60,12 +60,11 @@ Class utama untuk membuat object setoran plastik dan kertas, menampilkan informa
 
 ## ▶️ Cara Menjalankan
 
-Jalankan perintah berikut dari root repository:
+Jalankan perintah berikut dari direktori utama repository:
 
 ```powershell
-cd src/project_ecocycle/pertemuan_06
-javac *.java
-java EcoCycle
+javac -d out -sourcepath src src/project_ecocycle/pertemuan_06/EcoCycle.java
+java -cp out project_ecocycle.pertemuan_06.EcoCycle
 ```
 
 ## 🧪 Pengujian

@@ -179,39 +179,48 @@ Berikut struktur pengembangan materi Pertemuan 11:
 
 ```text
 pertemuan_11/
-│
 ├── materi/
-│   └── contoh/
-│       │
-│       ├── contoh_01_try_catch/
-│       │   ├── DemoTryCatch.java
-│       │   └── README.md
-│       │
-│       ├── contoh_02_multi_catch/
-│       │   ├── DemoMultiCatch.java
-│       │   └── README.md
-│       │
-│       ├── contoh_03_exception_catch/
-│       │   ├── DemoExceptionCatch.java
-│       │   └── README.md
-│       │
-│       ├── contoh_04_try_finally/
-│       │   ├── DemoTryFinally.java
-│       │   └── README.md
-│       │
-│       ├── contoh_05_throw_exception/
-│       │   ├── DemoThrowException.java
-│       │   └── README.md
-│       │
-│       └── contoh_06_validasi_input/
-│           ├── DemoValidasiInput.java
-│           └── README.md
+│   ├── contoh/
+│   │   ├── contoh_01_try_catch/
+│   │   │   ├── DemoTryCatch.java
+│   │   │   └── README.md
+│   │   │
+│   │   ├── contoh_02_multi_catch/
+│   │   │   ├── DemoMultiCatch.java
+│   │   │   └── README.md
+│   │   │
+│   │   ├── contoh_03_exception_catch/
+│   │   │   ├── DemoExceptionCatch.java
+│   │   │   └── README.md
+│   │   │
+│   │   ├── contoh_04_try_finally/
+│   │   │   ├── DemoTryFinally.java
+│   │   │   └── README.md
+│   │   │
+│   │   ├── contoh_05_throw_exception/
+│   │   │   ├── DemoThrowException.java
+│   │   │   └── README.md
+│   │   │
+│   │   └── contoh_06_validasi_input/
+│   │       ├── DemoValidasiInput.java
+│   │       └── README.md
+│   │
+│   └── README.md
 │
 ├── kuis/
+│   ├── soal_03_debugging/
+│   │   └── Soal3.java
+│   │
+│   ├── soal_04_throw_throws/
+│   │   └── Soal4.java
+│   │
+│   ├── soal_05_multicatch/
+│   │   └── Soal5.java
+│   │
+│   └── README.md
 │
-├── Week 11 - Exception Handling.pdf
-│
-└── README.md
+├── README.md
+└── Week 11 -  Exception Handling.pdf
 ```
 
 ### Keterangan Folder
@@ -226,8 +235,8 @@ pertemuan_11/
 | `contoh_04_try_finally/` | Contoh Try-Finally |
 | `contoh_05_throw_exception/` | Contoh Throw Exception |
 | `contoh_06_validasi_input/` | Contoh Validasi Input |
-| `kuis/` | Folder untuk pengembangan latihan atau kuis tambahan |
-| `Week 11 - Exception Handling.pdf` | Materi perkuliahan dari dosen |
+| `kuis/` | Lima soal latihan beserta pembahasannya |
+| `Week 11 -  Exception Handling.pdf` | Materi perkuliahan dari dosen |
 
 ---
 

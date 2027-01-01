@@ -12,6 +12,17 @@ Backend (interface)     Frontend (class)
                 Language
 ```
 
+## Struktur Folder
+
+```text
+_06_multiple_inheritance/
+├── Backend.java
+├── Frontend.java
+├── Language.java
+├── DemoMultipleInheritance.java
+└── README.md
+```
+
 | File | Fungsi |
 |---|---|
 | [`Backend.java`](./Backend.java) | Interface yang mewajibkan method `connectServer()` |

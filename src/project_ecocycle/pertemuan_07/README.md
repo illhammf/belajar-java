@@ -16,14 +16,12 @@ Project ini masih berupa program Java berbasis console. Database PostgreSQL dan 
 ## Struktur Folder
 
 ```text
-src/
-└── project_ecocycle/
-    └── pertemuan_07/
-        ├── EcoCycle.java
-        ├── SetoranSampah.java
-        ├── SetoranPlastik.java
-        ├── SetoranKertas.java
-        └── README.md
+pertemuan_07/
+├── EcoCycle.java
+├── SetoranSampah.java
+├── SetoranPlastik.java
+├── SetoranKertas.java
+└── README.md
 ```
 
 ## Penjelasan File

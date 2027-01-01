@@ -32,7 +32,6 @@ Selain itu, program menggunakan `while (true)` untuk meminta input kembali sampa
 
 ```text
 contoh_01_try_catch/
-│
 ├── DemoTryCatch.java
 └── README.md
 ```

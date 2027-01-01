@@ -11,6 +11,16 @@ Employee  (salary)
 Lecturer  (benefits)
 ```
 
+## Struktur Folder
+
+```text
+_02_employee/
+├── Employee.java
+├── Lecturer.java
+├── DemoEmployee.java
+└── README.md
+```
+
 | File | Fungsi |
 |---|---|
 | [`Employee.java`](./Employee.java) | Superclass dengan atribut `salary` |

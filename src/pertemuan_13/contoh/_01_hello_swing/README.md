@@ -43,7 +43,7 @@ _01_hello_swing/
 Keterangan:
 
 - `HelloSwing.java` — Source code program Java Swing.
-- `image01.png` — Screenshot hasil eksekusi program.
+- `Hello.png` — Screenshot hasil eksekusi program.
 - `README.md` — Dokumentasi pembelajaran.
 
 ## 📚 Materi yang Dipelajari

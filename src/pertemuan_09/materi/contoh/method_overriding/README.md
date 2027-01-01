@@ -17,7 +17,7 @@ Contoh ini menggunakan sistem pembayaran dengan dua metode pembayaran:
 
 Class `Pembayaran` bertindak sebagai superclass, sedangkan `PembayaranTunai` dan `PembayaranTransfer` merupakan subclass yang mengimplementasikan ulang method `prosesPembayaran()`.
 
-## Struktur File
+## Struktur Folder
 
 ```text
 method_overriding/

@@ -28,7 +28,6 @@ Program akan meminta pengguna memasukkan data kembali sampai ditemukan nilai yan
 
 ```text
 contoh_06_validasi_input/
-│
 ├── DemoValidasiInput.java
 └── README.md
 ```
