@@ -390,7 +390,7 @@ Pada Pertemuan 14, mahasiswa mempelajari pembuatan aplikasi desktop menggunakan 
 
 Setiap bagian memiliki tugasnya sendiri: Java mengatur data dan perilaku, FXML menyusun tampilan, CSS mengatur gaya, dan Maven mengelola library serta menjalankan program.
 
-Tahap berikutnya adalah menerapkan JavaFX pada project EcoCycle dan menghubungkannya dengan database PostgreSQL agar data tersimpan secara permanen.
+Tahap berikutnya adalah [EcoCycle Pertemuan 14](../project_ecocycle/pertemuan_14/README.md), yaitu project yang menerapkan JavaFX dan menyimpan datanya secara permanen di database PostgreSQL.
 
 ---
 

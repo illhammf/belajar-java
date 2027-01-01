@@ -1,117 +1,102 @@
 # ♻️ EcoCycle — Sistem Pengelolaan Sampah Rumah Tangga dan Bank Sampah Digital
 
-EcoCycle adalah project pembelajaran Java yang dikembangkan secara bertahap untuk menerapkan materi mata kuliah Pemrograman Berorientasi Objek (PBO) dari pertemuan 3 hingga pertemuan 14.
+EcoCycle adalah project pembelajaran Java yang dikembangkan secara bertahap untuk menerapkan materi mata kuliah Pemrograman Berorientasi Objek (PBO). Studi kasusnya adalah bank sampah: nasabah menyetor sampah, petugas menimbang dan mencatatnya, lalu nilainya masuk ke saldo nasabah.
 
-Project ini bertujuan untuk membangun aplikasi pengelolaan sampah rumah tangga dan bank sampah digital, mulai dari program sederhana hingga aplikasi yang memiliki struktur kode lebih terorganisasi dan terintegrasi dengan database.
+Project ini dimulai dari program terminal sederhana pada Pertemuan 3 dan berkembang menjadi aplikasi desktop dengan database pada Pertemuan 14.
 
 ## 🎯 Tujuan Project
 
-* Menerapkan materi PBO ke dalam sebuah project yang berkembang secara bertahap.
-* Mengembangkan kemampuan pemrograman Java melalui studi kasus nyata.
-* Menerapkan konsep pemrograman sesuai materi setiap pertemuan.
-* Mengembangkan pengelolaan data nasabah, kategori sampah, setoran, dan transaksi.
-* Mempersiapkan integrasi dengan PostgreSQL melalui mata kuliah Basis Data.
+* Menerapkan materi PBO ke dalam satu project yang berkembang secara bertahap.
+* Melatih pemrograman Java melalui studi kasus nyata.
+* Memperlihatkan perubahan kode dari satu pertemuan ke pertemuan berikutnya.
+* Mengintegrasikan Java dengan PostgreSQL, sejalan dengan mata kuliah Basis Data.
 * Mendokumentasikan proses pengembangan project menggunakan GitHub.
-
-## 🌱 Gambaran Sistem
-
-EcoCycle dirancang untuk membantu pengelolaan kegiatan bank sampah, meliputi:
-
-* Pendataan nasabah.
-* Pengelolaan kategori dan harga sampah.
-* Pencatatan setoran sampah.
-* Perhitungan nilai setoran berdasarkan berat dan harga.
-* Pencatatan saldo dan riwayat transaksi.
-* Pengelolaan jadwal penjemputan sampah.
-* Penyajian laporan pengelolaan sampah.
-
-Fitur-fitur tersebut akan ditambahkan secara bertahap sesuai materi yang dipelajari dan kebutuhan pengembangan project.
-
-## 🛠️ Teknologi
-
-* **Bahasa Pemrograman:** Java
-* **Code Editor:** Visual Studio Code
-* **Database:** PostgreSQL (direncanakan untuk tahap integrasi Basis Data)
-* **Version Control:** Git dan GitHub
-
-Teknologi dan struktur aplikasi dapat berkembang sesuai kebutuhan project serta materi perkuliahan.
 
 ## 📚 Perkembangan Project
 
-### Pertemuan 3 — Control Statement
+Setiap folder berisi versi EcoCycle yang dapat dijalankan sendiri. Materi dari pertemuan sebelumnya tetap dipakai pada versi berikutnya.
 
-**Status:** Dalam pengembangan.
+| Pertemuan | Materi yang Ditambahkan | Perkembangan EcoCycle | Status |
+|---|---|---|---|
+| [03](./pertemuan_03/) | Control Statement | Menu utama dan pemilihan data sampah | ✅ |
+| [04](./pertemuan_04/) | Function and Parameter | Proses program dipisah ke dalam method | ✅ |
+| [05](./pertemuan_05/) | Encapsulation | Data setoran dipindahkan ke class `SetoranSampah` | ✅ |
+| [06](./pertemuan_06/) | Encapsulation in Case Study | Setoran kertas dan plastik memiliki class sendiri | ✅ |
+| [07](./pertemuan_07/) | Memory Management | Pengelolaan objek setoran di memori | ✅ |
+| [08](./pertemuan_08/) | Inheritance | Botol PET ditambahkan sebagai turunan plastik | ✅ |
+| [09](./pertemuan_09/) | Inheritance (Detail) | Penguatan multilevel inheritance dan interface | ✅ |
+| [10](./pertemuan_10/) | Polymorphism | Berbagai jenis setoran diolah melalui satu tipe | ✅ |
+| [11](./pertemuan_11/) | Exception Handling | Kesalahan input ditangani tanpa menghentikan program | ✅ |
+| [12](./pertemuan_12/) | Java Collections Framework | Data nasabah, katalog, antrean, dan riwayat setoran | ✅ |
+| 13 | Java GUI (Swing) | - | ⏳ |
+| [14](./pertemuan_14/) | JavaFX dan PostgreSQL | Aplikasi desktop dengan penyimpanan permanen | ✅ |
 
-Pada pertemuan ini, EcoCycle mulai dikembangkan dengan menerapkan materi Control Statement.
+**Keterangan:** ✅ selesai, ⏳ belum dikerjakan.
 
-Rencana implementasi:
+## 🌱 Fitur pada Versi Terbaru
 
-* Menampilkan menu utama aplikasi.
-* Memproses pilihan menu menggunakan `switch`.
-* Menggunakan `if-else` untuk validasi pilihan.
-* Menerima input sederhana terkait data sampah.
-* Menampilkan informasi sesuai pilihan pengguna.
+Versi [Pertemuan 14](./pertemuan_14/) mencakup:
 
-**Konsep yang diterapkan:** `if`, `if-else`, `else-if`, dan `switch` sesuai kebutuhan program.
+* Pendataan nasabah.
+* Pengelolaan jenis dan harga sampah.
+* Pencatatan setoran dengan perhitungan nilai otomatis.
+* Antrean daur ulang sesuai urutan masuk.
+* Saldo, penarikan, dan riwayat transaksi nasabah.
+* Jadwal penjemputan sampah.
+* Laporan per periode, grafik, dan ekspor CSV.
 
-Folder implementasi: [`pertemuan_03/`](./pertemuan_03/)
+## 🛠️ Teknologi
 
-### Pertemuan 4 — Function and Parameter
+| Komponen | Digunakan pada |
+|---|---|
+| Java JDK 25 | Semua pertemuan |
+| Visual Studio Code | Semua pertemuan |
+| Git dan GitHub | Semua pertemuan |
+| Apache Maven dan JavaFX 25 | Pertemuan 14 |
+| PostgreSQL | Pertemuan 14 |
 
-**Status:** Direncanakan.
+## ▶️ Cara Menjalankan
 
-Program akan dikembangkan dengan memisahkan beberapa proses ke dalam method sesuai materi pertemuan 4.
+Semua perintah dijalankan dari direktori utama repository.
 
-Rencana implementasi:
+**Pertemuan 03–12** merupakan program terminal. Ganti `12` dengan pertemuan yang ingin dijalankan:
 
-* Memisahkan proses tampilan menu ke dalam method.
-* Membuat method untuk menghitung nilai setoran sampah.
-* Mempelajari penggunaan parameter dan nilai kembalian sesuai materi.
-* Mengurangi pengulangan kode melalui penggunaan method.
+```powershell
+javac -d out src/project_ecocycle/pertemuan_12/*.java
+java -cp out project_ecocycle.pertemuan_12.EcoCycle
+```
 
-Folder implementasi: [`pertemuan_04/`](./pertemuan_04/)
+**Pertemuan 14** merupakan project Maven dan memerlukan PostgreSQL:
 
-### Pertemuan 5–14
+```powershell
+cd src/project_ecocycle/pertemuan_14
+mvn javafx:run
+```
 
-Bagian ini akan diperbarui secara bertahap mengikuti materi PBO setiap pertemuan. Setiap penambahan fitur akan didokumentasikan setelah implementasi dan pengujian dilakukan.
+Persiapan database dijelaskan di [README Pertemuan 14](./pertemuan_14/README.md).
 
 ## 🗂️ Struktur Folder
 
 ```text
 project_ecocycle/
-├── README.md
 ├── pertemuan_03/
-│   └── (kode EcoCycle berdasarkan materi pertemuan 3)
 ├── pertemuan_04/
-│   └── (kode EcoCycle berdasarkan materi pertemuan 4)
-└── ...
+├── pertemuan_05/
+├── pertemuan_06/
+├── pertemuan_07/
+├── pertemuan_08/
+├── pertemuan_09/
+├── pertemuan_10/
+├── pertemuan_11/
+├── pertemuan_12/
+├── pertemuan_14/
+│   ├── src/main/
+│   │   ├── java/
+│   │   └── resources/
+│   ├── pom.xml
+│   └── README.md
+└── README.md
 ```
-
-Struktur dapat berkembang sesuai kebutuhan implementasi. Setiap folder pertemuan menyimpan versi pengembangan EcoCycle berdasarkan materi yang dipelajari pada pertemuan tersebut.
-
-## 🗄️ Rencana Integrasi Database
-
-EcoCycle direncanakan menggunakan PostgreSQL untuk menyimpan data secara permanen.
-
-Entitas yang berpotensi digunakan antara lain:
-
-* Nasabah
-* Kategori sampah
-* Setoran sampah
-* Transaksi saldo
-* Penjemputan sampah
-
-Rancangan tabel, relasi, dan koneksi Java ke PostgreSQL akan dibuat ketika tahap integrasi database dimulai.
-
-## 🚀 Rencana Pengembangan
-
-1. Mengembangkan program berdasarkan materi Control Statement.
-2. Memperbaiki struktur program menggunakan method dan parameter.
-3. Menambahkan fitur secara bertahap sesuai materi PBO.
-4. Mengembangkan struktur objek dan relasi antarkomponen ketika materi OOP terkait dipelajari.
-5. Mengintegrasikan PostgreSQL sesuai materi Basis Data.
-6. Menguji dan menyempurnakan fitur aplikasi.
-7. Melengkapi dokumentasi project hingga pertemuan 14.
 
 ## 👨‍💻 Pengembang
 
