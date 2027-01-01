@@ -541,7 +541,7 @@ Saldo Siti Aminah Rp0, sehingga dapat dihapus. Program meminta konfirmasi terleb
 
 Gunakan dialog seperlunya. Terlalu banyak dialog dapat mengganggu pengguna, sehingga konfirmasi sebaiknya dipakai untuk tindakan penting, seperti menghapus data.
 
-Pada materi berikutnya, **07 — CSS Styling**, tampilan aplikasi akan dipercantik menggunakan CSS.
+Pada materi berikutnya, [07 — CSS Styling](../_07_css_styling/README.md), tampilan aplikasi akan dipercantik menggunakan CSS.
 
 Materi sebelumnya: [05 — TableView](../_05_tableview/README.md).
 
