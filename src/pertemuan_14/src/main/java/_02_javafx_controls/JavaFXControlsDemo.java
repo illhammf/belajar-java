@@ -30,7 +30,7 @@ public class JavaFXControlsDemo extends Application {
         Label labelNama = new Label("Nama Nasabah:");
 
         TextField fieldNama = new TextField();
-        fieldNama.setPromptText("Contoh: Budi Santoso"); // Teks petunjuk saat input masih kosong
+        fieldNama.setPromptText("Contoh: Ilham Firmansyah"); // Teks petunjuk saat input masih kosong
 
         // 2. PasswordField: sama seperti TextField, tetapi isinya disamarkan
         Label labelPin = new Label("PIN Nasabah:");
