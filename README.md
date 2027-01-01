@@ -1,16 +1,95 @@
 # Belajar Java
 
-Repository ini merupakan dokumentasi pembelajaran **Java Programming** dan **Pemrograman Berorientasi Objek (Object-Oriented Programming/OOP)** yang disusun berdasarkan materi perkuliahan selama 14 pertemuan.
+🌐 **Bahasa:** Indonesia | [English](README.en.md)
 
-Repository ini dibuat sebagai media belajar, dokumentasi praktik pemrograman, sekaligus arsip perkembangan kemampuan dalam memahami dan mengimplementasikan bahasa pemrograman Java.
+**Belajar Java** adalah repository untuk mempelajari bahasa pemrograman **Java** dari dasar, mulai dari menampilkan teks di terminal sampai membuat aplikasi desktop yang terhubung ke database.
 
-Pembelajaran disusun secara bertahap, dimulai dari pengenalan Object-Oriented Programming, tipe data, variabel, method, expression, control statement, function, dan parameter. Selanjutnya, pembahasan berlanjut pada berbagai konsep OOP seperti encapsulation, memory management, inheritance, polymorphism, exception handling, dan Java Collections Framework, hingga pembuatan aplikasi desktop menggunakan Java Swing dan JavaFX.
+Materinya mengikuti mata kuliah **Pemrograman Berorientasi Objek (PBO)** atau **Object-Oriented Programming (OOP)** selama 14 pertemuan. Setiap pertemuan berisi penjelasan, contoh kode yang dapat dijalankan, serta latihan atau kuis apabila tersedia.
 
-Setiap materi dilengkapi dengan dokumentasi penjelasan, contoh implementasi kode, serta latihan atau kuis apabila tersedia. Dengan demikian, repository ini tidak hanya berfungsi sebagai tempat penyimpanan source code, tetapi juga sebagai referensi untuk memahami konsep pemrograman secara lebih terstruktur.
+Seluruh materi kemudian diterapkan pada satu project bernama **EcoCycle**, yaitu aplikasi bank sampah. Project ini dimulai dari program terminal sederhana dan berkembang sedikit demi sedikit di setiap pertemuan, sehingga perubahan kodenya dapat dipelajari dan dibandingkan.
 
-Selain pembelajaran berdasarkan materi perkuliahan, repository ini juga memiliki project praktik bernama **EcoCycle (Bank Sampah)**. Project tersebut dikembangkan secara bertahap dengan menerapkan seluruh materi yang telah dipelajari dari pertemuan sebelumnya hingga pertemuan yang sedang dikerjakan.
+---
 
-Melalui pendekatan ini, setiap perkembangan project dapat dipelajari, dibandingkan, dan dijadikan contoh penerapan teori ke dalam sebuah program Java.
+## 👥 Untuk Siapa Repository Ini?
+
+- **Pemula yang belum pernah memakai Java.** Panduannya dimulai dari memasang Java dan menjalankan program pertama.
+- **Mahasiswa PBO** yang membutuhkan penjelasan, contoh, dan latihan sesuai urutan perkuliahan.
+- **Yang sudah memahami dasar Java** dan ingin melanjutkan ke aplikasi desktop atau database.
+
+---
+
+## 🗺️ Peta Belajar
+
+Ikuti tahap berikut secara berurutan. Jika sudah memahami suatu tahap, langsung lanjutkan ke tahap berikutnya.
+
+| Tahap | Pertemuan | Yang Dipelajari | Setelahnya Dapat |
+|---|---|---|---|
+| 1. Dasar Java | 01–04 | Class dan object, tipe data, operator, percabangan, dan method | Membuat program terminal sederhana |
+| 2. Konsep OOP | 05–10 | Encapsulation, memory management, inheritance, dan polymorphism | Menyusun program dari beberapa class yang saling berhubungan |
+| 3. Kesalahan dan kumpulan data | 11–12 | Exception handling dan Collections Framework | Menangani input yang salah dan mengelola banyak data |
+| 4. Aplikasi desktop | 13–14 | Java Swing, JavaFX, CSS, FXML, dan Maven | Membuat aplikasi dengan jendela, form, dan tabel |
+| 5. Project EcoCycle | 03–14 | Penerapan semua materi, ditambah PostgreSQL | Membangun aplikasi yang menyimpan datanya di database |
+
+---
+
+## 🚀 Mulai Belajar
+
+### 1. Siapkan Komputer
+
+Pasang JDK 25 dan Visual Studio Code dengan mengikuti [Panduan Instalasi Java & Visual Studio Code](src/pertemuan_01/instalasi/README.md).
+
+### 2. Salin Repository
+
+```powershell
+git clone https://github.com/illhammf/belajar-java.git
+cd belajar-java
+```
+
+Jika belum memasang Git, tekan tombol **Code** di halaman GitHub, pilih **Download ZIP**, lalu ekstrak filenya.
+
+### 3. Jalankan Program Pertama
+
+Jalankan dua perintah berikut dari direktori utama repository. Perintah pertama mengompilasi kode, sedangkan perintah kedua menjalankannya.
+
+```powershell
+javac -d out -sourcepath src src/pertemuan_01/contoh/Mahasiswa.java
+java -cp out pertemuan_01.contoh.Mahasiswa
+```
+
+Hasilnya:
+
+```text
+Nama : Ilham
+Umur : 20
+Ilham sedang belajar Java.
+```
+
+Jika hasilnya sama, komputer sudah siap. Lanjutkan dengan membaca [Pertemuan 01](src/pertemuan_01/README.md).
+
+### 4. Jalankan Contoh Lainnya
+
+Pola perintah yang sama berlaku untuk semua program di Pertemuan 01–13 dan EcoCycle 03–13:
+
+```powershell
+javac -d out -sourcepath src src/<lokasi folder>/<NamaFile>.java
+java -cp out <nama.package>.<NamaFile>
+```
+
+- Pilih file yang memiliki method `main()`.
+- Nama package sama dengan lokasi folder di dalam `src`, tetapi garis miring diganti dengan titik. Contohnya, folder `pertemuan_01/contoh` menjadi `pertemuan_01.contoh`.
+- Dengan `-sourcepath src`, class lain yang dibutuhkan ikut dikompilasi.
+
+Pertemuan 14 menggunakan Maven. Cara menjalankannya dijelaskan di [README Pertemuan 14](src/pertemuan_14/README.md).
+
+---
+
+## 💡 Cara Belajar yang Disarankan
+
+1. Baca `README.md` di folder pertemuan untuk memahami konsepnya.
+2. Jalankan contoh kodenya tanpa diubah, lalu cocokkan hasilnya dengan penjelasan.
+3. Ubah sebagian kode, tebak hasilnya, lalu jalankan lagi.
+4. Kerjakan kuisnya sendiri sebelum melihat jawaban di folder kuis.
+5. Buka EcoCycle pada pertemuan yang sama untuk melihat penerapannya di dalam project.
 
 ---
 
@@ -80,6 +159,10 @@ Dengan pendekatan ini, setiap folder pertemuan merepresentasikan perkembangan pr
 
 Pertemuan 03 hingga 12 berupa program terminal. Pada Pertemuan 13, EcoCycle menjadi aplikasi desktop Java Swing. Pada Pertemuan 14, tampilannya dikembangkan dengan JavaFX dan datanya disimpan di PostgreSQL.
 
+![Beranda EcoCycle Pertemuan 13](src/project_ecocycle/pertemuan_13/screenshot/02-Beranda.png)
+
+Tampilan kedua versi desktop sengaja dibuat mirip agar perbedaan kode Swing dan JavaFX mudah dibandingkan. [Lihat perbandingannya](src/project_ecocycle/pertemuan_13/README.md#-mengapa-tampilannya-mirip-dengan-versi-javafx).
+
 ### Tujuan Pengembangan
 
 - Menerapkan konsep Java dan OOP ke dalam sebuah project praktik.
@@ -122,7 +205,7 @@ Seluruh source code pengembangan EcoCycle dapat ditemukan pada direktori:
 src/project_ecocycle/
 ```
 
-Setiap folder pertemuan memiliki implementasi tersendiri sehingga perkembangan program dapat dipelajari dan dibandingkan secara berurutan.
+Setiap folder pertemuan memiliki implementasi tersendiri sehingga perkembangan program dapat dipelajari dan dibandingkan secara berurutan. Cara menjalankan setiap versinya dijelaskan di [README EcoCycle](src/project_ecocycle/README.md).
 
 ---
 
@@ -272,6 +355,7 @@ Belajar Java/
 │       └── README.md
 │
 ├── .gitignore
+├── README.en.md
 └── README.md
 ```
 
@@ -311,9 +395,9 @@ EcoCycle Pertemuan 14 merupakan project Maven tersendiri, sehingga dijalankan da
 
 Direktori untuk menyimpan laporan praktikum dan tugas dalam format PDF, dikelompokkan berdasarkan pertemuan.
 
-**4. `README.md`**
+**4. `README.md` dan `README.en.md`**
 
-File dokumentasi utama repository yang berisi informasi mengenai tujuan pembelajaran, daftar materi, progress, project EcoCycle, lingkungan pengembangan, dan struktur direktori.
+Dokumentasi utama repository dalam bahasa Indonesia dan bahasa Inggris. Isinya meliputi peta belajar, cara memulai, daftar materi, progress, project EcoCycle, lingkungan pengembangan, dan struktur direktori.
 
 ---
 
@@ -321,12 +405,12 @@ File dokumentasi utama repository yang berisi informasi mengenai tujuan pembelaj
 
 Secara keseluruhan, repository ini memiliki beberapa tujuan utama:
 
-1. Mendokumentasikan proses pembelajaran Java selama 14 pertemuan secara terstruktur.
-2. Memahami fundamental Java dan konsep Pemrograman Berorientasi Objek.
+1. Menyediakan bahan belajar Java yang berurutan, dari dasar hingga aplikasi desktop dengan database.
+2. Membantu memahami fundamental Java dan konsep Pemrograman Berorientasi Objek.
 3. Menyediakan contoh implementasi kode berdasarkan materi perkuliahan.
-4. Menyimpan latihan, kuis, dan tugas pemrograman sebagai bahan evaluasi pembelajaran.
+4. Menyediakan latihan, kuis, dan tugas pemrograman sebagai bahan evaluasi.
 5. Menerapkan materi yang telah dipelajari melalui pengembangan project EcoCycle.
-6. Menjadi referensi belajar yang dapat digunakan kembali untuk memahami Java dan OOP.
+6. Mendokumentasikan proses pembelajaran selama 14 pertemuan agar dapat digunakan kembali sebagai referensi.
 
 Repository ini diharapkan dapat membantu proses pembelajaran menjadi lebih terarah melalui kombinasi antara teori, praktik coding, latihan, dan pengembangan project secara berkelanjutan.
 
