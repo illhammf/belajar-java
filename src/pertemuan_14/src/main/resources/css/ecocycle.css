@@ -1,0 +1,118 @@
+/* 1. Warna disimpan sebagai variabel agar mudah diganti.
+      .root adalah style class milik layout paling luar. */
+.root {
+    -warna-utama: #2E7D32;
+    -warna-aksen: #2E7D32;
+    -warna-latar: #F1F6F1;
+    -warna-kartu: #FFFFFF;
+    -warna-teks: #1E2B1F;
+    -warna-redup: #5B6B5C;
+    -warna-garis: #C4D2C5;
+    -warna-bahaya: #C62828;
+
+    -fx-background-color: -warna-latar;
+    -fx-font-size: 14px;
+}
+
+/* 2. Mode gelap hanya mengganti nilai variabel */
+.root.gelap {
+    -warna-aksen: #81C784;
+    -warna-latar: #151D17;
+    -warna-kartu: #223026;
+    -warna-teks: #E8F1E8;
+    -warna-redup: #A9BAAB;
+    -warna-garis: #45574A;
+    -warna-bahaya: #FF8A80;
+}
+
+/* 3. Style class bawaan: berlaku untuk semua Label */
+.label {
+    -fx-text-fill: -warna-teks;
+}
+
+/* 4. ID selector: berlaku untuk satu komponen, diawali tanda # */
+#judul {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* 5. Style class buatan sendiri, diawali tanda titik */
+.header {
+    -fx-background-color: -warna-utama;
+    -fx-padding: 16 20;
+}
+
+/* Hanya Label dan CheckBox yang berada di dalam .header */
+.header .label,
+.header .check-box {
+    -fx-text-fill: white;
+}
+
+.kartu {
+    -fx-background-color: -warna-kartu;
+    -fx-background-radius: 10;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 8, 0, 0, 2);
+}
+
+.kartu-judul {
+    -fx-text-fill: -warna-redup;
+}
+
+.kartu-nilai {
+    -fx-text-fill: -warna-aksen;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* 6. Pseudo-class: tampilan pada keadaan tertentu */
+.button {
+    -fx-background-color: -warna-kartu;
+    -fx-background-radius: 6;
+    -fx-border-color: -warna-garis;
+    -fx-border-radius: 6;
+    -fx-text-fill: -warna-teks;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.button:hover,
+.button:focused {
+    -fx-border-color: -warna-aksen;
+}
+
+.tombol-utama {
+    -fx-background-color: -warna-utama;
+    -fx-text-fill: white;
+}
+
+.tombol-utama:hover {
+    -fx-background-color: derive(-warna-utama, -20%);
+}
+
+.text-field {
+    -fx-background-color: -warna-kartu;
+    -fx-background-radius: 6;
+    -fx-border-color: -warna-garis;
+    -fx-border-radius: 6;
+    -fx-text-fill: -warna-teks;
+    -fx-prompt-text-fill: -warna-redup;
+    -fx-padding: 8 10;
+}
+
+.text-field:focused {
+    -fx-border-color: -warna-aksen;
+}
+
+/* 7. Pseudo-class buatan sendiri, diaktifkan dari kode Java */
+.text-field:salah {
+    -fx-border-color: -warna-bahaya;
+}
+
+.pesan {
+    -fx-text-fill: -warna-aksen;
+}
+
+.pesan:salah {
+    -fx-text-fill: -warna-bahaya;
+}
