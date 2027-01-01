@@ -2,7 +2,7 @@
 
 EcoCycle adalah project pembelajaran Java yang dikembangkan secara bertahap untuk menerapkan materi mata kuliah Pemrograman Berorientasi Objek (PBO). Studi kasusnya adalah bank sampah: nasabah menyetor sampah, petugas menimbang dan mencatatnya, lalu nilainya masuk ke saldo nasabah.
 
-Project ini dimulai dari program terminal sederhana pada Pertemuan 3 dan berkembang menjadi aplikasi desktop dengan database pada Pertemuan 14.
+Project ini dimulai dari program terminal sederhana pada Pertemuan 3 dan menjadi aplikasi desktop pada Pertemuan 13. Pada Pertemuan 14, datanya disimpan di dalam database.
 
 ## 🎯 Tujuan Project
 
@@ -28,10 +28,10 @@ Setiap folder berisi versi EcoCycle yang dapat dijalankan sendiri. Materi dari p
 | [10](./pertemuan_10/) | Polymorphism | Berbagai jenis setoran diolah melalui satu tipe | ✅ |
 | [11](./pertemuan_11/) | Exception Handling | Kesalahan input ditangani tanpa menghentikan program | ✅ |
 | [12](./pertemuan_12/) | Java Collections Framework | Data nasabah, katalog, antrean, dan riwayat setoran | ✅ |
-| 13 | Java GUI (Swing) | - | ⏳ |
-| [14](./pertemuan_14/) | JavaFX dan PostgreSQL | Aplikasi desktop dengan penyimpanan permanen | ✅ |
+| [13](./pertemuan_13/) | Java GUI (Swing) | Aplikasi desktop dengan form, tabel, dan grafik | ✅ |
+| [14](./pertemuan_14/) | JavaFX dan PostgreSQL | Tampilan JavaFX dan penyimpanan permanen | ✅ |
 
-**Keterangan:** ✅ selesai, ⏳ belum dikerjakan.
+**Keterangan:** ✅ selesai.
 
 ## 🌱 Fitur pada Versi Terbaru
 
@@ -52,6 +52,7 @@ Versi [Pertemuan 14](./pertemuan_14/) mencakup:
 | Java JDK 25 | Semua pertemuan |
 | Visual Studio Code | Semua pertemuan |
 | Git dan GitHub | Semua pertemuan |
+| Java Swing | Pertemuan 13 |
 | Apache Maven dan JavaFX 25 | Pertemuan 14 |
 | PostgreSQL | Pertemuan 14 |
 
@@ -64,6 +65,13 @@ Semua perintah dijalankan dari direktori utama repository.
 ```powershell
 javac -d out src/project_ecocycle/pertemuan_12/*.java
 java -cp out project_ecocycle.pertemuan_12.EcoCycle
+```
+
+**Pertemuan 13** merupakan aplikasi desktop yang terdiri dari beberapa package:
+
+```powershell
+javac -d out -sourcepath src src/project_ecocycle/pertemuan_13/EcoCycle.java
+java -cp out project_ecocycle.pertemuan_13.EcoCycle
 ```
 
 **Pertemuan 14** merupakan project Maven dan memerlukan PostgreSQL:
@@ -89,6 +97,13 @@ project_ecocycle/
 ├── pertemuan_10/
 ├── pertemuan_11/
 ├── pertemuan_12/
+├── pertemuan_13/
+│   ├── model/
+│   ├── data/
+│   ├── tampilan/
+│   ├── gaya/
+│   ├── EcoCycle.java
+│   └── README.md
 ├── pertemuan_14/
 │   ├── src/main/
 │   │   ├── java/

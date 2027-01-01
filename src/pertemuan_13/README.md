@@ -362,6 +362,8 @@ Contoh Student Management GUI menjadi latihan integrasi yang memperlihatkan pene
 
 Dengan menyelesaikan pertemuan ini, mahasiswa diharapkan memiliki dasar untuk mengembangkan aplikasi Java berbasis GUI yang lebih interaktif dan terstruktur.
 
+Tahap berikutnya adalah [EcoCycle Pertemuan 13](../project_ecocycle/pertemuan_13/README.md), yaitu project yang menerapkan Java Swing pada aplikasi bank sampah.
+
 ---
 
 **Mata Kuliah:** Pemrograman Berorientasi Objek  

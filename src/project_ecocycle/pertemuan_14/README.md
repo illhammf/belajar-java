@@ -2,20 +2,21 @@
 
 ## 📌 Deskripsi
 
-Pada Pertemuan 14, EcoCycle berubah dari program terminal menjadi **aplikasi desktop** dengan tampilan JavaFX. Datanya disimpan di database **PostgreSQL**, sehingga tidak hilang ketika aplikasi ditutup.
+Pada Pertemuan 14, aplikasi desktop EcoCycle dibuat ulang dengan **JavaFX**. Datanya disimpan di database **PostgreSQL**, sehingga tidak hilang ketika aplikasi ditutup.
 
 Aplikasi ini dibuat untuk petugas bank sampah. Petugas menimbang sampah, mencatat setoran, memproses antrean daur ulang, mengatur penjemputan, serta mencairkan saldo nasabah.
 
-Perubahan dari versi Pertemuan 12:
+Perubahan dari versi [Pertemuan 13](../pertemuan_13/README.md):
 
-| Bagian | Pertemuan 12 | Pertemuan 14 |
+| Bagian | Pertemuan 13 | Pertemuan 14 |
 |---|---|---|
-| Tampilan | Menu teks di terminal | Jendela JavaFX dengan 8 halaman |
-| Penyimpanan | Collection di memori, hilang saat program ditutup | Tabel PostgreSQL, tersimpan permanen |
-| Katalog sampah | Ditulis di dalam kode | Dapat ditambah dan diubah dari aplikasi |
-| Saldo nasabah | Belum ada | Ada, lengkap dengan penarikan dan riwayat |
-| Penjemputan dan laporan | Belum ada | Ada, termasuk grafik dan ekspor CSV |
-| Susunan kode | Semua class dalam satu folder | Dipisah menjadi beberapa package sesuai tugasnya |
+| Tampilan | Java Swing, disusun di dalam kode Java | JavaFX, disusun dengan FXML dan CSS |
+| Penyimpanan | Collection di memori, hilang saat aplikasi ditutup | Tabel PostgreSQL, tersimpan permanen |
+| Aturan bank sampah | Satu class `BankSampah` | Dipisah menjadi beberapa class di package `service` |
+| Pengambilan data | Dicari dan dijumlahkan dengan perulangan | Dikerjakan PostgreSQL melalui perintah SQL |
+| Berat dan uang | `double` dan `long` | `BigDecimal` |
+| Kesalahan | `IllegalArgumentException` | `ValidasiException` dan `DatabaseException` |
+| Cara menjalankan | `javac` dan `java` | Apache Maven |
 
 ## 🎯 Tujuan Pembelajaran
 

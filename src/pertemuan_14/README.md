@@ -382,7 +382,7 @@ Tutup jendela aplikasi untuk mengakhiri program dan kembali ke terminal.
 - [Situs resmi Apache Maven](https://maven.apache.org/)
 - `Week 14 -  Class Presentation and Cource Review.pdf`
 
-Slide Sesi 14 membahas presentasi project akhir dan review materi perkuliahan. Materi JavaFX pada folder ini disusun sebagai lanjutan Java GUI dan persiapan untuk mengembangkan EcoCycle menjadi aplikasi desktop.
+Slide Sesi 14 membahas presentasi project akhir dan review materi perkuliahan. Materi JavaFX pada folder ini disusun sebagai lanjutan Java GUI dan persiapan untuk mengembangkan EcoCycle dengan JavaFX.
 
 ## 📝 Kesimpulan
 

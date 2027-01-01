@@ -78,7 +78,7 @@ Sebagai contoh, ketika project memasuki Pertemuan 05, implementasinya sudah menc
 
 Dengan pendekatan ini, setiap folder pertemuan merepresentasikan perkembangan project dari waktu ke waktu.
 
-Pertemuan 03 hingga 12 berupa program terminal. Pada Pertemuan 14, EcoCycle menjadi aplikasi desktop JavaFX yang menyimpan datanya di PostgreSQL.
+Pertemuan 03 hingga 12 berupa program terminal. Pada Pertemuan 13, EcoCycle menjadi aplikasi desktop Java Swing. Pada Pertemuan 14, tampilannya dikembangkan dengan JavaFX dan datanya disimpan di PostgreSQL.
 
 ### Tujuan Pengembangan
 
@@ -105,13 +105,12 @@ Berikut merupakan tahapan pengembangan EcoCycle berdasarkan materi perkuliahan y
 | [10](src/project_ecocycle/pertemuan_10/) | Pengembangan Sistem EcoCycle | Seluruh materi sebelumnya + Polymorphism | ✅ |
 | [11](src/project_ecocycle/pertemuan_11/) | Pengembangan Validasi dan Penanganan Kesalahan | Seluruh materi sebelumnya + Exception Handling | ✅ |
 | [12](src/project_ecocycle/pertemuan_12/) | Pengelolaan Data Nasabah, Katalog Sampah, dan Setoran | Seluruh materi sebelumnya + Standard Template Library (Java Collections Framework) | ✅ |
-| 13 | - | Materi Pertemuan 01–13 | ⏳ |
-| [14](src/project_ecocycle/pertemuan_14/) | Aplikasi Desktop EcoCycle | Seluruh materi sebelumnya + JavaFX GUI dan database PostgreSQL | ✅ |
+| [13](src/project_ecocycle/pertemuan_13/) | Aplikasi Desktop dengan Java Swing | Seluruh materi sebelumnya + Java GUI (Swing) | ✅ |
+| [14](src/project_ecocycle/pertemuan_14/) | Aplikasi Desktop dengan JavaFX dan Database | Seluruh materi sebelumnya + JavaFX GUI dan database PostgreSQL | ✅ |
 
 **Keterangan status:**
 
 - ✅ Selesai — Implementasi project pada tahap tersebut telah dikerjakan.
-- ⏳ Belum dikerjakan — Menunggu pengembangan sesuai materi berikutnya.
 
 > Setiap versi EcoCycle merupakan pengembangan kumulatif. Materi sebelumnya tetap menjadi bagian dari implementasi, sedangkan materi baru digunakan untuk memperluas dan menyempurnakan kemampuan project.
 
@@ -268,6 +267,7 @@ Belajar Java/
 │       ├── pertemuan_10/
 │       ├── pertemuan_11/
 │       ├── pertemuan_12/
+│       ├── pertemuan_13/
 │       ├── pertemuan_14/
 │       └── README.md
 │
@@ -302,6 +302,8 @@ Direktori khusus untuk menyimpan source code pengembangan project EcoCycle.
 Setiap folder `pertemuan_xx/` merupakan versi pengembangan project berdasarkan materi perkuliahan yang telah diselesaikan sampai pertemuan tersebut.
 
 Dengan struktur ini, setiap tahap pengembangan dapat dipelajari secara terpisah tanpa mengubah implementasi dari pertemuan sebelumnya.
+
+EcoCycle Pertemuan 13 terdiri dari beberapa package. Perintah untuk menjalankannya dijelaskan di [README EcoCycle 13](src/project_ecocycle/pertemuan_13/README.md).
 
 EcoCycle Pertemuan 14 merupakan project Maven tersendiri, sehingga dijalankan dari foldernya dengan perintah `mvn javafx:run`.
 
