@@ -636,7 +636,7 @@ Setoran Budi Santoso dihapus. Jumlah setoran menjadi 3 dengan total nilai Rp42.0
 
 Data pada contoh ini hanya tersimpan selama aplikasi berjalan. Setelah aplikasi ditutup, data kembali ke contoh awal.
 
-Pada materi berikutnya, **06 — Dialog dan Alert**, aplikasi akan menampilkan pesan dan meminta konfirmasi pengguna melalui jendela dialog.
+Pada materi berikutnya, [06 — Dialog dan Alert](../_06_dialog_alert/README.md), aplikasi akan menampilkan pesan dan meminta konfirmasi pengguna melalui jendela dialog.
 
 Materi sebelumnya: [04 — Event Handling](../_04_event_handling/README.md).
 
