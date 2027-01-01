@@ -22,3 +22,6 @@ hs_err_pid*.log
 
 # Abaikan hasil build Maven
 target/
+
+# Abaikan pengaturan koneksi database karena berisi password
+database.properties
