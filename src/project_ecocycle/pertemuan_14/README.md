@@ -44,6 +44,8 @@ JavaFX dan driver PostgreSQL diunduh otomatis oleh Maven berdasarkan `pom.xml`. 
 
 ## 🐘 Kapan Harus Membuka PostgreSQL?
 
+> Bagian kode yang menghubungkan aplikasi ke database dibahas di [Menghubungkan EcoCycle ke PostgreSQL](src/main/java/database/README.md).
+
 PostgreSQL terdiri dari dua bagian yang sering dianggap sama:
 
 - **Server PostgreSQL** menyimpan data dan melayani aplikasi. Di Windows, server ini berjalan sebagai *service* yang biasanya menyala otomatis bersama komputer. Server tidak memiliki jendela.
@@ -64,6 +66,8 @@ Tabel tidak perlu dibuat sendiri. Ketika berhasil terhubung, aplikasi menjalanka
 2. Buka **Servers**, lalu **PostgreSQL 17**. Masukkan password yang dibuat ketika memasang PostgreSQL.
 3. Klik kanan **Databases**, pilih **Create**, lalu **Database...**
 4. Isi kolom **Database** dengan `ecocycle`, lalu klik **Save**.
+
+![Membuat database ecocycle di pgAdmin](screenshot/00-BuatDB.png)
 
 Langkah ini juga dapat dilakukan dari aplikasi. Jika database belum ada, tombol **Buat database** muncul di halaman koneksi.
 
@@ -87,7 +91,12 @@ Saat pertama kali dibuka:
 
 1. Isi **Password** di halaman koneksi. Isian lain sudah sesuai dengan pengaturan bawaan PostgreSQL.
 2. Klik **Hubungkan**. Jika muncul pesan bahwa database belum ada, klik **Buat database**.
-3. Di halaman Beranda, klik **Isi data contoh** untuk mencoba aplikasi dengan 6 nasabah dan 21 setoran. Tombol ini hanya muncul selama belum ada nasabah.
+
+   ![Halaman koneksi ke PostgreSQL](screenshot/01-Koneksi.png)
+
+3. Halaman Beranda terbuka dalam keadaan kosong. Mulailah dengan menambah nasabah sendiri, atau klik **Isi data contoh** untuk mencoba aplikasi dengan 6 nasabah dan 21 setoran. Tombol ini hanya muncul selama belum ada nasabah.
+
+   ![Beranda sebelum ada nasabah](screenshot/02-Beranda.png)
 
 Jika **Ingat password di komputer ini** dicentang, aplikasi langsung terhubung ketika dibuka kembali.
 
@@ -107,7 +116,65 @@ Jika **Ingat password di komputer ini** dicentang, aplikasi langsung terhubung k
 | Harga sampah | Mengelola jenis sampah dan harga per kilogram |
 | Laporan | Merangkum setoran menurut periode dan mengekspornya ke CSV |
 
-Mode gelap dapat diaktifkan dari bagian bawah menu. Pilihan nasabah dan jenis sampah juga dapat dicari dengan mengetik huruf awalnya, misalnya `si` untuk Siti Aminah.
+Pilihan nasabah dan jenis sampah dapat dicari dengan mengetik huruf awalnya, misalnya `il` untuk Ilham Firmansyah.
+
+## 📸 Contoh Pemakaian
+
+Contoh berikut dimulai dari database kosong: satu nasabah didaftarkan, lalu menyetor 6 kg kertas HVS.
+
+### 1. Menambah Nasabah
+
+Nama wajib diisi, sedangkan nomor HP dan alamat boleh kosong.
+
+![Mengisi form tambah nasabah](screenshot/03-TambahNasabah.png)
+
+### 2. Mencatat Setoran
+
+Setoran 6 kg dengan harga Rp2.500 per kilogram menghasilkan nilai Rp15.000. Statusnya **Menunggu** karena belum didaur ulang.
+
+![Setoran pertama tercatat di tabel](screenshot/04-Setoran.png)
+
+### 3. Memproses Antrean Daur Ulang
+
+Setoran tersebut masuk antrean. Langkah daur ulangnya menyesuaikan kategori sampah, dalam contoh ini kertas.
+
+![Antrean daur ulang beserta langkahnya](screenshot/05-Antrean.png)
+
+### 4. Menjadwalkan Penjemputan
+
+Alamat terisi otomatis dari data nasabah dan masih dapat diubah.
+
+![Jadwal penjemputan nasabah](screenshot/06-Penjemputan.png)
+
+### 5. Melihat Data Nasabah
+
+Jumlah setoran dan saldo nasabah diperbarui dari setoran yang sudah dicatat.
+
+![Data nasabah beserta saldonya](screenshot/07-Nasabah.png)
+
+### 6. Melihat Saldo
+
+Setiap uang masuk dan keluar memiliki baris riwayat. Penarikan dilakukan melalui form di sebelah kiri.
+
+![Saldo dan riwayat transaksi nasabah](screenshot/08-Saldo.png)
+
+### 7. Mengatur Harga Sampah
+
+Katalog berisi 18 jenis sampah yang dibuat oleh `schema.sql`.
+
+![Katalog harga sampah](screenshot/09-HargaSampah.png)
+
+### 8. Membuka Laporan
+
+Laporan merangkum setoran pada periode yang dipilih. Tombol **Ekspor CSV** menyimpannya sebagai file yang dapat dibuka di Excel.
+
+![Laporan setoran enam bulan terakhir](screenshot/10-Laporan.png)
+
+### 9. Mengaktifkan Mode Gelap
+
+Mode gelap diaktifkan dari bagian bawah menu. Beranda kini menampilkan setoran dan penjemputan yang sudah dicatat.
+
+![Beranda dalam mode gelap](screenshot/11-ModeGelap.png)
 
 ## 📂 Struktur Project
 
@@ -115,13 +182,14 @@ Mode gelap dapat diaktifkan dari bagian bawah menu. Pilihan nasabah dan jenis sa
 pertemuan_14/
 ├── pom.xml                      Library dan class utama
 ├── README.md
+├── screenshot/                  Gambar untuk README
 └── src/main/
     ├── java/
     │   ├── app/                 Class utama yang membuka jendela
     │   ├── controller/          Mengatur setiap halaman
     │   ├── service/             Aturan bank sampah
     │   ├── repository/          Perintah SQL
-    │   ├── database/            Koneksi dan transaksi PostgreSQL
+    │   ├── database/            Koneksi dan transaksi PostgreSQL, beserta README-nya
     │   ├── model/               Data: nasabah, setoran, penjemputan, dan lainnya
     │   ├── exception/           Exception buatan sendiri
     │   └── util/                Format angka, tabel, tema, dan pekerjaan latar
@@ -151,6 +219,10 @@ Contohnya ketika petugas menarik saldo:
 4. Hasilnya dikembalikan ke controller, lalu tabel riwayat diperbarui.
 
 Pemisahan ini membuat kode mudah dicari. Masalah pada SQL dicari di `repository`, sedangkan perubahan aturan cukup dilakukan di `service`.
+
+### Koneksi ke PostgreSQL
+
+Koneksi hanya dibuka oleh `Database.java`, lalu dipinjamkan ke repository. Bagian kode dan urutannya dijelaskan di [README package database](src/main/java/database/README.md).
 
 ### Transaksi Database
 
@@ -343,9 +415,9 @@ Skenario berikut memakai data contoh yang baru diisi:
 | 2 | Menghubungkan ke nama database yang belum ada | Tombol **Buat database** muncul. |
 | 3 | Mengisi berat `12,75` untuk Botol PET jenis Bening | Timbangan menampilkan nilai Rp63.750. |
 | 4 | Mengisi berat dengan huruf | Setoran ditolak dan muncul petunjuk pengisian. |
-| 5 | Menambah nasabah bernama `budi santoso` | Ditolak karena nama tersebut sudah terdaftar. |
-| 6 | Menghapus Budi Santoso | Ditolak karena masih memiliki setoran. |
-| 7 | Membuka antrean daur ulang | Budi Santoso berada di giliran pertama. |
+| 5 | Menambah nasabah bernama `ilham firmansyah` | Ditolak karena nama tersebut sudah terdaftar. |
+| 6 | Menghapus Ilham Firmansyah | Ditolak karena masih memiliki setoran. |
+| 7 | Membuka antrean daur ulang | Ilham Firmansyah berada di giliran pertama. |
 | 8 | Menandai setoran pertama selesai | Maya Sari menjadi giliran berikutnya. |
 | 9 | Menarik saldo melebihi jumlahnya | Ditolak dan saldo saat ini ditampilkan. |
 | 10 | Mengubah harga di katalog | Nilai setoran lama tidak berubah. |

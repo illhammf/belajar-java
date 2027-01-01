@@ -73,7 +73,7 @@ cd src/project_ecocycle/pertemuan_14
 mvn javafx:run
 ```
 
-Persiapan database dijelaskan di [README Pertemuan 14](./pertemuan_14/README.md).
+Persiapan database dijelaskan di [README Pertemuan 14](./pertemuan_14/README.md). Bagian kode yang menghubungkannya dijelaskan di [README koneksi PostgreSQL](./pertemuan_14/src/main/java/database/README.md).
 
 ## 🗂️ Struktur Folder
 
