@@ -122,7 +122,7 @@ Java tidak mendukung pewarisan langsung dari beberapa class sekaligus. Namun, im
 
 ## Contoh Implementasi Materi
 
-Seluruh contoh program disimpan dalam folder `materi/contoh/`.
+Seluruh contoh program disimpan dalam folder `materi/contoh/`. Urutan belajar, penjelasan `super(...)`, dan perintah untuk menjalankan semuanya tersedia di [README Materi](./materi/README.md).
 
 | No. | Materi | Folder |
 |---|---|---|
@@ -137,7 +137,7 @@ Seluruh contoh program disimpan dalam folder `materi/contoh/`.
 
 Mempelajari pewarisan sederhana dari satu superclass ke satu subclass.
 
-Studi kasus menggunakan class `Hewan` sebagai superclass dan `Kucing` sebagai subclass.
+Studi kasus menggunakan class `Kendaraan` sebagai superclass dan `Mobil` sebagai subclass.
 
 Konsep yang dipelajari:
 - `extends`
@@ -290,10 +290,11 @@ pertemuan_09/
 ├── README.md
 │
 ├── materi/
+│   ├── README.md
 │   └── contoh/
 │       ├── single_inheritance/
-│       │   ├── Hewan.java
-│       │   ├── Kucing.java
+│       │   ├── Kendaraan.java
+│       │   ├── Mobil.java
 │       │   └── DemoSingleInheritance.java
 │       │
 │       ├── multilevel_inheritance/
