@@ -567,7 +567,7 @@ CSS memisahkan tampilan dari kode program. Java menentukan komponen dan perilaku
 
 Dengan style class dan variabel, tampilan seluruh aplikasi dapat diubah dari satu file tanpa menyentuh kode Java.
 
-Pada materi berikutnya, **08 — FXML**, susunan komponen juga akan dipisahkan dari kode Java.
+Pada materi berikutnya, [08 — FXML](../_08_fxml/README.md), susunan komponen juga akan dipisahkan dari kode Java.
 
 Materi sebelumnya: [06 — Dialog dan Alert](../_06_dialog_alert/README.md).
 
