@@ -35,7 +35,7 @@ Setelah mempelajari contoh ini, mahasiswa diharapkan mampu:
 ## 📂 Struktur Folder
 
 ```text
-event_handling/
+_04_event_handling/
 ├── EventHandlingDemo.java
 ├── 01-ValidasiInput.png
 ├── 02-SetoranTercatat.png
@@ -160,7 +160,7 @@ buttonSimpan.setOnAction(event -> {
 File: `EventHandlingDemo.java`
 
 ```java
-package event_handling;
+package _04_event_handling;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -469,7 +469,7 @@ cd src/pertemuan_14
 Jalankan program:
 
 ```powershell
-mvn javafx:run "-Dmain.class=event_handling.EventHandlingDemo"
+mvn javafx:run "-Dmain.class=_04_event_handling.EventHandlingDemo"
 ```
 
 ## 📸 Hasil Program
@@ -506,9 +506,9 @@ Setelah baris `KeyEvent`, riwayat juga mencatat perubahan jenis menjadi Kertas d
 
 Event handling membuat tampilan JavaFX dapat merespons pengguna. `ActionEvent` digunakan untuk aksi utama, `MouseEvent` dan `KeyEvent` untuk interaksi mouse dan keyboard, sedangkan `ChangeListener` untuk memantau perubahan nilai.
 
-Setoran pada contoh ini hanya ditampilkan sebagai pesan dan belum disimpan. Pada materi berikutnya, **05 — TableView**, data setoran akan dikumpulkan dan ditampilkan dalam tabel.
+Setoran pada contoh ini hanya ditampilkan sebagai pesan dan belum disimpan. Pada materi berikutnya, [05 — TableView](../_05_tableview/README.md), data setoran akan dikumpulkan dan ditampilkan dalam tabel.
 
-Materi sebelumnya: [03 — Layout Panes](../layout_panes/README.md).
+Materi sebelumnya: [03 — Layout Panes](../_03_layout_panes/README.md).
 
 ---
 

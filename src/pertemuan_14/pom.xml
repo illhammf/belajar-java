@@ -19,7 +19,7 @@
         <javafx.version>25</javafx.version>
 
         <!-- Contoh yang dijalankan oleh mvn javafx:run. Contoh lain dipilih dengan "-Dmain.class=package.NamaClass" -->
-        <main.class>hello_javafx.HelloJavaFX</main.class>
+        <main.class>_01_hello_javafx.HelloJavaFX</main.class>
     </properties>
 
     <dependencies>

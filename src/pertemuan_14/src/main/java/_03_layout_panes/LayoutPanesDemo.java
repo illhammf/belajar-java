@@ -1,4 +1,4 @@
-package layout_panes;
+package _03_layout_panes;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;

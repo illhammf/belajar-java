@@ -1,4 +1,4 @@
-package tableview;
+package _05_tableview;
 
 // Satu objek SetoranSampah mewakili satu baris pada tabel
 public class SetoranSampah {

@@ -36,7 +36,7 @@ Jika JDK atau Maven belum terpasang, ikuti terlebih dahulu panduan [Persiapan da
 ## 📂 Struktur Folder
 
 ```text
-hello_javafx/
+_01_hello_javafx/
 ├── HelloJavaFX.java
 ├── HelloJavaFX.png
 └── README.md
@@ -124,7 +124,7 @@ Pada Pertemuan 13, jendela aplikasi dibuat menggunakan Java Swing. Berikut padan
 File: `HelloJavaFX.java`
 
 ```java
-package hello_javafx;
+package _01_hello_javafx;
 
 import javafx.application.Application;
 import javafx.geometry.Pos;
@@ -293,7 +293,7 @@ Maven akan mengompilasi kode, lalu membuka aplikasi. Saat pertama kali dijalanka
 
 Setiap aplikasi JavaFX dimulai dari class yang mewarisi `Application`. Tampilan dibuat di dalam method `start()` dengan urutan: membuat komponen, menyusunnya ke dalam layout, memasukkan layout ke `Scene`, lalu menampilkannya melalui `Stage`.
 
-Pola ini akan terus digunakan pada materi berikutnya, yaitu [02 — JavaFX Controls](../javafx_controls/README.md).
+Pola ini akan terus digunakan pada materi berikutnya, yaitu [02 — JavaFX Controls](../_02_javafx_controls/README.md).
 
 ---
 

@@ -1,4 +1,4 @@
-package event_handling;
+package _04_event_handling;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;

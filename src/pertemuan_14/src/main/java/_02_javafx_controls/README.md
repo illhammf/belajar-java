@@ -36,7 +36,7 @@ Setelah mempelajari contoh ini, mahasiswa diharapkan mampu:
 ## 📂 Struktur Folder
 
 ```text
-javafx_controls/
+_02_javafx_controls/
 ├── JavaFXControlsDemo.java
 ├── 01-FormNasabah.png
 ├── 02-DataNasabah.png
@@ -178,7 +178,7 @@ Setiap control memiliki cara membaca nilai yang berbeda:
 File: `JavaFXControlsDemo.java`
 
 ```java
-package javafx_controls;
+package _02_javafx_controls;
 
 import java.time.LocalDate; // Tipe data tanggal yang dipakai DatePicker
 
@@ -416,7 +416,7 @@ cd src/pertemuan_14
 Jalankan program:
 
 ```powershell
-mvn javafx:run "-Dmain.class=javafx_controls.JavaFXControlsDemo"
+mvn javafx:run "-Dmain.class=_02_javafx_controls.JavaFXControlsDemo"
 ```
 
 Bagian `-Dmain.class` menentukan contoh yang dijalankan. Tanda kutip diperlukan agar perintah terbaca dengan benar di PowerShell.
@@ -447,9 +447,9 @@ Perhatikan bagian tanggal: `DatePicker` menampilkan `31/12/2026`, sedangkan hasi
 
 JavaFX menyediakan control sesuai jenis input yang dibutuhkan: teks, pilihan tunggal, pilihan ganda, dropdown, dan tanggal. Memilih control yang tepat membantu mengurangi kesalahan input.
 
-Form pada contoh ini belum memeriksa input yang kosong. Validasi akan dipelajari pada materi Event Handling. Sebelum itu, materi berikutnya adalah [03 — Layout Panes](../layout_panes/README.md), yaitu cara menyusun komponen di dalam jendela.
+Form pada contoh ini belum memeriksa input yang kosong. Validasi akan dipelajari pada materi Event Handling. Sebelum itu, materi berikutnya adalah [03 — Layout Panes](../_03_layout_panes/README.md), yaitu cara menyusun komponen di dalam jendela.
 
-Materi sebelumnya: [01 — Hello JavaFX](../hello_javafx/README.md).
+Materi sebelumnya: [01 — Hello JavaFX](../_01_hello_javafx/README.md).
 
 ---
 

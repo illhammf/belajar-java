@@ -39,7 +39,7 @@ Setelah mempelajari contoh ini, mahasiswa diharapkan mampu:
 ## 📂 Struktur Folder
 
 ```text
-layout_panes/
+_03_layout_panes/
 ├── LayoutPanesDemo.java
 ├── 01-LayoutPanes.png
 ├── 02-FlowPane.png
@@ -186,7 +186,7 @@ Di Swing, layout dipasang pada panel, misalnya `new JPanel(new FlowLayout())`. D
 File: `LayoutPanesDemo.java`
 
 ```java
-package layout_panes;
+package _03_layout_panes;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -407,7 +407,7 @@ cd src/pertemuan_14
 Jalankan program:
 
 ```powershell
-mvn javafx:run "-Dmain.class=layout_panes.LayoutPanesDemo"
+mvn javafx:run "-Dmain.class=_03_layout_panes.LayoutPanesDemo"
 ```
 
 Setelah aplikasi terbuka, coba perbesar dan perkecil jendelanya untuk melihat perubahan setiap layout.
@@ -440,9 +440,9 @@ Setiap layout pane memiliki cara menyusun yang berbeda, sehingga pemilihannya be
 
 Dengan menggabungkan beberapa layout, tampilan dapat mengikuti perubahan ukuran jendela tanpa menghitung posisi secara manual.
 
-Materi berikutnya adalah [04 — Event Handling](../event_handling/README.md), yaitu cara membuat komponen merespons tindakan pengguna.
+Materi berikutnya adalah [04 — Event Handling](../_04_event_handling/README.md), yaitu cara membuat komponen merespons tindakan pengguna.
 
-Materi sebelumnya: [02 — JavaFX Controls](../javafx_controls/README.md).
+Materi sebelumnya: [02 — JavaFX Controls](../_02_javafx_controls/README.md).
 
 ---
 
