@@ -1,0 +1,386 @@
+# EcoCycle — Pertemuan 14: Aplikasi Desktop JavaFX dan PostgreSQL
+
+## 📌 Deskripsi
+
+Pada Pertemuan 14, EcoCycle berubah dari program terminal menjadi **aplikasi desktop** dengan tampilan JavaFX. Datanya disimpan di database **PostgreSQL**, sehingga tidak hilang ketika aplikasi ditutup.
+
+Aplikasi ini dibuat untuk petugas bank sampah. Petugas menimbang sampah, mencatat setoran, memproses antrean daur ulang, mengatur penjemputan, serta mencairkan saldo nasabah.
+
+Perubahan dari versi Pertemuan 12:
+
+| Bagian | Pertemuan 12 | Pertemuan 14 |
+|---|---|---|
+| Tampilan | Menu teks di terminal | Jendela JavaFX dengan 8 halaman |
+| Penyimpanan | Collection di memori, hilang saat program ditutup | Tabel PostgreSQL, tersimpan permanen |
+| Katalog sampah | Ditulis di dalam kode | Dapat ditambah dan diubah dari aplikasi |
+| Saldo nasabah | Belum ada | Ada, lengkap dengan penarikan dan riwayat |
+| Penjemputan dan laporan | Belum ada | Ada, termasuk grafik dan ekspor CSV |
+| Susunan kode | Semua class dalam satu folder | Dipisah menjadi beberapa package sesuai tugasnya |
+
+## 🎯 Tujuan Pembelajaran
+
+Setelah mempelajari project ini, diharapkan mahasiswa mampu:
+
+1. Membangun aplikasi desktop dengan JavaFX, FXML, dan CSS.
+2. Menghubungkan Java dengan PostgreSQL menggunakan JDBC.
+3. Merancang tabel, relasi, dan view untuk sebuah studi kasus.
+4. Memisahkan tampilan, aturan, dan perintah SQL ke dalam class yang berbeda.
+5. Menggunakan transaksi agar data tidak tersimpan setengah jadi.
+6. Menjalankan pekerjaan database tanpa membuat jendela macet.
+7. Menerapkan materi OOP sebelumnya di dalam aplikasi yang lebih besar.
+
+## 🛠️ Teknologi
+
+| Komponen | Keterangan |
+|---|---|
+| Java JDK 25 | Bahasa pemrograman |
+| JavaFX 25 | Tampilan aplikasi: FXML, CSS, TableView, dan BarChart |
+| PostgreSQL | Database, diuji dengan versi 17 |
+| JDBC | Cara Java berkomunikasi dengan database |
+| Apache Maven | Mengunduh library dan menjalankan aplikasi |
+| pgAdmin 4 | Aplikasi untuk membuat database dan melihat isinya, ikut terpasang bersama PostgreSQL |
+
+JavaFX dan driver PostgreSQL diunduh otomatis oleh Maven berdasarkan `pom.xml`. Panduan memasang Maven tersedia di [Instalasi Apache Maven dan JavaFX](../../pertemuan_14/00_instalasi/README.md).
+
+## 🐘 Kapan Harus Membuka PostgreSQL?
+
+PostgreSQL terdiri dari dua bagian yang sering dianggap sama:
+
+- **Server PostgreSQL** menyimpan data dan melayani aplikasi. Di Windows, server ini berjalan sebagai *service* yang biasanya menyala otomatis bersama komputer. Server tidak memiliki jendela.
+- **pgAdmin** adalah aplikasi untuk mengelola dan melihat isi database. EcoCycle tetap berjalan walaupun pgAdmin tidak dibuka.
+
+| Waktu | Perlu membuka pgAdmin? | Yang dilakukan |
+|---|---|---|
+| Pertama kali memakai EcoCycle | Ya, satu kali | Membuat database kosong bernama `ecocycle` |
+| Menjalankan EcoCycle sehari-hari | Tidak | Langsung jalankan aplikasinya |
+| Ingin melihat isi tabel | Ya | Membuka tabel atau menjalankan query |
+| Ingin mengulang dari data kosong | Ya | Menghapus database, lalu membuatnya lagi |
+
+Tabel tidak perlu dibuat sendiri. Ketika berhasil terhubung, aplikasi menjalankan [`schema.sql`](src/main/resources/database/schema.sql) yang membuat seluruh tabel, view, dan katalog harga.
+
+### Membuat Database di pgAdmin
+
+1. Buka **pgAdmin 4** dari menu Start.
+2. Buka **Servers**, lalu **PostgreSQL 17**. Masukkan password yang dibuat ketika memasang PostgreSQL.
+3. Klik kanan **Databases**, pilih **Create**, lalu **Database...**
+4. Isi kolom **Database** dengan `ecocycle`, lalu klik **Save**.
+
+Langkah ini juga dapat dilakukan dari aplikasi. Jika database belum ada, tombol **Buat database** muncul di halaman koneksi.
+
+## ▶️ Cara Menjalankan
+
+Periksa dulu apakah Java dan Maven sudah terpasang:
+
+```powershell
+java -version
+mvn -version
+```
+
+Masuk ke folder project dari direktori utama repository, lalu jalankan:
+
+```powershell
+cd src/project_ecocycle/pertemuan_14
+mvn javafx:run
+```
+
+Saat pertama kali dibuka:
+
+1. Isi **Password** di halaman koneksi. Isian lain sudah sesuai dengan pengaturan bawaan PostgreSQL.
+2. Klik **Hubungkan**. Jika muncul pesan bahwa database belum ada, klik **Buat database**.
+3. Di halaman Beranda, klik **Isi data contoh** untuk mencoba aplikasi dengan 6 nasabah dan 21 setoran. Tombol ini hanya muncul selama belum ada nasabah.
+
+Jika **Ingat password di komputer ini** dicentang, aplikasi langsung terhubung ketika dibuka kembali.
+
+> **Penting:** password disimpan sebagai teks biasa di file `database.properties`. File tersebut sudah didaftarkan di `.gitignore` agar tidak terunggah ke GitHub. Jangan mencentang pilihan itu di komputer umum.
+
+## 🖥️ Halaman Aplikasi
+
+| Halaman | Kegunaan |
+|---|---|
+| Koneksi | Menghubungkan aplikasi dengan PostgreSQL dan membuat database jika belum ada |
+| Beranda | Ringkasan bulan ini, grafik enam bulan, setoran terbaru, dan jadwal terdekat |
+| Setoran | Mencatat, mencari, mengubah, dan menghapus setoran. Nilainya langsung dihitung ketika berat diketik |
+| Antrean daur ulang | Memproses setoran menurut urutan masuk beserta langkah daur ulangnya |
+| Penjemputan | Menjadwalkan, mengubah, menyelesaikan, dan membatalkan penjemputan |
+| Data nasabah | Mengelola nama, nomor HP, dan alamat nasabah |
+| Saldo | Menampilkan riwayat saldo dan mencatat penarikan |
+| Harga sampah | Mengelola jenis sampah dan harga per kilogram |
+| Laporan | Merangkum setoran menurut periode dan mengekspornya ke CSV |
+
+Mode gelap dapat diaktifkan dari bagian bawah menu. Pilihan nasabah dan jenis sampah juga dapat dicari dengan mengetik huruf awalnya, misalnya `si` untuk Siti Aminah.
+
+## 📂 Struktur Project
+
+```text
+pertemuan_14/
+├── pom.xml                      Library dan class utama
+├── README.md
+└── src/main/
+    ├── java/
+    │   ├── app/                 Class utama yang membuka jendela
+    │   ├── controller/          Mengatur setiap halaman
+    │   ├── service/             Aturan bank sampah
+    │   ├── repository/          Perintah SQL
+    │   ├── database/            Koneksi dan transaksi PostgreSQL
+    │   ├── model/               Data: nasabah, setoran, penjemputan, dan lainnya
+    │   ├── exception/           Exception buatan sendiri
+    │   └── util/                Format angka, tabel, tema, dan pekerjaan latar
+    └── resources/
+        ├── css/                 Warna dan gaya tampilan
+        ├── database/            schema.sql dan data_contoh.sql
+        └── fxml/                Susunan setiap halaman
+```
+
+## 🏛️ Cara Kerja Aplikasi
+
+Setiap class memiliki satu tugas. Permintaan pengguna berjalan dari tampilan ke database melalui urutan berikut:
+
+```mermaid
+flowchart LR
+    A["FXML dan CSS<br/>tampilan"] --> B["Controller<br/>membaca form"]
+    B --> C["Service<br/>memeriksa aturan"]
+    C --> D["Repository<br/>menjalankan SQL"]
+    D --> E[("PostgreSQL")]
+```
+
+Contohnya ketika petugas menarik saldo:
+
+1. `SaldoController` membaca jumlah dari form dan meminta konfirmasi.
+2. `SaldoService` memeriksa apakah saldonya cukup.
+3. `SaldoRepository` menyimpan penarikan dengan perintah `INSERT`.
+4. Hasilnya dikembalikan ke controller, lalu tabel riwayat diperbarui.
+
+Pemisahan ini membuat kode mudah dicari. Masalah pada SQL dicari di `repository`, sedangkan perubahan aturan cukup dilakukan di `service`.
+
+### Transaksi Database
+
+Semua perintah dijalankan melalui method `jalankan()` di [`Database.java`](src/main/java/database/Database.java):
+
+```java
+T hasil = operasi.jalankan(koneksi);
+koneksi.commit();
+return hasil;
+```
+
+Jika semua perintah berhasil, perubahan disimpan dengan `commit`. Jika ada satu yang gagal, semuanya dibatalkan dengan `rollback`.
+
+### Parameter SQL
+
+Nilai dari pengguna tidak digabung langsung ke teks SQL, tetapi dikirim melalui tanda tanya (`?`):
+
+```java
+String sql = "SELECT id FROM nasabah WHERE id = ? FOR UPDATE";
+
+try (PreparedStatement perintah = koneksi.prepareStatement(sql)) {
+    perintah.setInt(1, nasabahId);
+    // ...
+}
+```
+
+Cara ini mencegah **SQL injection**, yaitu perintah SQL yang disisipkan melalui isian form.
+
+### Thread Terpisah
+
+JavaFX memakai satu thread untuk menggambar tampilan. Jika thread itu dipakai menunggu database, jendela akan macet. Karena itu, [`TugasLatar.java`](src/main/java/util/TugasLatar.java) menjalankan pekerjaan database di thread lain memakai `Task`.
+
+## 🗄️ Rancangan Database
+
+```mermaid
+erDiagram
+    nasabah ||--o{ setoran : menyetor
+    nasabah ||--o{ penarikan : menarik
+    nasabah ||--o{ penjemputan : menjadwalkan
+    jenis_sampah ||--o{ setoran : digolongkan
+
+    nasabah {
+        integer id PK
+        varchar nama
+        varchar no_hp
+        varchar alamat
+        date tanggal_daftar
+    }
+    jenis_sampah {
+        integer id PK
+        varchar kategori
+        varchar nama
+        numeric harga_per_kg
+        boolean aktif
+    }
+    setoran {
+        integer id PK
+        integer nasabah_id FK
+        integer jenis_sampah_id FK
+        numeric berat
+        numeric harga_per_kg
+        numeric nilai
+        varchar status
+        timestamp tanggal
+        timestamp tanggal_proses
+    }
+    penarikan {
+        integer id PK
+        integer nasabah_id FK
+        numeric jumlah
+        varchar keterangan
+        timestamp tanggal
+    }
+    penjemputan {
+        integer id PK
+        integer nasabah_id FK
+        date tanggal_jemput
+        time jam
+        varchar alamat
+        varchar catatan
+        varchar status
+    }
+```
+
+Hal yang perlu diperhatikan dari rancangan ini:
+
+- **Harga disalin ke tabel `setoran`.** Nilai setoran lama tidak berubah ketika harga di katalog diganti.
+- **Kolom `nilai` dihitung oleh PostgreSQL** dari berat dan harga, sehingga tidak mungkin berbeda dengan keduanya.
+- **Saldo tidak disimpan sebagai kolom.** View `v_saldo_nasabah` menghitungnya dari total setoran dikurangi total penarikan.
+- **View `v_riwayat_saldo`** menggabungkan setoran dan penarikan, lalu menghitung saldo setelah setiap transaksi.
+
+### Melihat Data di pgAdmin
+
+Buka **Databases**, **ecocycle**, **Schemas**, **public**, lalu **Tables**. Klik kanan sebuah tabel, pilih **View/Edit Data**, lalu **All Rows**.
+
+Untuk menjalankan query, klik database `ecocycle`, lalu buka **Tools** dan **Query Tool**. Contohnya:
+
+```sql
+-- Saldo setiap nasabah, dari yang terbesar
+SELECT n.nama, v.total_setoran, v.total_penarikan, v.saldo
+FROM v_saldo_nasabah v
+JOIN nasabah n ON n.id = v.nasabah_id
+ORDER BY v.saldo DESC;
+```
+
+```sql
+-- Lima setoran terbaru
+SELECT n.nama, j.nama AS jenis, s.berat, s.nilai, s.status
+FROM setoran s
+JOIN nasabah n ON n.id = s.nasabah_id
+JOIN jenis_sampah j ON j.id = s.jenis_sampah_id
+ORDER BY s.tanggal DESC
+LIMIT 5;
+```
+
+Sebaiknya ubah data melalui aplikasi, karena sebagian aturan hanya diperiksa di package `service`.
+
+## 🧩 Penerapan Materi PBO
+
+| Materi | Penerapan di EcoCycle 14 |
+|---|---|
+| Encapsulation | Atribut `private` di `Nasabah`, `JenisSampah`, dan `SetoranSampah`, dengan validasi di dalam class-nya |
+| Inheritance | `SetoranKertas` dan `SetoranPlastik` mewarisi `SetoranSampah`, sedangkan semua halaman mewarisi `HalamanController` |
+| Multilevel inheritance | `SetoranBotolPET` mewarisi `SetoranPlastik` yang mewarisi `SetoranSampah` |
+| Abstract class | `SetoranSampah` dan `HalamanController` tidak dapat dibuat objeknya secara langsung |
+| Interface | `DapatDidaurUlang` untuk langkah daur ulang dan `Repository<T>` untuk operasi tabel |
+| Polymorphism | `prosesDaurUlang()` dan `getRincian()` memberi hasil berbeda sesuai class objeknya |
+| Overloading | `muat()` di `HalamanController` dan `duaBaris()` di `KolomTabel` |
+| Exception handling | `ValidasiException` untuk kesalahan isian dan `DatabaseException` untuk masalah PostgreSQL |
+| Collections | `List` untuk isi tabel, `Queue` untuk antrean, serta `HashMap` dan `EnumMap` untuk halaman dan ringkasan kategori |
+| GUI | FXML untuk susunan, CSS untuk gaya, dan controller untuk perilaku |
+
+Hubungan class setoran:
+
+```mermaid
+classDiagram
+    DapatDidaurUlang <|.. SetoranSampah
+    SetoranSampah <|-- SetoranKertas
+    SetoranSampah <|-- SetoranPlastik
+    SetoranPlastik <|-- SetoranBotolPET
+    SetoranSampah --> Nasabah
+    SetoranSampah --> JenisSampah
+
+    class DapatDidaurUlang {
+        <<interface>>
+        prosesDaurUlang() List~String~
+    }
+    class SetoranSampah {
+        <<abstract>>
+        -BigDecimal berat
+        -BigDecimal hargaPerKg
+        +buat()$ SetoranSampah
+        +hitungNilaiSetoran() BigDecimal
+        +getRincian()* String
+    }
+```
+
+Objek setoran dibuat melalui method `SetoranSampah.buat()`. Method ini memilih subclass yang sesuai dengan kategori sampahnya:
+
+```java
+return switch (jenis.getKategori()) {
+    case KERTAS -> new SetoranKertas(id, nasabah, jenis, berat, hargaPerKg);
+    case PLASTIK -> new SetoranPlastik(id, nasabah, jenis, berat, hargaPerKg);
+    case BOTOL_PET -> new SetoranBotolPET(id, nasabah, jenis, berat, hargaPerKg);
+};
+```
+
+Berat dan uang memakai `BigDecimal`, bukan `double`, karena `double` tidak dapat menyimpan semua angka desimal dengan tepat.
+
+## 📏 Aturan yang Diterapkan
+
+1. Nama nasabah tidak boleh kembar. Huruf besar dan kecil dianggap sama.
+2. Berat setoran harus lebih dari 0 dan maksimal 10.000 kg.
+3. Setoran yang sudah selesai diproses tidak dapat diubah atau dihapus.
+4. Penarikan tidak boleh melebihi saldo.
+5. Setoran tidak dapat diubah atau dihapus jika membuat saldo nasabah menjadi minus.
+6. Penarikan yang sudah dicatat tidak dapat diubah atau dihapus.
+7. Nasabah dan jenis sampah yang sudah dipakai tidak dapat dihapus. Jenis sampah dapat dinonaktifkan.
+8. Tanggal penjemputan tidak boleh sudah lewat.
+
+Saldo bertambah sejak setoran dicatat, tanpa menunggu proses daur ulang.
+
+## 🧪 Skenario Pengujian
+
+Skenario berikut memakai data contoh yang baru diisi:
+
+| No. | Skenario | Hasil yang Diharapkan |
+|---|---|---|
+| 1 | Menghubungkan dengan password yang salah | Muncul pesan bahwa nama pengguna atau password salah. |
+| 2 | Menghubungkan ke nama database yang belum ada | Tombol **Buat database** muncul. |
+| 3 | Mengisi berat `12,75` untuk Botol PET jenis Bening | Timbangan menampilkan nilai Rp63.750. |
+| 4 | Mengisi berat dengan huruf | Setoran ditolak dan muncul petunjuk pengisian. |
+| 5 | Menambah nasabah bernama `budi santoso` | Ditolak karena nama tersebut sudah terdaftar. |
+| 6 | Menghapus Budi Santoso | Ditolak karena masih memiliki setoran. |
+| 7 | Membuka antrean daur ulang | Budi Santoso berada di giliran pertama. |
+| 8 | Menandai setoran pertama selesai | Maya Sari menjadi giliran berikutnya. |
+| 9 | Menarik saldo melebihi jumlahnya | Ditolak dan saldo saat ini ditampilkan. |
+| 10 | Mengubah harga di katalog | Nilai setoran lama tidak berubah. |
+| 11 | Mengekspor laporan ke CSV | File dapat dibuka di Excel dengan pengaturan wilayah Indonesia. |
+| 12 | Menutup lalu membuka kembali aplikasi | Seluruh data masih ada. |
+
+## 🩺 Mengatasi Masalah
+
+| Masalah | Penyebab dan solusi |
+|---|---|
+| `PostgreSQL tidak dapat dihubungi` | Service belum berjalan. Tekan Windows + R, buka `services.msc`, cari `postgresql-x64-17`, lalu pilih **Start**. Periksa juga host dan port. |
+| `Nama pengguna atau password PostgreSQL salah` | Pakai password yang sama dengan yang digunakan di pgAdmin. |
+| `Database "ecocycle" belum ada` | Klik **Buat database** atau buat melalui pgAdmin. |
+| `mvn` tidak dikenali | Maven belum terpasang atau belum masuk ke `PATH`. Ikuti panduan instalasinya. |
+| `there is no POM in this directory` | Terminal belum berada di folder `src/project_ecocycle/pertemuan_14`. |
+| `JavaFX runtime components are missing` | Aplikasi dijalankan dengan tombol Run. Gunakan `mvn javafx:run`. |
+| Muncul baris `WARNING` di terminal | Peringatan dari JavaFX pada JDK 25. Aplikasi tetap berjalan normal. |
+| Ingin mengulang dari awal | Tutup aplikasi, lalu hapus database `ecocycle` di pgAdmin. Semua data di dalamnya ikut terhapus. |
+
+## 📝 Catatan Implementasi
+
+1. Harga sampah di katalog dan seluruh data contoh hanya untuk latihan.
+2. Aplikasi belum memiliki login, sehingga semua pengguna memiliki akses yang sama.
+3. Setiap pekerjaan membuka koneksi baru, lalu menutupnya kembali. Cara ini sederhana dan cukup untuk beberapa pengguna. Aplikasi yang lebih besar biasanya memakai *connection pool*.
+4. `schema.sql` aman dijalankan berulang kali karena tabel yang sudah ada tidak dibuat ulang.
+
+## 📚 Kesimpulan
+
+EcoCycle pada Pertemuan 14 menggabungkan materi OOP dari pertemuan sebelumnya dengan JavaFX dan PostgreSQL. Class `SetoranSampah` beserta turunannya tetap menjadi inti aplikasi, sedangkan tampilan dan penyimpanannya diganti.
+
+Pemisahan antara controller, service, dan repository membuat setiap bagian dapat dipahami dan diubah tanpa membongkar bagian lainnya.
+
+---
+
+**Project:** EcoCycle  
+**Materi:** Pertemuan 14 — JavaFX dan PostgreSQL  
+**Bahasa:** Java  
+**Repository:** Belajar Java
