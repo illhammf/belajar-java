@@ -26,7 +26,7 @@
 
             <VBox spacing="6">
                 <Label text="Nama" styleClass="label-input" />
-                <TextField fx:id="fieldNama" promptText="Contoh: Budi Santoso" />
+                <TextField fx:id="fieldNama" promptText="Contoh: Ilham Firmansyah" />
             </VBox>
 
             <VBox spacing="6">
@@ -36,7 +36,7 @@
 
             <VBox spacing="6">
                 <Label text="Alamat (boleh kosong)" styleClass="label-input" />
-                <TextArea fx:id="areaAlamat" prefRowCount="3" wrapText="true" promptText="Contoh: Jl. Melati No. 12" />
+                <TextArea fx:id="areaAlamat" prefRowCount="3" wrapText="true" promptText="Contoh: Kabupaten Tangerang, Banten" />
             </VBox>
 
             <Label fx:id="labelPesan" styleClass="pesan" wrapText="true" visible="false" managed="false" />
