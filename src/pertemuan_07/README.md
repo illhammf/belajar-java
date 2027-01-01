@@ -669,7 +669,7 @@ Materi yang dipraktikkan:
 - Call Frames dengan Simple Variables melalui method `simpleVariables()`.
 - Call Frames dengan Reference Variables melalui method `referenceVariables()`.
 - Pembuatan objek `Person`.
-- Pembuatan array dan pembacaan elemen-elemennya.
+- Pembuatan array dan pembacaan elemen-elemennya. Dasar array dijelaskan di [Pertemuan 04](../pertemuan_04/README.md#7-array).
 
 Method utama dalam file ini:
 

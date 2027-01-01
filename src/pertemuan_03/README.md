@@ -569,7 +569,7 @@ Output:
 | `while` | Sebelum putaran | 0 kali | Yang diketahui hanya kondisi berhentinya |
 | `do-while` | Setelah putaran | 1 kali | Statement harus dijalankan setidaknya satu kali |
 
-Java juga memiliki bentuk `for-each` untuk membaca isi array dan collection. Contoh penggunaannya tersedia di [Pertemuan 12](../pertemuan_12/README.md).
+Java juga memiliki bentuk `for-each` untuk membaca isi array dan collection. Penjelasannya tersedia di [Pertemuan 04](../pertemuan_04/README.md#8-membaca-array-dengan-perulangan).
 
 ## 14.1 Kesalahan yang Sering Terjadi
 

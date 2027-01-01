@@ -24,7 +24,7 @@ Ikuti tahap berikut secara berurutan. Jika sudah memahami suatu tahap, langsung 
 
 | Tahap | Pertemuan | Yang Dipelajari | Setelahnya Dapat |
 |---|---|---|---|
-| 1. Dasar Java | 01–04 | Class dan object, tipe data, operator, percabangan, perulangan, dan method | Membuat program terminal sederhana |
+| 1. Dasar Java | 01–04 | Class dan object, tipe data, operator, percabangan, perulangan, method, dan array | Membuat program terminal sederhana |
 | 2. Konsep OOP | 05–10 | Encapsulation, memory management, inheritance, dan polymorphism | Menyusun program dari beberapa class yang saling berhubungan |
 | 3. Kesalahan dan kumpulan data | 11–12 | Exception handling dan Collections Framework | Menangani input yang salah dan mengelola banyak data |
 | 4. Aplikasi desktop | 13–14 | Java Swing, JavaFX, CSS, FXML, dan Maven | Membuat aplikasi dengan jendela, form, dan tabel |
@@ -284,6 +284,7 @@ Belajar Java/
 │   │
 │   ├── pertemuan_04/
 │   │   ├── contoh/
+│   │   ├── quiz/
 │   │   └── README.md
 │   │
 │   ├── pertemuan_05/

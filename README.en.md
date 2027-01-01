@@ -26,7 +26,7 @@ Follow the stages in order. If you already know a stage, go straight to the next
 
 | Stage | Sessions | What You Learn | What You Can Do Afterwards |
 |---|---|---|---|
-| 1. Java basics | 01–04 | Classes and objects, data types, operators, branching, loops, and methods | Write simple terminal programs |
+| 1. Java basics | 01–04 | Classes and objects, data types, operators, branching, loops, methods, and arrays | Write simple terminal programs |
 | 2. OOP concepts | 05–10 | Encapsulation, memory management, inheritance, and polymorphism | Build programs from several related classes |
 | 3. Errors and groups of data | 11–12 | Exception handling and the Collections Framework | Handle invalid input and manage large amounts of data |
 | 4. Desktop applications | 13–14 | Java Swing, JavaFX, CSS, FXML, and Maven | Create applications with windows, forms, and tables |

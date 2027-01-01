@@ -186,7 +186,7 @@ Studi kasus menggunakan class `Hewan` sebagai superclass dengan beberapa subclas
 - `Burung`
 - `Sapi`
 
-Seluruh objek disimpan dalam satu array bertipe `Hewan[]`, kemudian diproses menggunakan perulangan.
+Seluruh objek disimpan dalam satu array bertipe `Hewan[]`, kemudian diproses menggunakan perulangan. Dasar array dijelaskan di [Pertemuan 04](../pertemuan_04/README.md#7-array).
 
 Konsep yang dipelajari:
 

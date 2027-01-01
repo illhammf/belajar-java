@@ -55,7 +55,7 @@ Blok `try` digunakan untuk menempatkan pernyataan yang berpotensi menghasilkan E
 - `NumberFormatException`.
 - Penggunaan `while (true)` dan `break`.
 
-**Studi kasus:** Mengakses elemen array berdasarkan indeks yang dimasukkan pengguna.
+**Studi kasus:** Mengakses elemen array berdasarkan indeks yang dimasukkan pengguna. Dasar array dijelaskan di [Pertemuan 04](../pertemuan_04/README.md#7-array).
 
 **Navigasi:**
 - [📂 Buka Folder Try-Catch](materi/contoh/contoh_01_try_catch/)
