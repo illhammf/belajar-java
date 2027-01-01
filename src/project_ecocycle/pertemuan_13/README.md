@@ -18,6 +18,8 @@ Perubahan dari versi Pertemuan 12:
 | Penyimpanan | Collection di memori | Tetap Collection di memori |
 | Susunan kode | Semua class dalam satu folder | Dipisah menjadi 4 package sesuai tugasnya |
 
+Jika dibandingkan dengan versi Pertemuan 14, tampilannya hampir sama. Alasannya dijelaskan di bagian [Mengapa Tampilannya Mirip dengan Versi JavaFX?](#-mengapa-tampilannya-mirip-dengan-versi-javafx)
+
 > Data masih hilang ketika aplikasi ditutup. Penyimpanan permanen dengan PostgreSQL dibahas pada [EcoCycle Pertemuan 14](../pertemuan_14/README.md).
 
 ## 🎯 Tujuan Pembelajaran
@@ -69,6 +71,8 @@ Ketika pertama kali dibuka, belum ada nasabah yang terdaftar. Ada dua cara untuk
 - Klik **Isi data contoh** di Beranda untuk mencoba aplikasi dengan 6 nasabah dan 21 setoran. Tombol ini hanya muncul selama belum ada nasabah.
 - Buka **Data nasabah**, lalu tambahkan nasabah sendiri.
 
+![Beranda sebelum ada nasabah](screenshot/01-BerandaKosong.png)
+
 ## 🖥️ Halaman Aplikasi
 
 | Halaman | Kegunaan |
@@ -95,12 +99,131 @@ Klik judul kolom tabel untuk mengurutkan datanya. **Mode gelap** dapat diaktifka
 | Enter atau klik dua kali pada baris tabel | Membuka rincian setoran, membuka saldo nasabah, atau mulai mengubah jadwal dan harga |
 | Delete pada baris tabel | Menghapus setoran, nasabah, atau jenis sampah yang dipilih |
 
+## 📸 Contoh Pemakaian
+
+Gambar berikut diambil setelah **Isi data contoh** ditekan. Tanggalnya dihitung dari hari aplikasi dijalankan, sehingga tanggal di komputer lain akan berbeda.
+
+### 1. Beranda
+
+Panel hijau tua merangkum bulan ini. Di bawahnya ada pengingat penjemputan, grafik nilai setoran, dan perbandingan berat setiap kategori.
+
+![Beranda setelah data contoh diisi](screenshot/02-Beranda.png)
+
+### 2. Setoran
+
+Form berada di sebelah kiri dan daftar setoran di sebelah kanan. Setoran yang belum didaur ulang berstatus **Menunggu**.
+
+![Form dan daftar setoran](screenshot/03-Setoran.png)
+
+### 3. Pesan Kesalahan
+
+Nama Ilham Firmansyah sudah terdaftar, sehingga penambahannya ditolak. Pesannya muncul di dalam form, dan isian sebelumnya tidak hilang.
+
+![Pesan kesalahan ketika nama nasabah sudah terdaftar](screenshot/04-PesanKesalahan.png)
+
+### 4. Antrean Daur Ulang
+
+Setoran yang masuk lebih dulu diproses lebih dulu. Langkah daur ulangnya menyesuaikan kategori sampah, dalam contoh ini kertas.
+
+![Antrean daur ulang beserta langkahnya](screenshot/05-Antrean.png)
+
+### 5. Penjemputan
+
+Alamat terisi otomatis setelah nasabah dipilih dan masih dapat diubah.
+
+![Jadwal penjemputan](screenshot/06-Penjemputan.png)
+
+### 6. Data Nasabah
+
+Jumlah setoran dan saldo dihitung dari catatan setiap nasabah.
+
+![Data nasabah beserta saldonya](screenshot/07-Nasabah.png)
+
+### 7. Saldo
+
+Kolom **Masuk** berasal dari setoran, sedangkan kolom **Keluar** berasal dari penarikan.
+
+![Saldo dan riwayat transaksi nasabah](screenshot/08-Saldo.png)
+
+### 8. Harga Sampah
+
+Katalog berisi 18 jenis sampah ketika aplikasi baru dibuka.
+
+![Katalog harga sampah](screenshot/09-HargaSampah.png)
+
+### 9. Laporan
+
+Laporan merangkum setoran pada periode yang dipilih. Tombol **Ekspor CSV** menyimpannya sebagai file yang dapat dibuka di Excel.
+
+![Laporan setoran enam bulan terakhir](screenshot/10-Laporan.png)
+
+### 10. Menutup Aplikasi
+
+Aplikasi meminta konfirmasi karena datanya akan hilang. Dialog ini dibuat dengan `JOptionPane`.
+
+![Konfirmasi sebelum aplikasi ditutup](screenshot/11-KonfirmasiTutup.png)
+
+### 11. Mode Gelap
+
+Warna seluruh halaman berubah, sedangkan datanya tetap sama.
+
+![Beranda dalam mode gelap](screenshot/12-ModeGelap.png)
+
+## 🎨 Mengapa Tampilannya Mirip dengan Versi JavaFX?
+
+Kemiripan dengan [EcoCycle Pertemuan 14](../pertemuan_14/README.md) memang disengaja. Warna, menu, dan susunan halamannya dibuat hampir sama agar perbedaan cara membuatnya mudah dibandingkan.
+
+| Java Swing (Pertemuan 13) | JavaFX (Pertemuan 14) |
+|---|---|
+| ![Halaman Harga sampah versi Swing](screenshot/09-HargaSampah.png) | ![Halaman Harga sampah versi JavaFX](../pertemuan_14/screenshot/09-HargaSampah.png) |
+
+Cara termudah membedakannya adalah melihat bagian bawah jendela. Versi Swing menampilkan tulisan **Data hanya tersimpan selama aplikasi terbuka**. Versi JavaFX menampilkan nama database dan tombol **Ganti koneksi**.
+
+Tampilannya mirip, tetapi kode di baliknya berbeda:
+
+| Bagian | Java Swing | JavaFX |
+|---|---|---|
+| Warna dan huruf | Ditulis di [`Gaya.java`](gaya/Gaya.java) | Ditulis di [`ecocycle.css`](../pertemuan_14/src/main/resources/css/ecocycle.css) |
+| Bentuk tombol | Digambar sendiri oleh [`TombolUI.java`](gaya/TombolUI.java) | Diatur dengan beberapa baris CSS |
+| Susunan halaman | Layout Manager di dalam kode Java | File FXML yang terpisah dari kode Java |
+| Tabel | `JTable` | `TableView` |
+| Grafik per bulan | Digambar sendiri dengan `Graphics2D` | Komponen `BarChart` |
+| Pilihan tanggal | `JSpinner` | `DatePicker` |
+| Penyimpanan | Collection di memori | PostgreSQL |
+
+Contohnya adalah tombol bersudut bulat. Di Swing, bentuknya digambar dengan kode Java:
+
+```java
+RoundRectangle2D bentuk = new RoundRectangle2D.Double(
+    0.5, 0.5, tombol.getWidth() - 1, tombol.getHeight() - 1, BULAT, BULAT
+);
+kuas.setColor(warna);
+kuas.fill(bentuk);
+```
+
+Di JavaFX, hasil yang serupa cukup ditulis di CSS:
+
+```css
+.button {
+    -fx-background-color: -permukaan;
+    -fx-background-radius: 6;
+    -fx-border-color: -garis;
+    -fx-border-radius: 6;
+    -fx-text-fill: -teks;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+```
+
+Tampilan bawaan Swing sebenarnya lebih sederhana, seperti pada [contoh materi Pertemuan 13](../../pertemuan_13/README.md). Package `gaya` dibuat khusus untuk mengubahnya. Jadi, Swing dan JavaFX sama-sama dapat menghasilkan tampilan yang rapi, tetapi JavaFX menyediakan lebih banyak bantuan untuk mengatur gayanya.
+
 ## 📂 Struktur Project
 
 ```text
 pertemuan_13/
 ├── EcoCycle.java        Class utama yang membuka jendela
 ├── README.md
+├── screenshot/          Gambar untuk README
 ├── model/               Data: nasabah, setoran, penjemputan, dan lainnya
 ├── data/                Penyimpanan, aturan bank sampah, format angka, dan CSV
 ├── tampilan/            Jendela, halaman, form, tabel, dan grafik

@@ -18,6 +18,8 @@ Perubahan dari versi [Pertemuan 13](../pertemuan_13/README.md):
 | Kesalahan | `IllegalArgumentException` | `ValidasiException` dan `DatabaseException` |
 | Cara menjalankan | `javac` dan `java` | Apache Maven |
 
+Tampilan kedua versi sengaja dibuat mirip agar perbedaan kodenya mudah dibandingkan. [Penjelasannya ada di README EcoCycle 13](../pertemuan_13/README.md#-mengapa-tampilannya-mirip-dengan-versi-javafx).
+
 ## 🎯 Tujuan Pembelajaran
 
 Setelah mempelajari project ini, diharapkan mahasiswa mampu:
