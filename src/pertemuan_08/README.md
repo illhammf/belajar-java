@@ -545,19 +545,21 @@ Melalui tugas ini, mahasiswa diharapkan dapat memahami bagaimana inheritance dig
 
 ## 📂 Daftar File Program
 
-Seluruh implementasi program untuk pertemuan ini disimpan di dalam folder `contoh/` dan `kuis/`.
+Seluruh implementasi program untuk pertemuan ini disimpan di dalam folder `materi/contoh/` dan `kuis/`.
 
 Struktur direktori:
 
 ```text
 pertemuan_08/
 │
-├── contoh/
-│   ├── ...
+├── materi/
+│   ├── contoh/
 │   └── README.md
 │
 ├── kuis/
-│   ├── ...
+│   ├── soal1/
+│   ├── soal2/
+│   ├── soal3/
 │   └── README.md
 │
 └── README.md
@@ -567,7 +569,7 @@ Keterangan:
 
 | Folder | Keterangan |
 |---|---|
-| `contoh/` | Berisi implementasi contoh program dari materi PPT Inheritance Basic dan Inheritance Detail |
+| `materi/contoh/` | Berisi implementasi contoh program dari materi PPT Inheritance Basic dan Inheritance Detail |
 | `kuis/` | Berisi penyelesaian tiga latihan quiz mengenai Employee, Fruits, dan Person |
 | `README.md` | Dokumentasi utama materi pertemuan 8–9 |
 
@@ -577,7 +579,7 @@ Setiap folder memiliki README tersendiri yang menjelaskan implementasi program, 
 
 ## 🧩 Penjelasan Setiap File Java
 
-Folder `contoh/` berisi implementasi program berdasarkan contoh-contoh yang terdapat dalam materi perkuliahan.
+Folder `materi/contoh/` berisi implementasi program berdasarkan contoh-contoh yang terdapat dalam materi perkuliahan.
 
 Secara umum, program-program tersebut mencakup:
 
@@ -613,41 +615,37 @@ Periksa compiler Java:
 javac -version
 ```
 
-### A. Masuk ke Folder Contoh
+Semua perintah berikut dijalankan dari direktori utama repository.
+
+### A. Menjalankan Contoh
 
 ```bash
-cd src/pertemuan_08/contoh
+javac -d out -sourcepath src src/pertemuan_08/materi/contoh/Kucing.java
+java -cp out pertemuan_08.materi.contoh.Kucing
 ```
 
-### B. Kompilasi Program
-
-Untuk program sederhana yang tidak menggunakan deklarasi package dan seluruh file terkait berada dalam satu folder:
+### B. Menjalankan Quiz 1 — Employee
 
 ```bash
-javac NamaFile.java
+javac -d out -sourcepath src src/pertemuan_08/kuis/soal1/EmployeeDemo.java
+java -cp out pertemuan_08.kuis.soal1.EmployeeDemo
 ```
 
-Jika program terdiri dari beberapa file Java yang saling berhubungan, kompilasikan seluruh file yang diperlukan.
-
-### C. Menjalankan Program
+### C. Menjalankan Quiz 2 — Fruits
 
 ```bash
-java NamaClass
+javac -d out -sourcepath src src/pertemuan_08/kuis/soal2/FruitsDemo.java
+java -cp out pertemuan_08.kuis.soal2.FruitsDemo
 ```
 
-Ganti `NamaFile.java` dan `NamaClass` sesuai nama file dan class utama yang ingin dijalankan.
-
-### D. Menjalankan Program Quiz
-
-Masuk ke folder quiz:
+### D. Menjalankan Quiz 3 — Person
 
 ```bash
-cd src/pertemuan_08/kuis
+javac -d out -sourcepath src src/pertemuan_08/kuis/soal3/PersonDemo.java
+java -cp out pertemuan_08.kuis.soal3.PersonDemo
 ```
 
-Kemudian kompilasikan dan jalankan program sesuai class utama masing-masing latihan.
-
-**Catatan:** Perintah di atas mengasumsikan program tidak menggunakan deklarasi `package`. Jika program menggunakan package atau struktur direktori yang berbeda, perintah kompilasi dan eksekusi perlu disesuaikan.
+**Catatan:** Dengan `-sourcepath src`, superclass dan subclass yang dipakai program ikut dikompilasi secara otomatis.
 
 ---
 

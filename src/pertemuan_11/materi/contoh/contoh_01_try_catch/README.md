@@ -31,7 +31,7 @@ Selain itu, program menggunakan `while (true)` untuk meminta input kembali sampa
 ## 📂 Struktur Folder
 
 ```text
-01_try_catch/
+contoh_01_try_catch/
 │
 ├── DemoTryCatch.java
 └── README.md
@@ -257,13 +257,13 @@ Pastikan terminal berada di root repository **Belajar Java**.
 ### 1. Kompilasi Program
 
 ```bash
-javac -d out src/pertemuan_11/materi/contoh/01_try_catch/DemoTryCatch.java
+javac -d out src/pertemuan_11/materi/contoh/contoh_01_try_catch/DemoTryCatch.java
 ```
 
 ### 2. Menjalankan Program
 
 ```bash
-java -cp out pertemuan_11.materi.contoh.try_catch.DemoTryCatch
+java -cp out pertemuan_11.materi.contoh.contoh_01_try_catch.DemoTryCatch
 ```
 
 ## 📝 Kesimpulan

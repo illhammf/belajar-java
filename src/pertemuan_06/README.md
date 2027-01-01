@@ -399,20 +399,19 @@ Tujuan praktikum adalah memahami hubungan antara encapsulation dan inheritance.
 
 ```text
 pertemuan_06/
-├── quiz/
-│   ├── kuis_01/
-│   │   ├── Mahasiswa.java
-│   │   └── Main.java
-│   ├── kuis_02/
-│   │   ├── RekeningBank.java
-│   │   └── Main.java
-│   ├── kuis_03/
-│   │   ├── Produk.java
-│   │   └── Main.java
-│   └── kuis_04_opsional/
-│       ├── Produk.java
-│       ├── Elektronik.java
-│       └── Main.java
+├── kuis_01/
+│   ├── Mahasiswa.java
+│   └── Main.java
+├── kuis_02/
+│   ├── RekeningBank.java
+│   └── Main.java
+├── kuis_03/
+│   ├── Produk.java
+│   └── Main.java
+├── kuis_04_opsional/
+│   ├── Produk.java
+│   ├── Elektronik.java
+│   └── Main.java
 └── README.md
 ```
 
@@ -425,36 +424,32 @@ Pastikan JDK telah terpasang dan perintah `java` serta `javac` dapat digunakan m
 ### Menjalankan Kuis 1
 
 ```powershell
-cd src/pertemuan_06/quiz/kuis_01
-javac *.java
-java Main
+javac -d out -sourcepath src src/pertemuan_06/kuis_01/Main.java
+java -cp out pertemuan_06.kuis_01.Main
 ```
 
 ### Menjalankan Kuis 2
 
 ```powershell
-cd src/pertemuan_06/quiz/kuis_02
-javac *.java
-java Main
+javac -d out -sourcepath src src/pertemuan_06/kuis_02/Main.java
+java -cp out pertemuan_06.kuis_02.Main
 ```
 
 ### Menjalankan Kuis 3
 
 ```powershell
-cd src/pertemuan_06/quiz/kuis_03
-javac *.java
-java Main
+javac -d out -sourcepath src src/pertemuan_06/kuis_03/Main.java
+java -cp out pertemuan_06.kuis_03.Main
 ```
 
 ### Menjalankan Kuis 4 (Opsional)
 
 ```powershell
-cd src/pertemuan_06/quiz/kuis_04_opsional
-javac *.java
-java Main
+javac -d out -sourcepath src src/pertemuan_06/kuis_04_opsional/Main.java
+java -cp out pertemuan_06.kuis_04_opsional.Main
 ```
 
-Jalankan setiap perintah dari direktori repository yang sesuai. Jika terminal sudah berada di folder kuis sebelumnya, kembali ke direktori utama sebelum berpindah ke folder kuis lainnya.
+Semua perintah dijalankan dari direktori utama repository, sehingga tidak perlu berpindah folder.
 
 ## 📝 Kesimpulan
 

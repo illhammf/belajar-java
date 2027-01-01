@@ -454,13 +454,13 @@ Pada repository ini, proses pembelajaran Java menggunakan **Visual Studio Code**
 
 Panduan instalasi Java, JDK, Visual Studio Code, dan extension yang diperlukan dapat dilihat pada:
 
-👉 [Panduan Instalasi Java & Visual Studio Code](../../instalasi/README.md)
+👉 [Panduan Instalasi Java & Visual Studio Code](./instalasi/README.md)
 
-Setelah environment selesai disiapkan, program Java dapat dijalankan melalui terminal:
+Setelah environment selesai disiapkan, program Java dapat dijalankan melalui terminal. Buka terminal di direktori utama repository, lalu jalankan:
 
 ```bash
-javac Main.java
-java Main
+javac -d out -sourcepath src src/pertemuan_01/contoh/Mahasiswa.java
+java -cp out pertemuan_01.contoh.Mahasiswa
 ```
 
 Atau menggunakan fitur **Run** yang tersedia pada Visual Studio Code.

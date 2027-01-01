@@ -990,67 +990,50 @@ Pada ketiga program, `Scanner` memungkinkan pengguna memasukkan data tanpa mengu
 
 # ▶️ Panduan Kompilasi dan Eksekusi
 
+Semua perintah dijalankan dari direktori utama repository.
+
 ## Soal 1 — Buku
 
-Masuk ke folder `Soal1`:
+Versi dengan data yang sudah ditentukan:
 
 ```bash
-cd Soal1
+javac -d out -sourcepath src src/pertemuan_07/KUIS/Soal1/Buku.java
+java -cp out pertemuan_07.KUIS.Soal1.Buku
 ```
 
-Kompilasi:
+Versi dengan input dari pengguna:
 
 ```bash
-javac Buku.java
-```
-
-Jalankan:
-
-```bash
-java Buku
+javac -d out -sourcepath src src/pertemuan_07/KUIS/Soal1/Buku2.java
+java -cp out pertemuan_07.KUIS.Soal1.Buku2
 ```
 
 ## Soal 2 — Mahasiswa
 
-Masuk ke folder `Soal2`:
+Versi dengan data yang sudah ditentukan:
 
 ```bash
-cd Soal2
+javac -d out -sourcepath src src/pertemuan_07/KUIS/Soal2/Mahasiswa.java
+java -cp out pertemuan_07.KUIS.Soal2.Mahasiswa
 ```
 
-Kompilasi:
+Versi dengan input dari pengguna:
 
 ```bash
-javac Mahasiswa.java
-```
-
-Jalankan:
-
-```bash
-java Mahasiswa
+javac -d out -sourcepath src src/pertemuan_07/KUIS/Soal2/Mahasiswa2.java
+java -cp out pertemuan_07.KUIS.Soal2.Mahasiswa2
 ```
 
 ## Soal 3 — Toko
 
-Masuk ke folder `Soal3`:
+`Barang.java` ikut dikompilasi karena dipakai oleh `Toko.java`:
 
 ```bash
-cd Soal3
+javac -d out -sourcepath src src/pertemuan_07/KUIS/Soal3/Toko.java
+java -cp out pertemuan_07.KUIS.Soal3.Toko
 ```
 
-Kompilasi kedua file:
-
-```bash
-javac Barang.java Toko.java
-```
-
-Jalankan:
-
-```bash
-java Toko
-```
-
-> **Catatan:** Perintah `cd` dijalankan dari direktori induk yang sesuai. Jika terminal sudah berada di dalam folder soal, kamu tidak perlu menjalankan `cd` lagi.
+> **Catatan:** Dengan `-sourcepath src`, class lain yang dipakai program ikut dikompilasi secara otomatis.
 
 ---
 

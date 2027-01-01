@@ -19,7 +19,7 @@ Setelah mempelajari contoh ini, mahasiswa diharapkan mampu:
 ## 📂 Struktur Folder
 
 ```text
-01_arraylist/
+_01_arraylist/
 ├── DemoArrayList.java
 └── README.md
 ```
@@ -139,13 +139,13 @@ javac -version
 ### 1. Kompilasi
 
 ```bash
-javac -d out src/pertemuan_12/materi/contoh/01_arraylist/DemoArrayList.java
+javac -d out src/pertemuan_12/materi/contoh/_01_arraylist/DemoArrayList.java
 ```
 
 ### 2. Jalankan Program
 
 ```bash
-java -cp out pertemuan_12.materi.contoh.arraylist.DemoArrayList
+java -cp out pertemuan_12.materi.contoh._01_arraylist.DemoArrayList
 ```
 
 ## 🧠 Kesimpulan

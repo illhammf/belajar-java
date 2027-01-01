@@ -812,67 +812,61 @@ javac -version
 
 ### A. Menjalankan `CallingSequence.java`
 
-Masuk ke folder `contoh`:
+Buka terminal di direktori utama repository, lalu kompilasi:
 
 ```bash
-cd src/pertemuan_07/contoh
-```
-
-Kompilasi:
-
-```bash
-javac CallingSequence.java
+javac -d out -sourcepath src src/pertemuan_07/contoh/CallingSequence.java
 ```
 
 Jalankan:
 
 ```bash
-java CallingSequence
+java -cp out pertemuan_07.contoh.CallingSequence
 ```
 
 ### B. Menjalankan `CallFrameVariables.java`
 
 ```bash
-javac CallFrameVariables.java
-java CallFrameVariables
+javac -d out -sourcepath src src/pertemuan_07/contoh/CallFrameVariables.java
+java -cp out pertemuan_07.contoh.CallFrameVariables
 ```
 
 ### C. Menjalankan `ReferenceDemo.java`
 
 ```bash
-javac ReferenceDemo.java
-java ReferenceDemo
+javac -d out -sourcepath src src/pertemuan_07/contoh/ReferenceDemo.java
+java -cp out pertemuan_07.contoh.ReferenceDemo
 ```
 
 ### D. Menjalankan `ReferenceChangeDemo.java`
 
 ```bash
-javac ReferenceChangeDemo.java
-java ReferenceChangeDemo
+javac -d out -sourcepath src src/pertemuan_07/contoh/ReferenceChangeDemo.java
+java -cp out pertemuan_07.contoh.ReferenceChangeDemo
 ```
 
 ### E. Menjalankan `ReturnValueDemo.java`
 
 ```bash
-javac ReturnValueDemo.java
-java ReturnValueDemo
+javac -d out -sourcepath src src/pertemuan_07/contoh/ReturnValueDemo.java
+java -cp out pertemuan_07.contoh.ReturnValueDemo
 ```
 
 ### F. Menjalankan `MemoryManagementDemo.java`
 
-Karena `MemoryManagementDemo.java` menggunakan class `Person`, kedua file perlu dikompilasi:
+Karena `MemoryManagementDemo.java` menggunakan class `Person`, kedua file perlu dikompilasi. Dengan `-sourcepath src`, `Person.java` ikut dikompilasi secara otomatis:
 
 ```bash
-javac Person.java MemoryManagementDemo.java
+javac -d out -sourcepath src src/pertemuan_07/contoh/MemoryManagementDemo.java
 ```
 
 Kemudian jalankan:
 
 ```bash
-java MemoryManagementDemo
+java -cp out pertemuan_07.contoh.MemoryManagementDemo
 ```
 
-**Catatan:** perintah di atas mengasumsikan file berada di folder `src/pertemuan_07/contoh/` dan tidak menggunakan deklarasi `package`. Jika struktur folder atau deklarasi package berbeda, perintah perlu disesuaikan.
+**Catatan:** kompilasi file di folder ini satu per satu seperti di atas, bukan dengan `*.java`. Class `Mahasiswa` ditulis di dua file, sehingga keduanya tidak dapat dikompilasi bersamaan.
 
 ---
 

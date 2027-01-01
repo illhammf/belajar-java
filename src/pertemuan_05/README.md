@@ -433,25 +433,19 @@ pertemuan_05/
 
 Pastikan Java Development Kit (JDK) telah terpasang dan dapat digunakan melalui terminal.
 
-Buka terminal VS Code, lalu masuk ke folder `contoh`:
+Buka terminal VS Code di direktori utama repository, lalu kompilasi program utama:
 
 ```powershell
-cd src/pertemuan_05/contoh
-```
-
-Kompilasi semua file Java:
-
-```powershell
-javac *.java
+javac -d out -sourcepath src src/pertemuan_05/contoh/Main.java
 ```
 
 Jika proses kompilasi berhasil, jalankan class utama:
 
 ```powershell
-java Main
+java -cp out pertemuan_05.contoh.Main
 ```
 
-Ketiga class bangun datar akan digunakan oleh `Main.java`. Karena seluruh file berada dalam folder yang sama dan tidak menggunakan deklarasi `package`, semua file dapat dikompilasi bersama menggunakan perintah tersebut.
+Ketiga class bangun datar digunakan oleh `Main.java`. Dengan `-sourcepath src`, ketiganya ikut dikompilasi tanpa perlu ditulis satu per satu.
 
 ## 🧪 Contoh Pengujian
 

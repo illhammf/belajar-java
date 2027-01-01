@@ -151,29 +151,25 @@ Contoh di atas mengikuti pola faktorial pada materi. Implementasi tersebut dituj
 
 ## ▶️ Cara Menjalankan Program
 
-Pastikan JDK sudah terpasang. Buka terminal VS Code dari folder `pertemuan_04`, kemudian masuk ke folder contoh:
-
-```powershell
-cd contoh
-```
+Pastikan JDK sudah terpasang. Buka terminal VS Code di direktori utama repository.
 
 Setiap contoh merupakan program terpisah. Kompilasi dan jalankan satu per satu, misalnya:
 
 ```powershell
-javac Mainparameter2.java
-java Mainparameter2
+javac -d out -sourcepath src src/pertemuan_04/contoh/Mainparameter2.java
+java -cp out pertemuan_04.contoh.Mainparameter2
 ```
 
 Contoh lain:
 
 ```powershell
-javac Fungsireturnvalue.java
-java Fungsireturnvalue
+javac -d out -sourcepath src src/pertemuan_04/contoh/Fungsireturnvalue.java
+java -cp out pertemuan_04.contoh.Fungsireturnvalue
 ```
 
 ```powershell
-javac Fungsinonreturn.java
-java Fungsinonreturn
+javac -d out -sourcepath src src/pertemuan_04/contoh/Fungsinonreturn.java
+java -cp out pertemuan_04.contoh.Fungsinonreturn
 ```
 
 Untuk menjalankan contoh lain, ganti nama file pada perintah `javac` dan nama class pada perintah `java` sesuai contoh yang ingin diuji.

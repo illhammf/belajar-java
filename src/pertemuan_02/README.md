@@ -712,7 +712,7 @@ Logical operator digunakan untuk menggabungkan kondisi.
 | Operator | Nama | Keterangan |
 |---|---|---|
 | `&&` | AND | True jika kedua kondisi true |
-| `||` | OR | True jika salah satu kondisi true |
+| `\|\|` | OR | True jika salah satu kondisi true |
 | `!` | NOT | Membalik nilai boolean |
 | `^` | XOR | True jika hanya salah satu kondisi true |
 
