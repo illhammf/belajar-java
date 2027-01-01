@@ -635,6 +635,7 @@ pertemuan_07/
 │   ├── Person.java
 │   ├── CallingSequence.java
 │   ├── CallFrameVariables.java
+│   ├── Mahasiswa.java
 │   ├── ReferenceDemo.java
 │   ├── ReferenceChangeDemo.java
 │   └── ReturnValueDemo.java
@@ -649,9 +650,10 @@ pertemuan_07/
 | 2 | `Person.java` | Class untuk merepresentasikan objek orang dengan atribut nama dan umur |
 | 3 | `CallingSequence.java` | Urutan pemanggilan dan penyelesaian method |
 | 4 | `CallFrameVariables.java` | Variabel lokal pada method yang berbeda |
-| 5 | `ReferenceDemo.java` | Perbedaan penyalinan nilai primitif dan penyalinan referensi |
-| 6 | `ReferenceChangeDemo.java` | Perubahan referensi agar menunjuk ke objek lain |
-| 7 | `ReturnValueDemo.java` | Pemanggilan method yang mengembalikan nilai |
+| 5 | `Mahasiswa.java` | Class untuk merepresentasikan objek mahasiswa, dipakai oleh kedua contoh referensi |
+| 6 | `ReferenceDemo.java` | Perbedaan penyalinan nilai primitif dan penyalinan referensi |
+| 7 | `ReferenceChangeDemo.java` | Perubahan referensi agar menunjuk ke objek lain |
+| 8 | `ReturnValueDemo.java` | Pemanggilan method yang mengembalikan nilai |
 
 **Catatan:** `MemoryManagementDemo.java` dan `Person.java` merupakan contoh utama yang kita susun untuk mempraktikkan konsep materi. File lainnya merupakan contoh tambahan untuk memperjelas konsep melalui program-program yang lebih kecil.
 
@@ -744,7 +746,15 @@ Ketika `hitung()` selesai, nilai variabel lokal `angka` di `main()` tetap `10`.
 
 File ini membantu memahami hubungan antara variabel lokal, cakupan variabel, dan konteks pemanggilan method.
 
-### 5. `ReferenceDemo.java`
+### 5. `Mahasiswa.java`
+
+File ini berisi class `Mahasiswa` dengan satu atribut, yaitu `nama`.
+
+Class ini dipakai oleh `ReferenceDemo.java` dan `ReferenceChangeDemo.java`. Karena dipakai bersama, class tersebut ditulis satu kali di filenya sendiri. Jika ditulis ulang di kedua file, Java menganggapnya sebagai class ganda karena keduanya berada di package yang sama.
+
+File ini tidak memiliki method `main()`, sehingga tidak dijalankan secara langsung.
+
+### 6. `ReferenceDemo.java`
 
 File ini menunjukkan perbedaan antara variabel primitif dan variabel referensi.
 
@@ -756,9 +766,9 @@ Program mengubah nama objek melalui `mhs2`, lalu menampilkan nama melalui `mhs1`
 
 Keduanya menampilkan nama yang sama karena masih merujuk ke objek yang sama.
 
-File ini juga menggunakan class `Mahasiswa` sederhana yang didefinisikan di dalam file yang sama, sehingga tidak membutuhkan file `Mahasiswa.java` tambahan.
+Objek yang digunakan dibuat dari class `Mahasiswa` di file `Mahasiswa.java`.
 
-### 6. `ReferenceChangeDemo.java`
+### 7. `ReferenceChangeDemo.java`
 
 File ini melanjutkan contoh variabel referensi.
 
@@ -774,7 +784,7 @@ Setelah itu, `mhs1` masih merujuk ke objek lama, sedangkan `mhs2` merujuk ke obj
 
 File ini membantu memahami bahwa **mengubah referensi agar menunjuk ke objek lain berbeda dengan mengubah atribut objek yang sama**.
 
-### 7. `ReturnValueDemo.java`
+### 8. `ReturnValueDemo.java`
 
 File ini menunjukkan proses pemanggilan method yang menghasilkan nilai balik (*return value*).
 
@@ -866,7 +876,7 @@ Kemudian jalankan:
 java -cp out pertemuan_07.contoh.MemoryManagementDemo
 ```
 
-**Catatan:** kompilasi file di folder ini satu per satu seperti di atas, bukan dengan `*.java`. Class `Mahasiswa` ditulis di dua file, sehingga keduanya tidak dapat dikompilasi bersamaan.
+**Catatan:** dengan cara yang sama, `Mahasiswa.java` ikut dikompilasi ketika menjalankan `ReferenceDemo.java` dan `ReferenceChangeDemo.java`.
 
 ---
 

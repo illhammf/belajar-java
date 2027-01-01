@@ -23,15 +23,6 @@ public class ReferenceChangeDemo {
     }
 }
 
-class Mahasiswa {
-
-    String nama;
-
-    Mahasiswa(String nama) {
-        this.nama = nama;
-    }
-}
-
 /*
 Awalnya, mhs1 dan mhs2 menunjuk pada objek yang sama.
 mhs1 ──────┐

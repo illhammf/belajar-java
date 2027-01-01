@@ -33,15 +33,6 @@ public class ReferenceDemo {
     }
 }
 
-class Mahasiswa {
-
-    String nama;
-
-    Mahasiswa(String nama) {
-        this.nama = nama;
-    }
-}
-
 /*
  * Bagian pertama: variabel primitif
  * int angka1 = 10;
