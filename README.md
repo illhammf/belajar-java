@@ -78,6 +78,8 @@ Sebagai contoh, ketika project memasuki Pertemuan 05, implementasinya sudah menc
 
 Dengan pendekatan ini, setiap folder pertemuan merepresentasikan perkembangan project dari waktu ke waktu.
 
+Pertemuan 03 hingga 12 berupa program terminal. Pada Pertemuan 14, EcoCycle menjadi aplikasi desktop JavaFX yang menyimpan datanya di PostgreSQL.
+
 ### Tujuan Pengembangan
 
 - Menerapkan konsep Java dan OOP ke dalam sebuah project praktik.
@@ -104,7 +106,7 @@ Berikut merupakan tahapan pengembangan EcoCycle berdasarkan materi perkuliahan y
 | [11](src/project_ecocycle/pertemuan_11/) | Pengembangan Validasi dan Penanganan Kesalahan | Seluruh materi sebelumnya + Exception Handling | ✅ |
 | [12](src/project_ecocycle/pertemuan_12/) | Pengelolaan Data Nasabah, Katalog Sampah, dan Setoran | Seluruh materi sebelumnya + Standard Template Library (Java Collections Framework) | ✅ |
 | 13 | - | Materi Pertemuan 01–13 | ⏳ |
-| 14 | Aplikasi Desktop EcoCycle (rencana) | Seluruh materi sebelumnya + JavaFX GUI dan database PostgreSQL | ⏳ |
+| [14](src/project_ecocycle/pertemuan_14/) | Aplikasi Desktop EcoCycle | Seluruh materi sebelumnya + JavaFX GUI dan database PostgreSQL | ✅ |
 
 **Keterangan status:**
 
@@ -134,8 +136,9 @@ Pembelajaran dan pengembangan project dalam repository ini menggunakan beberapa 
 | Java JDK 25 | Java Development Kit untuk kompilasi dan menjalankan program Java |
 | Visual Studio Code | Code editor untuk menulis dan mengelola source code |
 | Extension Pack for Java | Ekstensi pendukung pengembangan Java di Visual Studio Code |
-| Apache Maven | Build tool untuk mengelola library dan menjalankan project JavaFX pada Pertemuan 14 |
+| Apache Maven | Build tool untuk mengelola library dan menjalankan project JavaFX pada Pertemuan 14 dan EcoCycle 14 |
 | JavaFX 25 | Framework GUI untuk membangun aplikasi desktop, diunduh otomatis melalui Maven |
+| PostgreSQL 17 | Database untuk menyimpan data EcoCycle 14 secara permanen |
 | Git | Version control untuk mengelola perubahan source code |
 | GitHub | Platform untuk menyimpan dan mendokumentasikan repository |
 
@@ -148,6 +151,10 @@ Untuk memulai pembelajaran, silakan mengikuti panduan instalasi dan konfigurasi 
 Khusus untuk materi JavaFX pada Pertemuan 14, diperlukan juga Apache Maven:
 
 👉 [Panduan Instalasi Apache Maven & JavaFX](src/pertemuan_14/00_instalasi/README.md)
+
+EcoCycle Pertemuan 14 memerlukan Maven dan PostgreSQL. Persiapan database dijelaskan di sini:
+
+👉 [Menyiapkan PostgreSQL untuk EcoCycle](src/project_ecocycle/pertemuan_14/README.md#-kapan-harus-membuka-postgresql)
 
 ---
 
@@ -261,6 +268,7 @@ Belajar Java/
 │       ├── pertemuan_10/
 │       ├── pertemuan_11/
 │       ├── pertemuan_12/
+│       ├── pertemuan_14/
 │       └── README.md
 │
 ├── .gitignore
@@ -294,6 +302,8 @@ Direktori khusus untuk menyimpan source code pengembangan project EcoCycle.
 Setiap folder `pertemuan_xx/` merupakan versi pengembangan project berdasarkan materi perkuliahan yang telah diselesaikan sampai pertemuan tersebut.
 
 Dengan struktur ini, setiap tahap pengembangan dapat dipelajari secara terpisah tanpa mengubah implementasi dari pertemuan sebelumnya.
+
+EcoCycle Pertemuan 14 merupakan project Maven tersendiri, sehingga dijalankan dari foldernya dengan perintah `mvn javafx:run`.
 
 **3. `docs/`**
 
