@@ -2,11 +2,17 @@
 
 🌐 **Language:** [Bahasa Indonesia](README.md) | English
 
+🚆 **Interactive website (in Indonesian):** https://illhammf.github.io/belajar-java/
+
 **Belajar Java** means "Learn Java" in Indonesian. This repository teaches the **Java** programming language from the basics, starting with printing text in the terminal and ending with a desktop application that is connected to a database.
 
 The lessons follow a 14-session university course on **Object-Oriented Programming (OOP)**. Each session contains explanations, runnable code examples, and exercises or quizzes where available.
 
 Everything is then applied to one project called **EcoCycle**, a waste bank application. At a waste bank, people bring in recyclable waste, and its value is added to their balance. The project starts as a simple terminal program and grows with each session, so you can study and compare how the code changes.
+
+[![Map of Java island with 14 cities, one for each session](web/aset/bagikan.png)](https://illhammf.github.io/belajar-java/)
+
+The same lessons are also available as an [interactive website](https://illhammf.github.io/belajar-java/) in Indonesian. It takes you on a train trip across the island of Java, with one city for each session. You can watch code run line by line, try the concepts yourself, and take a quiz with explanations in every session.
 
 > **Note:** only this page is available in English. The lesson pages, code comments, and most class and variable names are in Indonesian. The [glossary](#-glossary) below explains the words you will see most often.
 
@@ -87,7 +93,7 @@ Session 14 uses Maven. Go to its folder and choose which example to run as descr
 
 ## 💡 How to Study
 
-1. Read the `README.md` in the session folder to understand the concept.
+1. Read the `README.md` in the session folder to understand the concept, or follow the animated version on the [website](https://illhammf.github.io/belajar-java/).
 2. Run the example without changing it, and compare the result with the explanation.
 3. Change part of the code, predict the result, and run it again.
 4. Try the quiz yourself before looking at the answers in the quiz folder.
@@ -201,6 +207,9 @@ Setup guides, in Indonesian:
 
 ```text
 Belajar Java/
+├── .github/
+│   └── workflows/                Publishes the website automatically
+│
 ├── docs/                         Lab reports and assignments in PDF format
 │   ├── pertemuan01/
 │   ├── pertemuan02/
@@ -246,6 +255,15 @@ Belajar Java/
 │       ├── pertemuan_13/         Java Swing desktop application
 │       ├── pertemuan_14/         JavaFX and PostgreSQL, a separate Maven project
 │       └── README.md             How to run each version
+│
+├── web/                          Source of the interactive website
+│   ├── alat/                     Java programs that build the website
+│   ├── aset/                     Styles, scripts, map, and fonts
+│   ├── demo/                     Programs that are played line by line
+│   ├── materi/                   Lesson pages and quizzes
+│   ├── index.html                Template of the home page
+│   ├── materi.html               Template of the lesson pages
+│   └── README.md                 How the website works
 │
 ├── .gitignore                    Files that Git should ignore
 ├── README.en.md                  This page

@@ -2,11 +2,17 @@
 
 🌐 **Bahasa:** Indonesia | [English](README.en.md)
 
+🚆 **Versi web interaktif:** https://illhammf.github.io/belajar-java/
+
 **Belajar Java** adalah repository untuk mempelajari bahasa pemrograman **Java** dari dasar, mulai dari menampilkan teks di terminal sampai membuat aplikasi desktop yang terhubung ke database.
 
 Materinya mengikuti mata kuliah **Pemrograman Berorientasi Objek (PBO)** atau **Object-Oriented Programming (OOP)** selama 14 pertemuan. Setiap pertemuan berisi penjelasan, contoh kode yang dapat dijalankan, serta latihan atau kuis apabila tersedia.
 
 Seluruh materi kemudian diterapkan pada satu project bernama **EcoCycle**, yaitu aplikasi bank sampah. Project ini dimulai dari program terminal sederhana dan berkembang sedikit demi sedikit di setiap pertemuan, sehingga perubahan kodenya dapat dipelajari dan dibandingkan.
+
+[![Peta Pulau Jawa dengan 14 kota, satu kota untuk setiap pertemuan](web/aset/bagikan.png)](https://illhammf.github.io/belajar-java/)
+
+Materi yang sama juga tersedia di [web interaktif](https://illhammf.github.io/belajar-java/). Di sana, kode dapat dilihat berjalan baris demi baris, konsepnya dapat dicoba langsung, dan setiap pertemuan memiliki kuis dengan penjelasan.
 
 ---
 
@@ -85,7 +91,7 @@ Pertemuan 14 menggunakan Maven. Cara menjalankannya dijelaskan di [README Pertem
 
 ## 💡 Cara Belajar yang Disarankan
 
-1. Baca `README.md` di folder pertemuan untuk memahami konsepnya.
+1. Baca `README.md` di folder pertemuan untuk memahami konsepnya, atau pelajari versi animasinya di [web interaktif](https://illhammf.github.io/belajar-java/).
 2. Jalankan contoh kodenya tanpa diubah, lalu cocokkan hasilnya dengan penjelasan.
 3. Ubah sebagian kode, tebak hasilnya, lalu jalankan lagi.
 4. Kerjakan kuisnya sendiri sebelum melihat jawaban di folder kuis.
@@ -242,10 +248,13 @@ EcoCycle Pertemuan 14 memerlukan Maven dan PostgreSQL. Persiapan database dijela
 
 ## 📁 Struktur Repository
 
-Repository ini memiliki tiga bagian utama, yaitu direktori materi pembelajaran, direktori implementasi project EcoCycle, dan direktori laporan serta tugas praktikum.
+Repository ini memiliki empat bagian utama, yaitu direktori materi pembelajaran, direktori implementasi project EcoCycle, direktori laporan serta tugas praktikum, dan direktori web interaktif.
 
 ```text
 Belajar Java/
+├── .github/
+│   └── workflows/
+│
 ├── docs/
 │   ├── pertemuan01/
 │   ├── pertemuan02/
@@ -370,6 +379,15 @@ Belajar Java/
 │       ├── pertemuan_14/
 │       └── README.md
 │
+├── web/
+│   ├── alat/
+│   ├── aset/
+│   ├── demo/
+│   ├── materi/
+│   ├── index.html
+│   ├── materi.html
+│   └── README.md
+│
 ├── .gitignore
 ├── README.en.md
 └── README.md
@@ -411,7 +429,13 @@ EcoCycle Pertemuan 14 merupakan project Maven tersendiri, sehingga dijalankan da
 
 Direktori untuk menyimpan laporan praktikum dan tugas dalam format PDF, dikelompokkan berdasarkan pertemuan.
 
-**4. `README.md` dan `README.en.md`**
+**4. `web/`**
+
+Sumber web interaktif yang dapat dibuka di https://illhammf.github.io/belajar-java/. Cara melihatnya di komputer sendiri, mengubah materinya, dan menambah demo dijelaskan di [README Web](web/README.md).
+
+Webnya diterbitkan secara otomatis melalui GitHub Actions. Pengaturannya berada di `.github/workflows/`.
+
+**5. `README.md` dan `README.en.md`**
 
 Dokumentasi utama repository dalam bahasa Indonesia dan bahasa Inggris. Isinya meliputi peta belajar, cara memulai, daftar materi, progress, project EcoCycle, lingkungan pengembangan, dan struktur direktori.
 

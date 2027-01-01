@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{judulPolos}} | Belajar Java</title>
+<meta name="description" content="Pertemuan {{n}}: {{ringkas}}.">
+<meta property="og:title" content="{{judulPolos}}">
+<meta property="og:description" content="Pertemuan {{n}} Belajar Java: {{ringkas}}.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://illhammf.github.io/belajar-java/aset/bagikan.png">
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="aset/font/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="aset/gaya.css?{versi}">
+<script>
+try { document.documentElement.dataset.mode = localStorage.getItem("mode") || (matchMedia("(prefers-color-scheme: dark)").matches ? "malam" : "siang"); } catch { document.documentElement.dataset.mode = "siang"; }
+window.RUTE = {{rute}};
+</script>
+<script defer src="aset/situs.js?{versi}"></script>
+<script defer src="aset/cap.js?{versi}"></script>
+{{skrip}}<script defer src="aset/pemutar.js?{versi}"></script>
+<script defer src="aset/alat.js?{versi}"></script>
+<script defer src="aset/kuis.js?{versi}"></script>
+</head>
+<body class="materi" data-no="{{n}}">
+<a class="lewati" href="#isi">Langsung ke materi</a>
+<header class="atas">
+  <a class="merek" href="index.html">Belajar Java</a>
+  <div class="rel-baca" aria-hidden="true"><span class="ujung">{{kota}}</span><span class="jalur"><i></i></span><span class="ujung">{{tujuan}}</span></div>
+  <button type="button" class="mode" aria-label="Ganti mode siang atau malam"></button>
+</header>
+
+<main>
+<header class="kepala-materi">
+  <nav class="papan papan-stasiun" aria-label="Pindah pertemuan">
+    <strong>{{kota}}</strong>
+    <div class="arah">{{kotaSebelum}}{{kotaSesudah}}</div>
+  </nav>
+  <div>
+    <p class="nomor">Pertemuan {{n}} dari 14, tahap {{tahap}}</p>
+    <h1>{{judul}}</h1>
+    <p class="ringkas">{{ringkas}}.</p>
+  </div>
+</header>
+
+<div class="isi-materi" id="isi">
+  <nav class="daftar-isi" aria-label="Isi halaman"><ol>{{daftarIsi}}<li><a href="#kode-lengkap">Kode lengkap</a></li><li><a href="#kuis">Kuis</a></li></ol></nav>
+  <article>
+{{isi}}
+    <h2 id="kode-lengkap">Kode lengkap</h2>
+    <p>Ini semua program Pertemuan {{n}} di repo. Pilih filenya, baca, lalu jalankan di komputermu. Penjelasan yang lebih panjang ada di <a href="{{readme}}">README Pertemuan {{n}}</a>.</p>
+    <div class="penjelajah" data-kode="kode/{{nomor}}.js"><p><a href="{{readme}}">Buka di GitHub</a></p></div>
+  </article>
+</div>
+
+<section class="kuis" id="kuis" aria-labelledby="judul-kuis">
+  <div class="dalam">
+    <h2 id="judul-kuis">Kuis di {{kota}}</h2>
+    <p>{{jumlahSoal}} soal. Kalau salah, baca penjelasannya lalu coba lagi. Setelah semuanya benar, kamu mendapat cap {{kota}}.</p>
+{{kuis}}
+  </div>
+</section>
+
+<section class="tiba" id="tiba" aria-live="polite">
+  <div class="tempat-cap"></div>
+  <div class="kata-tiba"><h2>Cap {{kota}} menunggumu</h2><p>Selesaikan semua soal kuis di atas untuk mengambilnya.</p></div>
+  <div class="lanjut">{{berikutnya}}</div>
+</section>
+</main>
+
+<footer class="kaki">
+  <p>Disusun oleh <strong>Ilham Firmansyah</strong> sebagai bahan belajar Java dan Pemrograman Berorientasi Objek.</p>
+  <p><a href="index.html">Kembali ke peta</a></p>
+</footer>
+</body>
+</html>

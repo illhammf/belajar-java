@@ -1,5 +1,6 @@
-# Abaikan folder GitHub
-.github/
+# Abaikan folder GitHub, kecuali workflow untuk menerbitkan web
+.github/*
+!.github/workflows/
 
 # Abaikan folder vscode
 .vscode/
@@ -25,3 +26,6 @@ target/
 
 # Abaikan pengaturan koneksi database karena berisi password
 database.properties
+
+# Abaikan hasil bangun web, karena dibuat ulang oleh GitHub Actions
+web/hasil/

@@ -1,0 +1,58 @@
+# Membangun web dari folder web/, lalu menerbitkannya ke GitHub Pages.
+# Jalan otomatis setiap ada perubahan di main. Bisa juga dijalankan manual dari tab Actions.
+name: Terbitkan web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "src/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Satu penerbitan pada satu waktu.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil isi repository
+        uses: actions/checkout@v7
+
+      - name: Pasang JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      # Berhenti dengan pesan kesalahan jika ada contoh kode yang tidak bisa dijalankan.
+      - name: Bangun web
+        run: java web/alat/Bangun.java
+
+      - name: Siapkan GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Unggah hasilnya
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/hasil
+
+  terbitkan:
+    needs: bangun
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.terbit.outputs.page_url }}
+    steps:
+      - name: Terbitkan
+        id: terbit
+        uses: actions/deploy-pages@v5

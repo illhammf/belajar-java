@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Java, keliling Jawa</title>
+<meta name="description" content="Belajar Java dari nol lewat 14 pertemuan. Lihat kode berjalan baris demi baris, coba sendiri, lalu kerjakan kuisnya.">
+<meta property="og:title" content="Belajar Java, keliling Jawa">
+<meta property="og:description" content="14 pertemuan, 14 kota. Dari Halo, Java! sampai membuat aplikasi desktop.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://illhammf.github.io/belajar-java/">
+<meta property="og:image" content="https://illhammf.github.io/belajar-java/aset/bagikan.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="aset/font/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="aset/gaya.css?{versi}">
+<script>
+// Mode siang atau malam dipasang sebelum halaman digambar agar tidak berkedip.
+try { document.documentElement.dataset.mode = localStorage.getItem("mode") || (matchMedia("(prefers-color-scheme: dark)").matches ? "malam" : "siang"); } catch { document.documentElement.dataset.mode = "siang"; }
+window.RUTE = {{rute}};
+</script>
+<script defer src="aset/situs.js?{versi}"></script>
+<script defer src="aset/cap.js?{versi}"></script>
+<script defer src="demo/Ulang.js"></script>
+<script defer src="aset/pemutar.js?{versi}"></script>
+<script defer src="aset/beranda.js?{versi}"></script>
+</head>
+<body class="beranda">
+<a class="lewati" href="#jadwal">Langsung ke daftar pertemuan</a>
+<header class="atas">
+  <a class="merek" href="index.html">Belajar Java</a>
+  <nav aria-label="Menu utama">
+    <a href="#jadwal">Pertemuan</a>
+    <a href="#ecocycle">EcoCycle</a>
+    <a href="#mulai">Pasang Java</a>
+    <a href="https://github.com/illhammf/belajar-java">GitHub</a>
+  </nav>
+  <button type="button" class="mode" aria-label="Ganti mode siang atau malam"></button>
+</header>
+
+<main>
+<section class="laut" aria-labelledby="judul">
+  <div class="pembuka">
+    <div>
+      <h1 id="judul">Keliling Jawa sambil belajar Java</h1>
+      <p>14 pertemuan, 14 kota. Lihat kodenya berjalan baris demi baris, coba sendiri, lalu kerjakan kuis supaya keretamu maju ke kota berikutnya.</p>
+      <div class="aksi">
+        <a class="tombol utama" id="berangkat" href="pertemuan-01.html">Berangkat dari Merak</a>
+        <a class="tombol" href="#jadwal">Lihat semua pertemuan</a>
+      </div>
+    </div>
+    <a class="papan" id="papan-kota" href="pertemuan-01.html">
+      <span class="papan-ket">Pertemuan 1</span>
+      <strong>Merak</strong>
+      <span class="papan-judul">Mengenal Java, class, dan object</span>
+    </a>
+  </div>
+  {{peta}}
+</section>
+
+<section class="lebar pamer" aria-labelledby="judul-pamer">
+  <div class="teks">
+    <h2 id="judul-pamer">Lihat kodenya bekerja</h2>
+    <p>Membaca kode saja sering terasa abstrak. Di sini setiap baris bisa kamu putar, mundurkan, dan ulangi, sambil melihat isi variabelnya berubah.</p>
+    <p>Semua geraknya direkam dari program Java yang benar-benar dijalankan.</p>
+  </div>
+  <figure class="pemutar" data-demo="Ulang" data-otomatis><figcaption>Menjumlahkan 1 sampai 5</figcaption>{{demoContoh}}</figure>
+</section>
+
+<section class="lebar" id="jadwal" aria-labelledby="judul-jadwal">
+  <h2 id="judul-jadwal">Jadwal perjalanan</h2>
+  <p class="antar">Ikuti berurutan kalau baru mulai. Kalau sudah paham dasarnya, kamu boleh naik dari kota mana pun.</p>
+  <div class="jadwal">{{jadwal}}</div>
+</section>
+
+<section class="lebar" id="cap" aria-labelledby="judul-cap">
+  <div class="kepala-cap">
+    <div>
+      <h2 id="judul-cap">Kartu cap perjalanan</h2>
+      <p id="status-cap">Selesaikan kuis di setiap kota untuk mendapat capnya. Kemajuanmu tersimpan di browser ini.</p>
+    </div>
+    <button type="button" class="tombol kecil" id="ulangi" hidden>Mulai dari awal</button>
+  </div>
+  <ol class="kartu-cap"></ol>
+</section>
+
+<section class="lebar" id="ecocycle" aria-labelledby="judul-eco">
+  <h2 id="judul-eco">Dari terminal menjadi aplikasi</h2>
+  <p class="antar">EcoCycle adalah aplikasi bank sampah yang dibangun sedikit demi sedikit mengikuti materi. Geser garisnya untuk membandingkan versi pertama dengan versi desktopnya.</p>
+  <div class="banding" style="--potong:50%">
+    <img class="sesudah" data-asal="src/project_ecocycle/pertemuan_13/screenshot/02-Beranda.png" src="gambar/project_ecocycle-pertemuan_13-screenshot-02-Beranda.png" alt="EcoCycle versi Pertemuan 13: aplikasi desktop dengan menu, grafik, dan daftar setoran" loading="lazy">
+    <pre class="sebelum" aria-label="EcoCycle versi Pertemuan 03: program terminal"><span>================================
+       SELAMAT DATANG DI
+           ECOCYCLE
+================================
+1. Informasi EcoCycle
+2. Hitung Nilai Setoran Sampah
+3. Keluar
+Pilih menu: <b>2</b>
+
+=== JENIS SAMPAH ===
+1. Plastik
+2. Kertas
+3. Logam
+Pilih jenis sampah: <b>1</b>
+Masukkan berat sampah (kg): <b>4</b>
+
+=== HASIL SETORAN ===
+Jenis sampah : Plastik
+Berat        : 4.0 kg
+Harga per kg : Rp4000.0
+Nilai setoran: Rp16000.0</span></pre>
+    <span class="garis" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan versi terminal dan versi desktop">
+  </div>
+  <ol class="versi">
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_03"><b>03</b> Menu dan pemilihan jenis sampah</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_04"><b>04</b> Proses dipecah menjadi method</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_05"><b>05</b> Data setoran dijaga oleh class</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_06"><b>06</b> Kertas dan plastik punya class sendiri</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_07"><b>07</b> Object setoran dikelola di memori</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_08"><b>08</b> Botol PET mewarisi plastik</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_09"><b>09</b> Interface untuk sampah daur ulang</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_10"><b>10</b> Semua setoran lewat satu tipe</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_11"><b>11</b> Salah input tidak lagi fatal</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_12"><b>12</b> Banyak nasabah dan riwayat</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_13"><b>13</b> Menjadi aplikasi desktop Swing</a></li>
+    <li><a href="https://github.com/illhammf/belajar-java/tree/main/src/project_ecocycle/pertemuan_14"><b>14</b> JavaFX dan database PostgreSQL</a></li>
+  </ol>
+</section>
+
+<section class="lebar" id="mulai" aria-labelledby="judul-mulai">
+  <h2 id="judul-mulai">Jalankan di komputermu</h2>
+  <ol class="langkah">
+    <li><h3>Pasang JDK 25 dan VS Code</h3><p>Ikuti <a href="https://github.com/illhammf/belajar-java/blob/main/src/pertemuan_01/instalasi/README.md">panduan instalasi bergambar</a>. Cukup sekali.</p></li>
+    <li><h3>Ambil semua kodenya</h3><pre class="kode" data-salin><code>git clone https://github.com/illhammf/belajar-java.git
+cd belajar-java</code></pre></li>
+    <li><h3>Jalankan program pertama</h3><pre class="kode" data-salin><code>javac -d out -sourcepath src src/pertemuan_01/contoh/Mahasiswa.java
+java -cp out pertemuan_01.contoh.Mahasiswa</code></pre></li>
+  </ol>
+</section>
+</main>
+
+<footer class="kaki">
+  <p>Disusun oleh <strong>Ilham Firmansyah</strong> sebagai bahan belajar Java dan Pemrograman Berorientasi Objek.</p>
+  <p><a href="https://github.com/illhammf/belajar-java">Kode dan materi lengkap di GitHub</a></p>
+</footer>
+</body>
+</html>
