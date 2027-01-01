@@ -4,7 +4,7 @@ Repository ini merupakan dokumentasi pembelajaran **Java Programming** dan **Pem
 
 Repository ini dibuat sebagai media belajar, dokumentasi praktik pemrograman, sekaligus arsip perkembangan kemampuan dalam memahami dan mengimplementasikan bahasa pemrograman Java.
 
-Pembelajaran disusun secara bertahap, dimulai dari pengenalan Object-Oriented Programming, tipe data, variabel, method, expression, control statement, function, dan parameter. Selanjutnya, pembahasan berlanjut pada berbagai konsep OOP seperti encapsulation, memory management, inheritance, polymorphism, exception handling, dan materi lainnya sesuai dengan kurikulum perkuliahan.
+Pembelajaran disusun secara bertahap, dimulai dari pengenalan Object-Oriented Programming, tipe data, variabel, method, expression, control statement, function, dan parameter. Selanjutnya, pembahasan berlanjut pada berbagai konsep OOP seperti encapsulation, memory management, inheritance, polymorphism, exception handling, dan Java Collections Framework, hingga pembuatan aplikasi desktop menggunakan Java Swing dan JavaFX.
 
 Setiap materi dilengkapi dengan dokumentasi penjelasan, contoh implementasi kode, serta latihan atau kuis apabila tersedia. Dengan demikian, repository ini tidak hanya berfungsi sebagai tempat penyimpanan source code, tetapi juga sebagai referensi untuk memahami konsep pemrograman secara lebih terstruktur.
 
@@ -33,7 +33,7 @@ Berikut merupakan daftar materi yang dipelajari berdasarkan urutan pertemuan per
 | [Pertemuan 11](src/pertemuan_11/) | Exception Handling | ✅ |
 | [Pertemuan 12](src/pertemuan_12/) | Standard Template Library | ✅ |
 | [Pertemuan 13](src/pertemuan_13/) | Java GUI (Graphical User Interface) | ✅ |
-| [Pertemuan 14](src/pertemuan_14/) | Class Presentation and Course Review | ⏳ |
+| [Pertemuan 14](src/pertemuan_14/) | JavaFX GUI (Maven, CSS, dan FXML) | ✅ |
 
 > Materi setiap pertemuan akan diperbarui secara bertahap mengikuti proses pembelajaran dan materi perkuliahan.
 
@@ -57,10 +57,10 @@ Pertemuan 10  ████████████████████ 100%
 Pertemuan 11  ████████████████████ 100%
 Pertemuan 12  ████████████████████ 100%
 Pertemuan 13  ████████████████████ 100%
-Pertemuan 14  ░░░░░░░░░░░░░░░░░░░░   0%
+Pertemuan 14  ████████████████████ 100%
 ```
 
-**Progress pembelajaran: 13 dari 14 pertemuan (92,85%).**
+**Progress pembelajaran: 14 dari 14 pertemuan (100%).**
 
 > Progress akan diperbarui seiring bertambahnya materi, contoh program, latihan, dan dokumentasi setiap pertemuan.
 
@@ -104,7 +104,7 @@ Berikut merupakan tahapan pengembangan EcoCycle berdasarkan materi perkuliahan y
 | [11](src/project_ecocycle/pertemuan_11/) | Pengembangan Validasi dan Penanganan Kesalahan | Seluruh materi sebelumnya + Exception Handling | ✅ |
 | [12](src/project_ecocycle/pertemuan_12/) | Pengelolaan Data Nasabah, Katalog Sampah, dan Setoran | Seluruh materi sebelumnya + Standard Template Library (Java Collections Framework) | ✅ |
 | 13 | - | Materi Pertemuan 01–13 | ⏳ |
-| 14 | - | Materi Pertemuan 01–14 | ⏳ |
+| 14 | Aplikasi Desktop EcoCycle (rencana) | Seluruh materi sebelumnya + JavaFX GUI dan database PostgreSQL | ⏳ |
 
 **Keterangan status:**
 
@@ -134,6 +134,8 @@ Pembelajaran dan pengembangan project dalam repository ini menggunakan beberapa 
 | Java JDK 25 | Java Development Kit untuk kompilasi dan menjalankan program Java |
 | Visual Studio Code | Code editor untuk menulis dan mengelola source code |
 | Extension Pack for Java | Ekstensi pendukung pengembangan Java di Visual Studio Code |
+| Apache Maven | Build tool untuk mengelola library dan menjalankan project JavaFX pada Pertemuan 14 |
+| JavaFX 25 | Framework GUI untuk membangun aplikasi desktop, diunduh otomatis melalui Maven |
 | Git | Version control untuk mengelola perubahan source code |
 | GitHub | Platform untuk menyimpan dan mendokumentasikan repository |
 
@@ -142,6 +144,10 @@ Pembelajaran dan pengembangan project dalam repository ini menggunakan beberapa 
 Untuk memulai pembelajaran, silakan mengikuti panduan instalasi dan konfigurasi Java berikut:
 
 👉 [Panduan Instalasi Java & Visual Studio Code](src/pertemuan_01/instalasi/README.md)
+
+Khusus untuk materi JavaFX pada Pertemuan 14, diperlukan juga Apache Maven:
+
+👉 [Panduan Instalasi Apache Maven & JavaFX](src/pertemuan_14/00_instalasi/README.md)
 
 ---
 
@@ -164,7 +170,9 @@ Belajar Java/
 │   ├── pertemuan09/
 │   ├── pertemuan10/
 │   ├── pertemuan11/
-│   └── pertemuan12/
+│   ├── pertemuan12/
+│   ├── pertemuan13/
+│   └── pertemuan14/
 │
 ├── src/
 │   │
@@ -230,6 +238,18 @@ Belajar Java/
 │   │   ├── kuis/
 │   │   └── README.md
 │   │
+│   ├── pertemuan_13/
+│   │   ├── contoh/
+│   │   └── README.md
+│   │
+│   ├── pertemuan_14/
+│   │   ├── 00_instalasi/
+│   │   ├── src/main/
+│   │   │   ├── java/
+│   │   │   └── resources/
+│   │   ├── pom.xml
+│   │   └── README.md
+│   │
 │   └── project_ecocycle/
 │       ├── pertemuan_03/
 │       ├── pertemuan_04/
@@ -264,6 +284,8 @@ Setiap folder pertemuan dapat memiliki beberapa direktori dan file pendukung:
 - File lainnya — Source code atau dokumen pendukung sesuai kebutuhan materi.
 
 Tidak semua pertemuan harus memiliki struktur folder yang sama. Susunan direktori disesuaikan dengan karakteristik materi dan instruksi perkuliahan.
+
+Pertemuan 14 menggunakan struktur project Maven. Source code JavaFX berada di `src/main/java/`, file CSS dan FXML berada di `src/main/resources/`, dan konfigurasinya berada di `pom.xml`.
 
 **2. `src/project_ecocycle/`**
 
