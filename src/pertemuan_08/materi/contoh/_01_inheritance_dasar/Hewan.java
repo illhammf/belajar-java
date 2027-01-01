@@ -1,4 +1,4 @@
-package pertemuan_08.materi.contoh;
+package pertemuan_08.materi.contoh._01_inheritance_dasar;
 
 // Superclass (Kelas Induk)
 public class Hewan {

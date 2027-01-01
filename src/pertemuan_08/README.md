@@ -8,6 +8,8 @@ Materi dibagi menjadi dua pembahasan utama, yaitu **Inheritance Basic** pada ses
 
 Pembelajaran dilengkapi dengan contoh program Java, implementasi berbagai tipe inheritance, serta latihan melalui quiz dan penerapan inheritance ke dalam project yang telah dibuat.
 
+Contoh di folder ini mengikuti slide. Studi kasus yang lebih lengkap untuk jenis inheritance yang sama tersedia di [Pertemuan 09](../pertemuan_09/README.md).
+
 ## 📚 Daftar Isi
 
 - [Tujuan Pembelajaran](#-tujuan-pembelajaran)
@@ -21,7 +23,7 @@ Pembelajaran dilengkapi dengan contoh program Java, implementasi berbagai tipe i
 - [7. Multiple Inheritance Menggunakan Interface](#7-multiple-inheritance-menggunakan-interface)
 - [8. Quiz dan Tugas Praktik](#8-quiz-dan-tugas-praktik)
 - [Daftar File Program](#-daftar-file-program)
-- [Penjelasan Setiap File Java](#-penjelasan-setiap-file-java)
+- [Daftar Contoh Program](#-daftar-contoh-program)
 - [Cara Menjalankan Program](#-cara-menjalankan-program)
 - [Kesimpulan](#-kesimpulan)
 - [Referensi](#-referensi)
@@ -222,6 +224,8 @@ Dengan demikian, informasi umum mengenai karyawan dapat diletakkan pada kelas in
 
 Studi kasus ini menunjukkan bagaimana inheritance membantu mengurangi pengulangan kode dan membangun struktur program yang lebih terorganisasi.
 
+👉 [Jalankan contoh Employee](./materi/contoh/_02_employee/README.md)
+
 ---
 
 ## 5. Tipe-Tipe Inheritance di Java
@@ -261,6 +265,8 @@ class Two extends One {
 Pada contoh tersebut, `Two` mewarisi method `print_pbo()` dari kelas `One`.
 
 Dengan demikian, objek dari kelas `Two` dapat menggunakan method milik kelas `One` sekaligus method miliknya sendiri.
+
+👉 [Jalankan contoh Single Inheritance](./materi/contoh/_03_single_inheritance/README.md)
 
 ### B. Multilevel Inheritance
 
@@ -309,6 +315,8 @@ Pada contoh tersebut:
 - `Dua` juga menjadi superclass dari `Tiga`.
 - `Tiga` dapat menggunakan method yang diwariskan melalui kedua tingkat kelas sebelumnya.
 
+👉 [Jalankan contoh Multilevel Inheritance](./materi/contoh/_04_multilevel_inheritance/README.md)
+
 ### C. Hierarchical Inheritance
 
 **Hierarchical Inheritance** merupakan tipe inheritance ketika beberapa subclass diturunkan dari satu superclass yang sama.
@@ -354,6 +362,8 @@ Pada contoh tersebut, kelas `ControlStatement`, `Encapsulation`, dan `Inheritanc
 
 Setiap subclass dapat menggunakan method `print_PBO()` dan memiliki method tambahan masing-masing.
 
+👉 [Jalankan contoh Hierarchical Inheritance](./materi/contoh/_05_hierarchical_inheritance/README.md)
+
 ### D. Multiple Inheritance
 
 **Multiple Inheritance** merupakan konsep pewarisan ketika satu kelas memperoleh fitur dari lebih dari satu superclass.
@@ -370,7 +380,7 @@ class C extends A, B {
 
 Sebagai alternatif, Java menyediakan mekanisme interface untuk memungkinkan sebuah class mengimplementasikan beberapa kontrak sekaligus.
 
-Pembahasan implementasinya terdapat pada bagian Multiple Inheritance Menggunakan Interface.
+Pembahasan implementasinya terdapat pada bagian [Multiple Inheritance Menggunakan Interface](#7-multiple-inheritance-menggunakan-interface).
 
 ### E. Hybrid Inheritance
 
@@ -416,6 +426,8 @@ Contoh tersebut menggabungkan konsep Hierarchical Inheritance dan Multilevel Inh
 
 **Catatan:** Hybrid Inheritance tidak selalu membutuhkan Multiple Inheritance. Kombinasi beberapa pola pewarisan dapat dibangun menggunakan class Java tanpa harus mewarisi beberapa superclass sekaligus.
 
+👉 [Jalankan contoh Hybrid Inheritance](./materi/contoh/_07_hybrid_inheritance/README.md)
+
 ---
 
 ## 6. Method Overriding
@@ -447,6 +459,8 @@ Pada contoh tersebut, method `connectServer()` di kelas `Language` menggantikan 
 
 Annotation `@Override` digunakan untuk menunjukkan bahwa method tersebut dimaksudkan untuk melakukan overriding.
 
+👉 [Jalankan contoh Method Overriding](./materi/contoh/_08_method_overriding/README.md)
+
 ---
 
 ## 7. Multiple Inheritance Menggunakan Interface
@@ -476,12 +490,12 @@ Contoh implementasi:
 
 ```java
 interface Backend {
-    public void connectServer();
+    void connectServer();
 }
 
 class Frontend {
-    public void response(String text) {
-        System.out.println(text);
+    public void responsive(String bahasa) {
+        System.out.println(bahasa + " dapat digunakan sebagai frontend.");
     }
 }
 
@@ -490,7 +504,7 @@ class Language extends Frontend implements Backend {
 
     @Override
     public void connectServer() {
-        System.out.println(language + " dapat digunakan sebagai backend");
+        System.out.println(language + " dapat digunakan sebagai backend.");
     }
 }
 ```
@@ -498,14 +512,16 @@ class Language extends Frontend implements Backend {
 Penjelasan:
 
 1. `Backend` merupakan interface yang mendefinisikan method `connectServer()`.
-2. `Frontend` merupakan class yang memiliki method `response()`.
+2. `Frontend` merupakan class yang memiliki method `responsive()`.
 3. `Language` mewarisi class `Frontend` menggunakan `extends`.
 4. `Language` mengimplementasikan interface `Backend` menggunakan `implements`.
 5. Kelas `Language` menyediakan implementasi method `connectServer()`.
 
-Dengan demikian, objek `Language` dapat menggunakan method `response()` dari `Frontend` dan mengimplementasikan kemampuan yang didefinisikan oleh `Backend`.
+Dengan demikian, objek `Language` dapat menggunakan method `responsive()` dari `Frontend` dan mengimplementasikan kemampuan yang didefinisikan oleh `Backend`.
 
 **Hal penting:** Java hanya memperbolehkan sebuah class mewarisi satu superclass langsung, tetapi sebuah class dapat mengimplementasikan beberapa interface.
+
+👉 [Jalankan contoh Multiple Inheritance](./materi/contoh/_06_multiple_inheritance/README.md)
 
 ---
 
@@ -515,7 +531,7 @@ Pada bagian akhir materi PPT, terdapat tiga latihan quiz dan satu tugas implemen
 
 ### A. Quiz
 
-Mahasiswa diminta membuat program inheritance berdasarkan tiga studi kasus berikut:
+Mahasiswa diminta membuat program inheritance berdasarkan tiga studi kasus berikut. Jawaban dan penjelasannya tersedia di [README Kuis](./kuis/README.md).
 
 **1. Employee**
 
@@ -554,6 +570,14 @@ pertemuan_08/
 │
 ├── materi/
 │   ├── contoh/
+│   │   ├── _01_inheritance_dasar/
+│   │   ├── _02_employee/
+│   │   ├── _03_single_inheritance/
+│   │   ├── _04_multilevel_inheritance/
+│   │   ├── _05_hierarchical_inheritance/
+│   │   ├── _06_multiple_inheritance/
+│   │   ├── _07_hybrid_inheritance/
+│   │   └── _08_method_overriding/
 │   └── README.md
 │
 ├── kuis/
@@ -562,7 +586,8 @@ pertemuan_08/
 │   ├── soal3/
 │   └── README.md
 │
-└── README.md
+├── README.md
+└── Week 8-9 - Inheritance (Basic & Detail ).pdf
 ```
 
 Keterangan:
@@ -573,29 +598,26 @@ Keterangan:
 | `kuis/` | Berisi penyelesaian tiga latihan quiz mengenai Employee, Fruits, dan Person |
 | `README.md` | Dokumentasi utama materi pertemuan 8–9 |
 
-Setiap folder memiliki README tersendiri yang menjelaskan implementasi program, fungsi setiap file Java, serta cara menjalankannya.
+Setiap contoh memiliki README tersendiri yang menjelaskan fungsi setiap file Java, cara menjalankan, dan outputnya. Ketiga kuis dijelaskan dalam satu README.
 
 ---
 
-## 🧩 Penjelasan Setiap File Java
+## 🧩 Daftar Contoh Program
 
-Folder `materi/contoh/` berisi implementasi program berdasarkan contoh-contoh yang terdapat dalam materi perkuliahan.
+Pelajari contoh berikut sesuai urutan nomornya.
 
-Secara umum, program-program tersebut mencakup:
+| No. | Contoh | Class yang Digunakan |
+|---:|---|---|
+| 01 | [Inheritance Dasar](./materi/contoh/_01_inheritance_dasar/README.md) | `Hewan`, `Kucing` |
+| 02 | [Studi Kasus Employee](./materi/contoh/_02_employee/README.md) | `Employee`, `Lecturer` |
+| 03 | [Single Inheritance](./materi/contoh/_03_single_inheritance/README.md) | `One`, `Two` |
+| 04 | [Multilevel Inheritance](./materi/contoh/_04_multilevel_inheritance/README.md) | `Satu`, `Dua`, `Tiga` |
+| 05 | [Hierarchical Inheritance](./materi/contoh/_05_hierarchical_inheritance/README.md) | `PBO`, `ControlStatement`, `Encapsulation`, `Inheritance` |
+| 06 | [Multiple Inheritance dengan Interface](./materi/contoh/_06_multiple_inheritance/README.md) | `Backend`, `Frontend`, `Language` |
+| 07 | [Hybrid Inheritance](./materi/contoh/_07_hybrid_inheritance/README.md) | `Tata_surya`, `Bumi`, `Mars`, `Bulan` |
+| 08 | [Method Overriding](./materi/contoh/_08_method_overriding/README.md) | `Backend`, `Language` |
 
-1. Implementasi superclass dan subclass.
-2. Penggunaan keyword `extends`.
-3. Penerapan Single Inheritance.
-4. Penerapan Multilevel Inheritance.
-5. Penerapan Hierarchical Inheritance.
-6. Implementasi Multiple Inheritance menggunakan interface.
-7. Penerapan Hybrid Inheritance.
-8. Implementasi method overriding.
-9. Studi kasus Employee.
-
-Sementara itu, folder `kuis/` berisi implementasi tiga latihan yang diberikan pada slide terakhir materi.
-
-Penjelasan lebih terperinci mengenai nama file, fungsi setiap class, dan alur program dapat dilihat pada README masing-masing folder.
+Setelah itu, kerjakan tiga latihan di [README Kuis](./kuis/README.md).
 
 ---
 
@@ -620,9 +642,11 @@ Semua perintah berikut dijalankan dari direktori utama repository.
 ### A. Menjalankan Contoh
 
 ```bash
-javac -d out -sourcepath src src/pertemuan_08/materi/contoh/Kucing.java
-java -cp out pertemuan_08.materi.contoh.Kucing
+javac -d out -sourcepath src src/pertemuan_08/materi/contoh/_01_inheritance_dasar/Kucing.java
+java -cp out pertemuan_08.materi.contoh._01_inheritance_dasar.Kucing
 ```
+
+Perintah untuk contoh lainnya tersedia di README setiap contoh.
 
 ### B. Menjalankan Quiz 1 — Employee
 
