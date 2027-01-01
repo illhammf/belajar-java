@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- Kerangka aplikasi: menu di kiri, halaman yang sedang dibuka di kanan -->
+<BorderPane fx:id="akar"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.UtamaController"
+            styleClass="latar">
+
+    <!-- fx:define membuat objek yang tidak tampil, di sini ToggleGroup.
+         ToggleGroup memastikan hanya satu menu yang aktif. -->
+    <fx:define>
+        <ToggleGroup fx:id="grupMenu" />
+    </fx:define>
+
+    <left>
+        <VBox styleClass="panel-gelap" prefWidth="212" minWidth="212">
+            <VBox spacing="2">
+                <padding>
+                    <Insets top="18" right="20" bottom="12" left="20" />
+                </padding>
+                <Label text="EcoCycle" styleClass="merek" />
+                <Label text="Bank sampah" styleClass="teks-panel" />
+            </VBox>
+
+            <!-- userData berisi nama file FXML yang dibuka oleh menu tersebut -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="gulir-menu"
+                        VBox.vgrow="ALWAYS">
+                <VBox spacing="2">
+                    <padding>
+                        <Insets left="10" right="10" bottom="10" />
+                    </padding>
+
+                    <ToggleButton text="Beranda" userData="beranda" styleClass="menu" maxWidth="Infinity"
+                                  accessibleText="Kegiatan bank sampah sejauh ini"
+                                  toggleGroup="$grupMenu" onAction="#bukaMenu" selected="true">
+                        <graphic>
+                            <StackPane styleClass="wadah-ikon">
+                                <SVGPath styleClass="ikon-menu"
+                                         content="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                            </StackPane>
+                        </graphic>
+                    </ToggleButton>
+
+                    <Label text="Setiap hari" styleClass="judul-menu" />
+
+                    <ToggleButton text="Setoran" userData="setoran" styleClass="menu" maxWidth="Infinity"
+                                  accessibleText="Timbang, catat, dan cari setoran nasabah"
+                                  toggleGroup="$grupMenu" onAction="#bukaMenu">
+                        <graphic>
+                            <StackPane styleClass="wadah-ikon">
+                                <SVGPath styleClass="ikon-menu"
+                                         content="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
+                            </StackPane>
+                        </graphic>
+                    </ToggleButton>
+
+                    <ToggleButton text="Antrean daur ulang" userData="antrean" styleClass="menu" maxWidth="Infinity"
+                                  accessibleText="Setoran diproses menurut urutan masuknya"
+                                  toggleGroup="$grupMenu" onAction="#bukaMenu">
+                        <graphic>
+                            <StackPane styleClass="wadah-ikon">
+                                <SVGPath styleClass="ikon-menu"
+                                         content="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z" />
+                            </StackPane>
+                        </graphic>
+                    </ToggleButton>
+
+                    <ToggleButton text="Penjemputan" userData="penjemputan" styleClass="menu" maxWidth="Infinity"
+                                  accessibleText="Jadwal petugas ke alamat nasabah"
+                                  toggleGroup="$grupMenu" onAction="#bukaMenu">
+                        <graphic>
+                            <StackPane styleClass="wadah-ikon">
+                                <SVGPath styleClass="ikon-menu"
+                                         content="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                            </StackPane>
+                        </graphic>
+                    </ToggleButton>
+
+                    <Label text="Nasabah" styleClass="judul-menu" />
+
+                    <ToggleButton text="Data nasabah" userData="nasabah" styleClass="menu" maxWidth="Infinity"
+                                  accessibleText="Nama, kontak, dan saldo setiap nasabah"
+                                  toggleGroup="$grupMenu" onAction="#bukaMenu">
+                        <graphic>
+                            <StackPane styleClass="wadah-ikon">
+                                <SVGPath styleClass="ikon-menu"
+                                         content="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                            </StackPane>
+                        </graphic>
+                    </ToggleButton>
+
+                    <ToggleButton text="Saldo" userData="saldo" styleClass="menu" maxWidth="Infinity"
+                                  accessibleText="Riwayat uang masuk dan penarikan nasabah"
+                                  toggleGroup="$grupMenu" onAction="#bukaMenu">
+                        <graphic>
+                            <StackPane styleClass="wadah-ikon">
+                                <SVGPath styleClass="ikon-menu"
+                                         content="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+                            </StackPane>
+                        </graphic>
+                    </ToggleButton>
+
+                    <Label text="Pengelolaan" styleClass="judul-menu" />
+
+                    <ToggleButton text="Harga sampah" userData="jenis_sampah" styleClass="menu" maxWidth="Infinity"
+                                  accessibleText="Jenis sampah yang diterima dan harga per kilogramnya"
+                                  toggleGroup="$grupMenu" onAction="#bukaMenu">
+                        <graphic>
+                            <StackPane styleClass="wadah-ikon">
+                                <SVGPath styleClass="ikon-menu"
+                                         content="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z" />
+                            </StackPane>
+                        </graphic>
+                    </ToggleButton>
+
+                    <ToggleButton text="Laporan" userData="laporan" styleClass="menu" maxWidth="Infinity"
+                                  accessibleText="Ringkasan setoran menurut kategori dan nasabah"
+                                  toggleGroup="$grupMenu" onAction="#bukaMenu">
+                        <graphic>
+                            <StackPane styleClass="wadah-ikon">
+                                <SVGPath styleClass="ikon-menu"
+                                         content="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+                            </StackPane>
+                        </graphic>
+                    </ToggleButton>
+                </VBox>
+            </ScrollPane>
+
+            <VBox spacing="8" styleClass="kaki-menu">
+                <CheckBox fx:id="checkGelap" text="Mode gelap" onAction="#ubahTema" />
+                <VBox spacing="2">
+                    <Label text="Terhubung ke" styleClass="teks-panel" />
+                    <Label fx:id="labelDatabase" styleClass="judul-panel" />
+                </VBox>
+                <Button text="Ganti koneksi" styleClass="tombol-panel" onAction="#gantiKoneksi" />
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <!-- StackPane menumpuk notifikasi di atas halaman -->
+        <StackPane>
+            <BorderPane fx:id="tempatHalaman">
+                <top>
+                    <VBox spacing="2">
+                        <padding>
+                            <Insets top="20" right="28" bottom="16" left="28" />
+                        </padding>
+                        <Label fx:id="labelJudul" styleClass="judul-halaman" />
+                        <Label fx:id="labelKeterangan" styleClass="teks-redup" />
+                    </VBox>
+                </top>
+                <center>
+                    <Region />
+                </center>
+            </BorderPane>
+
+            <Label fx:id="labelNotifikasi" styleClass="notifikasi" visible="false"
+                   mouseTransparent="true" StackPane.alignment="TOP_RIGHT">
+                <StackPane.margin>
+                    <Insets top="24" right="28" />
+                </StackPane.margin>
+            </Label>
+        </StackPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Halaman Harga sampah (katalog) -->
+<HBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.JenisSampahController"
+      spacing="18">
+    <padding>
+        <Insets right="28" bottom="24" left="28" />
+    </padding>
+
+    <VBox minWidth="320" prefWidth="320">
+        <VBox spacing="12" styleClass="panel">
+            <Label fx:id="labelJudulForm" styleClass="judul-bagian" />
+
+            <VBox spacing="6">
+                <Label text="Kategori" styleClass="label-input" />
+                <ComboBox fx:id="comboKategori" maxWidth="Infinity" />
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Nama jenis" styleClass="label-input" />
+                <TextField fx:id="fieldNama" promptText="Contoh: Kardus" />
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Harga per kg (Rp)" styleClass="label-input" />
+                <TextField fx:id="fieldHarga" promptText="Contoh: 2.000" />
+            </VBox>
+
+            <CheckBox fx:id="checkAktif" text="Diterima untuk setoran baru" />
+
+            <Label text="Harga baru berlaku untuk setoran berikutnya. Setoran lama tetap memakai harga saat dicatat."
+                   styleClass="teks-redup" wrapText="true" />
+
+            <Label fx:id="labelPesan" styleClass="pesan" wrapText="true" visible="false" managed="false" />
+
+            <HBox spacing="10">
+                <Button fx:id="tombolSimpan" defaultButton="true" styleClass="tombol-utama" onAction="#simpanJenis" />
+                <Button fx:id="tombolBatal" onAction="#bersihkanForm" />
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <VBox spacing="12" styleClass="panel" HBox.hgrow="ALWAYS">
+        <HBox spacing="10">
+            <TextField fx:id="fieldCari" promptText="Cari jenis sampah" HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="comboSaring" minWidth="-Infinity" />
+        </HBox>
+
+        <TableView fx:id="tabel" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="kolomKategori" text="Kategori" minWidth="104" prefWidth="104" maxWidth="104" />
+                <TableColumn fx:id="kolomNama" text="Jenis" minWidth="85" prefWidth="240" />
+                <TableColumn fx:id="kolomHarga" text="Harga per kg" minWidth="104" prefWidth="104" maxWidth="104" />
+                <TableColumn fx:id="kolomAktif" text="Status" minWidth="90" prefWidth="90" maxWidth="90" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
+            </columnResizePolicy>
+            <placeholder>
+                <Label text="Tidak ada jenis sampah yang cocok." styleClass="teks-redup" />
+            </placeholder>
+        </TableView>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="labelRingkasan" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="tombolUbah" text="Ubah" onAction="#ubahJenis" />
+            <Button fx:id="tombolHapus" text="Hapus" styleClass="tombol-bahaya" onAction="#hapusJenis" />
+        </HBox>
+    </VBox>
+</HBox>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Halaman Setoran: form di kiri, daftar setoran di kanan -->
+<HBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.SetoranController"
+      spacing="18">
+    <padding>
+        <Insets right="28" bottom="24" left="28" />
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="grupKategori" />
+    </fx:define>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="gulir-halaman"
+                minWidth="330" prefWidth="330">
+        <VBox spacing="14">
+
+            <!-- Timbangan: nilainya berubah langsung ketika berat diketik -->
+            <VBox styleClass="timbangan" spacing="2">
+                <HBox spacing="8" alignment="BASELINE_LEFT">
+                    <Label fx:id="labelBerat" text="0,00" styleClass="timbangan-utama" />
+                    <Label text="kg" styleClass="timbangan-satuan" />
+                </HBox>
+                <HBox alignment="BASELINE_LEFT">
+                    <Label fx:id="labelHarga" text="x Rp0 per kg" styleClass="timbangan-judul" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="labelNilai" text="Rp0" styleClass="timbangan-angka" />
+                </HBox>
+            </VBox>
+
+            <VBox spacing="12" styleClass="panel">
+                <Label fx:id="labelJudulForm" styleClass="judul-bagian" />
+
+                <VBox spacing="6">
+                    <Label text="Nasabah" styleClass="label-input" />
+                    <ComboBox fx:id="comboNasabah" promptText="Pilih nasabah" maxWidth="Infinity" />
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Kategori" styleClass="label-input" />
+                    <HBox styleClass="grup-tombol">
+                        <ToggleButton fx:id="toggleKertas" text="Kertas" selected="true"
+                                      toggleGroup="$grupKategori" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                            <graphic><Region styleClass="kotak-warna, warna-kertas" /></graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="togglePlastik" text="Plastik"
+                                      toggleGroup="$grupKategori" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                            <graphic><Region styleClass="kotak-warna, warna-plastik" /></graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="togglePet" text="Botol PET"
+                                      toggleGroup="$grupKategori" maxWidth="Infinity" HBox.hgrow="ALWAYS">
+                            <graphic><Region styleClass="kotak-warna, warna-botol-pet" /></graphic>
+                        </ToggleButton>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Jenis sampah" styleClass="label-input" />
+                    <ComboBox fx:id="comboJenis" promptText="Pilih jenis sampah" maxWidth="Infinity" />
+                </VBox>
+
+                <GridPane hgap="12" vgap="6">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50" />
+                        <ColumnConstraints percentWidth="50" />
+                    </columnConstraints>
+                    <Label text="Berat (kg)" styleClass="label-input" />
+                    <Label text="Harga per kg (Rp)" styleClass="label-input" GridPane.columnIndex="1" />
+                    <TextField fx:id="fieldBerat" promptText="Contoh: 2,5" GridPane.rowIndex="1" />
+                    <TextField fx:id="fieldHarga" promptText="Sesuai katalog" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                </GridPane>
+
+                <Label fx:id="labelPesan" styleClass="pesan" wrapText="true" visible="false" managed="false" />
+
+                <HBox spacing="10">
+                    <Button fx:id="tombolSimpan" defaultButton="true" styleClass="tombol-utama" onAction="#simpanSetoran" />
+                    <Button fx:id="tombolBatal" onAction="#bersihkanForm" />
+                </HBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+
+    <VBox spacing="12" styleClass="panel" HBox.hgrow="ALWAYS">
+        <HBox spacing="10">
+            <TextField fx:id="fieldCari" promptText="Cari nasabah atau jenis sampah" HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="comboKategori" minWidth="-Infinity" />
+            <ComboBox fx:id="comboStatus" minWidth="-Infinity" />
+        </HBox>
+
+        <TableView fx:id="tabel" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="kolomNasabah" text="Nasabah" minWidth="85" prefWidth="160" />
+                <TableColumn fx:id="kolomSampah" text="Sampah" minWidth="85" prefWidth="180" />
+                <TableColumn fx:id="kolomBerat" text="Berat" minWidth="84" prefWidth="84" maxWidth="84" />
+                <TableColumn fx:id="kolomNilai" text="Nilai" minWidth="90" prefWidth="90" maxWidth="90" />
+                <TableColumn fx:id="kolomStatus" text="Status" minWidth="102" prefWidth="102" maxWidth="102" />
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
+            </columnResizePolicy>
+            <placeholder>
+                <Label text="Tidak ada setoran untuk ditampilkan." styleClass="teks-redup" />
+            </placeholder>
+        </TableView>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="labelRingkasan" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="tombolUbah" text="Ubah" disable="true" onAction="#ubahSetoran" />
+            <Button fx:id="tombolHapus" text="Hapus" disable="true" styleClass="tombol-bahaya" onAction="#hapusSetoran" />
+        </HBox>
+    </VBox>
+</HBox>

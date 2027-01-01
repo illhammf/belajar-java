@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Halaman Laporan -->
+<VBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.LaporanController"
+      spacing="16">
+    <padding>
+        <Insets right="28" bottom="24" left="28" />
+    </padding>
+
+    <!-- Penyaring periode berlaku untuk seluruh isi halaman -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="comboPeriode" minWidth="-Infinity" />
+        <DatePicker fx:id="pilihDari" prefWidth="140" />
+        <Label text="sampai" />
+        <DatePicker fx:id="pilihSampai" prefWidth="140" />
+        <Button text="Tampilkan" onAction="#muatData" minWidth="-Infinity" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Ekspor CSV" styleClass="tombol-utama" onAction="#eksporCsv" minWidth="-Infinity" />
+    </HBox>
+
+    <Label fx:id="labelPesan" styleClass="pesan" visible="false" managed="false" />
+
+    <HBox spacing="18">
+        <VBox styleClass="timbangan" spacing="2" minWidth="320" prefWidth="320">
+            <Label text="Terkumpul pada periode ini" styleClass="timbangan-judul" />
+            <HBox spacing="8" alignment="BASELINE_LEFT">
+                <Label fx:id="labelBerat" text="0,00" styleClass="timbangan-utama" />
+                <Label text="kg" styleClass="timbangan-satuan" />
+            </HBox>
+            <Label fx:id="labelNilai" text="Rp0" styleClass="timbangan-angka" />
+            <Label fx:id="labelJumlah" styleClass="timbangan-judul" />
+        </VBox>
+
+        <VBox spacing="14" styleClass="panel" HBox.hgrow="ALWAYS">
+            <Label text="Berat menurut kategori" styleClass="judul-bagian" />
+            <VBox fx:id="grafikKategori" spacing="12" />
+        </VBox>
+    </HBox>
+
+    <HBox spacing="18" VBox.vgrow="ALWAYS">
+        <VBox spacing="10" styleClass="panel" prefWidth="100" HBox.hgrow="ALWAYS">
+            <Label text="Rincian kategori" styleClass="judul-bagian" />
+            <TableView fx:id="tabelKategori" prefWidth="100" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="kolomKategori" text="Kategori" prefWidth="120" />
+                    <TableColumn fx:id="kolomKategoriJumlah" text="Setoran" prefWidth="75" />
+                    <TableColumn fx:id="kolomKategoriBerat" text="Berat" prefWidth="95" />
+                    <TableColumn fx:id="kolomKategoriNilai" text="Nilai" prefWidth="100" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="10" styleClass="panel" prefWidth="100" HBox.hgrow="ALWAYS">
+            <Label text="Nasabah dengan setoran terberat" styleClass="judul-bagian" />
+            <TableView fx:id="tabelNasabah" prefWidth="100" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="kolomNasabah" text="Nasabah" prefWidth="130" />
+                    <TableColumn fx:id="kolomNasabahJumlah" text="Setoran" prefWidth="75" />
+                    <TableColumn fx:id="kolomNasabahBerat" text="Berat" prefWidth="95" />
+                    <TableColumn fx:id="kolomNasabahNilai" text="Nilai" prefWidth="100" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN" />
+                </columnResizePolicy>
+                <placeholder>
+                    <Label text="Tidak ada setoran pada periode ini." styleClass="teks-redup" />
+                </placeholder>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

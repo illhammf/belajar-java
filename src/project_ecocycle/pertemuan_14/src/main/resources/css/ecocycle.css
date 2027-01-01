@@ -1,0 +1,717 @@
+/* =====================================================================
+   EcoCycle - tampilan aplikasi
+
+   Ciri khasnya adalah panel timbangan digital (.timbangan), yaitu alat
+   yang selalu dipakai di bank sampah. Bagian lain sengaja dibuat tenang.
+   ===================================================================== */
+
+/* 1. Variabel warna. Mengganti warna cukup dilakukan di bagian ini. */
+.root {
+    -hijau: #2E7D32;
+    -hijau-tua: #17402A;
+    -hijau-teks: #256B2A;
+    -latar: #EDF2EC;
+    -permukaan: #FFFFFF;
+    -teks: #18271C;
+    -redup: #566558;
+    -garis: #D2DDD2;
+    -pilih: #DCEBDD;
+    -bahaya: #B3261E;
+    -waspada: #FFF3D6;
+    -waspada-teks: #6B4700;
+
+    /* Warna setiap kategori mengikuti materialnya: kardus, plastik, botol.
+       Ketiganya tetap dapat dibedakan oleh pengguna buta warna. */
+    -kertas: #B0702F;
+    -plastik: #2A6FC9;
+    -botol-pet: #0E9384;
+
+    /* Variabel bawaan JavaFX, memengaruhi ComboBox, DatePicker, dan lainnya */
+    -fx-base: -permukaan;
+    -fx-background: -latar;
+    -fx-control-inner-background: -permukaan;
+    -fx-accent: -hijau;
+    -fx-selection-bar-non-focused: -pilih;
+    -fx-focus-color: -hijau;
+    -fx-faint-focus-color: transparent;
+    -fx-text-background-color: -teks;
+    -fx-font-size: 13px;
+}
+
+/* 2. Mode gelap hanya mengganti nilai variabel */
+.root.gelap {
+    -hijau: #3E9644;
+    -hijau-tua: #0D1F15;
+    -hijau-teks: #8FD694;
+    -latar: #131C16;
+    -permukaan: #1B2A20;
+    -teks: #E6EFE6;
+    -redup: #A3B3A5;
+    -garis: #34463A;
+    -pilih: #284231;
+    -bahaya: #FF9087;
+    -waspada: #3D3113;
+    -waspada-teks: #FFDE9C;
+
+    -kertas: #C4833F;
+    -plastik: #4C8DE8;
+    -botol-pet: #1FA594;
+}
+
+/* 3. Latar dan teks */
+.latar,
+.dialog-pane {
+    -fx-background-color: -latar;
+}
+
+.label,
+.check-box {
+    -fx-text-fill: -teks;
+}
+
+.judul-halaman {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+
+.judul-bagian {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.label-input {
+    -fx-text-fill: -redup;
+}
+
+.teks-tebal {
+    -fx-font-weight: bold;
+}
+
+.teks-redup {
+    -fx-text-fill: -redup;
+}
+
+.teks-kecil {
+    -fx-text-fill: -redup;
+    -fx-font-size: 12px;
+    -fx-graphic-text-gap: 6;
+}
+
+/* 4. Panel isi */
+.panel {
+    -fx-background-color: -permukaan;
+    -fx-background-radius: 6;
+    -fx-border-color: -garis;
+    -fx-border-radius: 6;
+    -fx-padding: 18;
+}
+
+.panel-peringatan {
+    -fx-background-color: -waspada;
+    -fx-background-radius: 6;
+    -fx-padding: 10 12 10 18;
+}
+
+.panel-peringatan > .label {
+    -fx-text-fill: -waspada-teks;
+}
+
+.baris-daftar {
+    -fx-padding: 9 0;
+    -fx-border-color: -garis transparent transparent transparent;
+}
+
+.baris-daftar:first-child {
+    -fx-border-color: transparent;
+}
+
+.nomor-urut {
+    -fx-min-width: 26;
+    -fx-min-height: 26;
+    -fx-alignment: center;
+    -fx-background-color: -pilih;
+    -fx-background-radius: 13;
+    -fx-font-weight: bold;
+}
+
+/* 5. Panel timbangan digital */
+.timbangan {
+    -fx-background-color: #0F2418;
+    -fx-background-radius: 10;
+    -fx-padding: 18 22;
+}
+
+/* Di mode gelap, garis tepi memisahkan panel dari latar yang sama gelapnya */
+.root.gelap .timbangan {
+    -fx-border-color: -garis;
+    -fx-border-radius: 10;
+}
+
+/* Lebar setiap angka Consolas sama, sehingga tampilan tidak bergeser
+   ketika berat sedang diketik. */
+.timbangan-utama,
+.timbangan-satuan,
+.timbangan-angka {
+    -fx-font-family: "Consolas";
+    -fx-text-fill: #B7F2BC;
+}
+
+.timbangan-utama {
+    -fx-font-size: 42px;
+}
+
+.timbangan-satuan {
+    -fx-font-size: 20px;
+}
+
+.timbangan-angka {
+    -fx-font-size: 21px;
+    -fx-text-fill: white;
+}
+
+.timbangan-judul {
+    -fx-text-fill: #A9C4AF;
+}
+
+/* 6. Panel gelap: menu samping dan halaman koneksi */
+.panel-gelap {
+    -fx-background-color: -hijau-tua;
+}
+
+.merek,
+.merek-besar,
+.judul-panel,
+.nomor-panel {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.merek {
+    -fx-font-size: 22px;
+}
+
+.merek-besar {
+    -fx-font-size: 40px;
+}
+
+.teks-panel {
+    -fx-text-fill: #BCD3C1;
+}
+
+.nomor-panel {
+    -fx-min-width: 28;
+    -fx-min-height: 28;
+    -fx-alignment: center;
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-background-radius: 14;
+}
+
+.judul-menu {
+    -fx-text-fill: #9DB9A4;
+    -fx-padding: 9 12 2 12;
+}
+
+.menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-text-fill: #DDEBE0;
+    -fx-alignment: center-left;
+    -fx-graphic-text-gap: 12;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+
+.menu:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.menu:selected {
+    -fx-background-color: rgba(255, 255, 255, 0.17);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Garis tepi menunjukkan menu yang aktif ketika memakai tombol Tab */
+.menu:focus-visible {
+    -fx-border-color: #B7F2BC;
+    -fx-border-radius: 6;
+}
+
+/* Lebar setiap gambar ikon berbeda. Wadahnya dibuat sama agar teks rata. */
+.wadah-ikon {
+    -fx-min-width: 20;
+    -fx-min-height: 20;
+    -fx-max-width: 20;
+    -fx-max-height: 20;
+}
+
+.ikon-menu {
+    -fx-fill: #BCD3C1;
+    -fx-scale-x: 0.8;
+    -fx-scale-y: 0.8;
+}
+
+.menu:selected .ikon-menu {
+    -fx-fill: #B7F2BC;
+}
+
+.kaki-menu {
+    -fx-padding: 12 20 14 20;
+    -fx-border-color: rgba(255, 255, 255, 0.14) transparent transparent transparent;
+}
+
+.kaki-menu .check-box {
+    -fx-text-fill: white;
+}
+
+/* 7. Tombol */
+.button {
+    -fx-background-color: -permukaan;
+    -fx-background-radius: 6;
+    -fx-border-color: -garis;
+    -fx-border-radius: 6;
+    -fx-text-fill: -teks;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -pilih;
+}
+
+.button:focused {
+    -fx-border-color: -hijau;
+}
+
+.tombol-utama {
+    -fx-background-color: -hijau;
+    -fx-border-color: -hijau;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.tombol-utama:hover {
+    -fx-background-color: derive(-hijau, -18%);
+}
+
+.tombol-utama:focused {
+    -fx-border-color: -teks;
+}
+
+.tombol-bahaya {
+    -fx-text-fill: -bahaya;
+}
+
+.tombol-timbangan {
+    -fx-background-color: #B7F2BC;
+    -fx-border-color: #B7F2BC;
+    -fx-text-fill: #0F2418;
+    -fx-font-weight: bold;
+    -fx-padding: 10 18;
+}
+
+.tombol-timbangan:hover {
+    -fx-background-color: white;
+}
+
+.tombol-panel {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255, 255, 255, 0.35);
+    -fx-text-fill: white;
+    -fx-padding: 6 12;
+}
+
+.tombol-panel:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+}
+
+.tombol-panel:focused {
+    -fx-border-color: #B7F2BC;
+}
+
+/* Pilihan kategori: tiga tombol yang menyatu */
+.grup-tombol > .toggle-button {
+    -fx-background-color: -permukaan;
+    -fx-background-radius: 0;
+    -fx-border-color: -garis;
+    -fx-border-width: 1 1 1 0;
+    -fx-text-fill: -teks;
+    -fx-padding: 8 6;
+    -fx-cursor: hand;
+}
+
+.grup-tombol > .toggle-button:first-child {
+    -fx-background-radius: 6 0 0 6;
+    -fx-border-radius: 6 0 0 6;
+    -fx-border-width: 1;
+}
+
+.grup-tombol > .toggle-button:last-child {
+    -fx-background-radius: 0 6 6 0;
+    -fx-border-radius: 0 6 6 0;
+}
+
+.grup-tombol > .toggle-button:selected {
+    -fx-background-color: -pilih;
+    -fx-font-weight: bold;
+}
+
+.grup-tombol > .toggle-button:focus-visible {
+    -fx-border-color: -hijau;
+    -fx-border-width: 1;
+}
+
+/* 8. Input */
+.text-field,
+.text-area,
+.combo-box,
+.date-picker {
+    -fx-background-color: -permukaan;
+    -fx-background-radius: 6;
+    -fx-border-color: -garis;
+    -fx-border-radius: 6;
+    -fx-text-fill: -teks;
+    -fx-prompt-text-fill: -redup;
+}
+
+.text-field {
+    -fx-padding: 8 10;
+}
+
+.text-area > .scroll-pane,
+.text-area > .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.text-area .content {
+    -fx-background-color: transparent;
+    -fx-padding: 8 10;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 8 10;
+}
+
+.combo-box > .list-cell,
+.combo-box-popup .list-cell {
+    -fx-text-fill: -teks;
+}
+
+.combo-box > .list-cell:empty {
+    -fx-text-fill: -redup;
+}
+
+.combo-box-popup .list-cell:filled:hover,
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -pilih;
+}
+
+/* Input di dalam DatePicker sudah memakai garis tepi induknya */
+.date-picker > .text-field,
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.text-field:focused,
+.text-area:focused,
+.combo-box:focused,
+.date-picker:focused,
+.date-picker:focus-within {
+    -fx-border-color: -hijau;
+}
+
+.date-picker > .text-field:focused {
+    -fx-border-color: transparent;
+}
+
+.check-box > .box {
+    -fx-background-color: -permukaan;
+    -fx-background-radius: 4;
+    -fx-border-color: -redup;
+    -fx-border-radius: 4;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: -hijau;
+    -fx-border-color: -hijau;
+}
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: white;
+}
+
+.check-box:focused > .box {
+    -fx-border-color: -hijau-teks;
+}
+
+/* Kotak centang di panel gelap memakai garis terang agar terlihat */
+.kaki-menu .check-box > .box,
+.kaki-menu .check-box:focused > .box {
+    -fx-background-color: transparent;
+    -fx-border-color: #B7F2BC;
+}
+
+.kaki-menu .check-box:selected > .box {
+    -fx-background-color: -hijau;
+}
+
+/* Kalender yang muncul dari DatePicker */
+.date-picker-popup .month-year-pane,
+.date-picker-popup .day-name-cell {
+    -fx-background-color: -latar;
+    -fx-text-fill: -redup;
+}
+
+.date-picker-popup .spinner > .button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 6 8;
+}
+
+.date-picker-popup .left-arrow,
+.date-picker-popup .right-arrow {
+    -fx-background-color: -teks;
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: -garis;
+}
+
+.date-picker-popup .day-cell {
+    -fx-border-color: -garis;
+}
+
+/* Pesan di form. :salah diaktifkan dari HalamanController. */
+.pesan {
+    -fx-text-fill: -hijau-teks;
+}
+
+.pesan:salah {
+    -fx-text-fill: -bahaya;
+}
+
+/* 9. Tabel */
+.table-view {
+    -fx-background-color: -permukaan;
+    -fx-border-color: -garis;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: -latar;
+    -fx-size: 34;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -redup;
+    -fx-font-weight: normal;
+    -fx-alignment: center-left;
+    -fx-padding: 0 8;
+}
+
+.table-view .kolom-angka.column-header .label {
+    -fx-alignment: center-right;
+}
+
+.table-row-cell {
+    -fx-background-color: -permukaan;
+    -fx-border-color: transparent transparent -garis transparent;
+    -fx-cell-size: 36;
+}
+
+.table-row-cell:empty {
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: derive(-pilih, 35%);
+}
+
+.root.gelap .table-row-cell:filled:hover {
+    -fx-background-color: derive(-pilih, -20%);
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: -pilih;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-cell {
+    -fx-text-fill: -teks;
+    -fx-alignment: center-left;
+    -fx-padding: 5 8;
+}
+
+.table-cell.kolom-angka {
+    -fx-alignment: center-right;
+}
+
+/* 10. Status. Warna selalu disertai teks, tidak pernah warna saja. */
+.status {
+    -fx-background-color: -latar;
+    -fx-background-radius: 4;
+    -fx-padding: 2 8;
+}
+
+.status-menunggu,
+.status-dijadwalkan {
+    -fx-background-color: -waspada;
+    -fx-text-fill: -waspada-teks;
+}
+
+.status-selesai {
+    -fx-background-color: -pilih;
+    -fx-text-fill: -hijau-teks;
+}
+
+.status-dibatalkan {
+    -fx-text-fill: -redup;
+}
+
+/* 11. Grafik dan warna kategori */
+.kotak-warna {
+    -fx-min-width: 11;
+    -fx-min-height: 11;
+    -fx-max-width: 11;
+    -fx-max-height: 11;
+    -fx-background-radius: 3;
+}
+
+.batang {
+    -fx-background-radius: 0 4 4 0;
+}
+
+.jalur-batang {
+    -fx-background-color: -latar;
+    -fx-min-height: 14;
+    -fx-max-height: 14;
+}
+
+.warna-kertas {
+    -fx-background-color: -kertas;
+}
+
+.warna-plastik {
+    -fx-background-color: -plastik;
+}
+
+.warna-botol-pet {
+    -fx-background-color: -botol-pet;
+}
+
+.chart,
+.chart-plot-background {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.chart-bar {
+    -fx-background-color: -hijau;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.chart-bar:hover {
+    -fx-background-color: derive(-hijau, -18%);
+}
+
+.axis {
+    -fx-tick-label-fill: -redup;
+    -fx-tick-mark-visible: false;
+}
+
+.chart-vertical-grid-lines,
+.chart-vertical-zero-line,
+.chart-alternative-row-fill {
+    -fx-stroke: transparent;
+    -fx-fill: transparent;
+}
+
+.chart-horizontal-grid-lines,
+.chart-horizontal-zero-line {
+    -fx-stroke: -garis;
+    -fx-stroke-dash-array: none;
+}
+
+/* 12. Area gulir, notifikasi, tooltip, dan dialog */
+
+/* Bilah gulir tipis tanpa tombol panah */
+.scroll-bar,
+.scroll-bar > .track,
+.scroll-bar > .track-background {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 12;
+    -fx-padding: 2;
+}
+
+.scroll-bar:horizontal {
+    -fx-pref-height: 12;
+    -fx-padding: 2;
+}
+
+.scroll-bar > .increment-button,
+.scroll-bar > .decrement-button,
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: none;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: derive(-redup, 45%);
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar > .thumb:hover {
+    -fx-background-color: -redup;
+}
+
+.root.gelap .scroll-bar > .thumb {
+    -fx-background-color: -garis;
+}
+
+.gulir-halaman,
+.gulir-halaman > .viewport,
+.gulir-menu,
+.gulir-menu > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.notifikasi {
+    -fx-background-color: #0F2418;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-padding: 12 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 14, 0, 0, 3);
+}
+
+.tooltip {
+    -fx-background-color: #0F2418;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 6 10;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -latar;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+.dialog-pane > .content.label {
+    -fx-wrap-text: true;
+}

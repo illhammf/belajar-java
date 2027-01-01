@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Halaman Antrean daur ulang: giliran terdepan di kiri, sisanya di kanan -->
+<HBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.AntreanController"
+      spacing="18">
+    <padding>
+        <Insets right="28" bottom="24" left="28" />
+    </padding>
+
+    <VBox minWidth="420" prefWidth="460" alignment="TOP_LEFT">
+
+        <VBox fx:id="panelGiliran" spacing="16" styleClass="panel" visible="false" managed="false">
+            <Label text="Giliran sekarang" styleClass="judul-bagian" />
+
+            <HBox alignment="BASELINE_LEFT">
+                <Label fx:id="labelNasabah" styleClass="judul-halaman" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="labelBerat" styleClass="judul-halaman" minWidth="-Infinity" />
+            </HBox>
+
+            <VBox spacing="4">
+                <Label fx:id="labelKategori" />
+                <Label fx:id="labelRincian" wrapText="true" />
+                <Label fx:id="labelWaktu" styleClass="teks-redup" />
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Langkah daur ulang" styleClass="label-input" />
+                <VBox fx:id="daftarLangkah" />
+            </VBox>
+
+            <Button text="Tandai selesai diproses" defaultButton="true"
+                    styleClass="tombol-utama" onAction="#prosesTerdepan" />
+        </VBox>
+
+        <VBox fx:id="panelKosong" spacing="12" styleClass="panel" visible="false" managed="false">
+            <Label text="Antrean kosong" styleClass="judul-bagian" />
+            <Label wrapText="true" text="Semua setoran sudah diproses. Setoran baru otomatis masuk ke antrean ini." />
+            <Button text="Catat setoran" onAction="#catatSetoran" />
+        </VBox>
+    </VBox>
+
+    <VBox spacing="12" styleClass="panel" HBox.hgrow="ALWAYS">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <VBox spacing="2">
+                <Label text="Berikutnya" styleClass="judul-bagian" />
+                <Label fx:id="labelJumlah" styleClass="teks-redup" wrapText="true" />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="tombolProsesSemua" text="Proses semua" onAction="#prosesSemua" minWidth="-Infinity" />
+        </HBox>
+
+        <ScrollPane fitToWidth="true" styleClass="gulir-halaman" VBox.vgrow="ALWAYS">
+            <VBox fx:id="daftarAntrean" />
+        </ScrollPane>
+    </VBox>
+</HBox>

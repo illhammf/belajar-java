@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Halaman pertama: menghubungkan aplikasi dengan PostgreSQL -->
+<HBox xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.KoneksiController"
+      styleClass="latar">
+
+    <!-- Kiri: hal yang perlu disiapkan -->
+    <VBox styleClass="panel-gelap" spacing="26" alignment="CENTER_LEFT"
+          minWidth="420" prefWidth="480">
+        <padding>
+            <Insets top="40" right="48" bottom="40" left="48" />
+        </padding>
+
+        <VBox spacing="6">
+            <Label text="EcoCycle" styleClass="merek-besar" />
+            <Label text="Catatan bank sampah, dari timbangan sampai saldo nasabah."
+                   styleClass="teks-panel" wrapText="true" />
+        </VBox>
+
+        <VBox spacing="18">
+            <HBox spacing="14">
+                <Label text="1" styleClass="nomor-panel" />
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Pastikan PostgreSQL berjalan" styleClass="judul-panel" />
+                    <Label wrapText="true" styleClass="teks-panel"
+                           text="Di Windows, servis postgresql-x64-17 biasanya menyala otomatis bersama komputer." />
+                </VBox>
+            </HBox>
+            <HBox spacing="14">
+                <Label text="2" styleClass="nomor-panel" />
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Siapkan database ecocycle" styleClass="judul-panel" />
+                    <Label wrapText="true" styleClass="teks-panel"
+                           text="Buat satu kali di pgAdmin. Jika belum ada, tombol untuk membuatnya akan muncul di form." />
+                </VBox>
+            </HBox>
+            <HBox spacing="14">
+                <Label text="3" styleClass="nomor-panel" />
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Masukkan password" styleClass="judul-panel" />
+                    <Label wrapText="true" styleClass="teks-panel"
+                           text="Gunakan password yang dibuat ketika memasang PostgreSQL. Tabelnya dibuat otomatis oleh aplikasi." />
+                </VBox>
+            </HBox>
+        </VBox>
+    </VBox>
+
+    <!-- Kanan: form koneksi -->
+    <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+        <VBox spacing="16" maxWidth="420">
+            <Label text="Hubungkan ke PostgreSQL" styleClass="judul-halaman" />
+
+            <GridPane hgap="12" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" />
+                    <ColumnConstraints minWidth="110" prefWidth="110" />
+                </columnConstraints>
+
+                <Label text="Host" styleClass="label-input" />
+                <Label text="Port" styleClass="label-input" GridPane.columnIndex="1" />
+                <TextField fx:id="fieldHost" GridPane.rowIndex="1" />
+                <TextField fx:id="fieldPort" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+            </GridPane>
+
+            <VBox spacing="6">
+                <Label text="Nama database" styleClass="label-input" />
+                <TextField fx:id="fieldDatabase" />
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Nama pengguna" styleClass="label-input" />
+                <TextField fx:id="fieldPengguna" />
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Password" styleClass="label-input" />
+                <PasswordField fx:id="fieldPassword" />
+            </VBox>
+
+            <CheckBox fx:id="checkIngat" text="Ingat password di komputer ini" selected="true" />
+
+            <Label fx:id="labelPesan" styleClass="pesan" wrapText="true"
+                   visible="false" managed="false" />
+
+            <HBox spacing="10">
+                <!-- defaultButton membuat tombol ini berjalan ketika Enter ditekan -->
+                <Button fx:id="tombolHubungkan" text="Hubungkan" defaultButton="true"
+                        styleClass="tombol-utama" onAction="#hubungkan" />
+                <Button fx:id="tombolBuatDatabase" text="Buat database"
+                        onAction="#buatDatabase" visible="false" managed="false" />
+            </HBox>
+        </VBox>
+    </VBox>
+</HBox>

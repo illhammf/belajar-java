@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Halaman Beranda -->
+<ScrollPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.BerandaController"
+            fitToWidth="true" styleClass="gulir-halaman">
+
+    <VBox spacing="18">
+        <padding>
+            <Insets right="28" bottom="28" left="28" />
+        </padding>
+
+        <!-- Hanya tampil ketika database masih kosong -->
+        <VBox fx:id="panelKosong" spacing="12" styleClass="panel" visible="false" managed="false">
+            <Label text="Belum ada nasabah yang terdaftar" styleClass="judul-bagian" />
+            <Label wrapText="true"
+                   text="Tambahkan nasabah pertama melalui menu Data nasabah. Untuk mencoba aplikasinya dulu, isi database dengan data contoh." />
+            <Button text="Isi data contoh" styleClass="tombol-utama" onAction="#isiDataContoh" />
+        </VBox>
+
+        <!-- Panel timbangan: hasil bulan ini -->
+        <HBox styleClass="timbangan" spacing="36" alignment="CENTER_LEFT">
+            <VBox spacing="2" minWidth="250">
+                <Label text="Terkumpul bulan ini" styleClass="timbangan-judul" />
+                <HBox spacing="8" alignment="BASELINE_LEFT">
+                    <Label fx:id="labelBerat" text="0,00" styleClass="timbangan-utama" />
+                    <Label text="kg" styleClass="timbangan-satuan" />
+                </HBox>
+                <Label fx:id="labelJumlahSetoran" styleClass="timbangan-judul" />
+            </VBox>
+
+            <GridPane hgap="24" vgap="14" HBox.hgrow="ALWAYS">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50" />
+                    <ColumnConstraints percentWidth="50" />
+                </columnConstraints>
+
+                <VBox spacing="2">
+                    <Label text="Nilai bulan ini" styleClass="timbangan-judul" />
+                    <Label fx:id="labelNilai" styleClass="timbangan-angka" />
+                </VBox>
+                <VBox spacing="2" GridPane.columnIndex="1">
+                    <Label text="Saldo semua nasabah" styleClass="timbangan-judul" />
+                    <Label fx:id="labelSaldo" styleClass="timbangan-angka" />
+                </VBox>
+                <VBox spacing="2" GridPane.rowIndex="1">
+                    <Label text="Menunggu diproses" styleClass="timbangan-judul" />
+                    <Label fx:id="labelMenunggu" styleClass="timbangan-angka" />
+                </VBox>
+                <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Nasabah terdaftar" styleClass="timbangan-judul" />
+                    <Label fx:id="labelNasabah" styleClass="timbangan-angka" />
+                </VBox>
+            </GridPane>
+
+            <Button text="Catat setoran" styleClass="tombol-timbangan" onAction="#catatSetoran"
+                    minWidth="-Infinity" />
+        </HBox>
+
+        <HBox styleClass="panel-peringatan" spacing="12" alignment="CENTER_LEFT"
+              visible="false" managed="false">
+            <Label fx:id="labelPeringatan" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="Lihat jadwal" onAction="#lihatPenjemputan" />
+        </HBox>
+
+        <!-- Dua kolom: kiri lebih lebar karena berisi grafik -->
+        <GridPane hgap="18" vgap="18">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="60" />
+                <ColumnConstraints percentWidth="40" />
+            </columnConstraints>
+
+            <VBox spacing="8" styleClass="panel">
+                <Label text="Nilai setoran per bulan" styleClass="judul-bagian" />
+                <BarChart fx:id="grafikBulanan" legendVisible="false" animated="false"
+                          barGap="0" prefHeight="230" minHeight="200">
+                    <xAxis>
+                        <CategoryAxis fx:id="sumbuBulan" animated="false" />
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis fx:id="sumbuNilai" animated="false" minorTickVisible="false" />
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <VBox spacing="14" styleClass="panel" GridPane.columnIndex="1">
+                <VBox>
+                    <Label text="Berat menurut kategori" styleClass="judul-bagian" />
+                    <Label text="6 bulan terakhir" styleClass="teks-redup" />
+                </VBox>
+                <VBox fx:id="grafikKategori" spacing="20" />
+            </VBox>
+
+            <VBox spacing="10" styleClass="panel" GridPane.rowIndex="1">
+                <Label text="Setoran terbaru" styleClass="judul-bagian" />
+                <VBox fx:id="daftarSetoran" />
+            </VBox>
+
+            <VBox spacing="10" styleClass="panel" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                <Label text="Penjemputan berikutnya" styleClass="judul-bagian" />
+                <VBox fx:id="daftarJadwal" />
+            </VBox>
+        </GridPane>
+    </VBox>
+</ScrollPane>
