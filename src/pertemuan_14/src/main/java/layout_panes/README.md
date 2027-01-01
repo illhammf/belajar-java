@@ -440,7 +440,7 @@ Setiap layout pane memiliki cara menyusun yang berbeda, sehingga pemilihannya be
 
 Dengan menggabungkan beberapa layout, tampilan dapat mengikuti perubahan ukuran jendela tanpa menghitung posisi secara manual.
 
-Materi berikutnya adalah **04 — Event Handling**, yaitu cara membuat komponen merespons tindakan pengguna.
+Materi berikutnya adalah [04 — Event Handling](../event_handling/README.md), yaitu cara membuat komponen merespons tindakan pengguna.
 
 Materi sebelumnya: [02 — JavaFX Controls](../javafx_controls/README.md).
 
